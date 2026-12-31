@@ -67,6 +67,12 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #flow{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:6px}
 #flow .bar{width:min(46vw,300px)}
 #flowFill{background:linear-gradient(90deg,#2fb7ff,var(--cyan));box-shadow:0 0 10px var(--cyan)}
+#mini{position:absolute;left:auto;bottom:auto;inset:auto;top:calc(max(10px,env(safe-area-inset-top)) + 54px);right:max(12px,env(safe-area-inset-right));width:132px;height:132px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(12,9,24,.7);pointer-events:auto;touch-action:none;cursor:pointer}
+#mini.full{width:200px;height:262px}
+#trainInd{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 50px);display:flex;gap:8px;align-items:center;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(48,28,6,.82);border:1px solid #ffb347;color:#ffe2b0;font-weight:700;font-size:14px;white-space:nowrap}
+#trainInd[hidden]{display:none}#trainInd.danger{background:rgba(96,8,20,.9);border-color:var(--red);color:#fff;animation:blink .5s steps(2) infinite}
+#trainInd svg{flex:none}#trainArrow{transition:transform .2s}
+@keyframes blink{50%{box-shadow:0 0 18px var(--red)}}
 </style>
 <div id="vig"></div>
 <div id="flash"></div>
@@ -76,6 +82,8 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
     <div id="chase" aria-label="追擊者距離"><span class="ghost">鬼</span><div class="bar"><i id="chaseFill"></i></div><span id="chaseM">14 m</span></div>
     <div id="btns"><button id="lookBtn" aria-label="按住回頭看">回頭</button><button id="muteBtn" aria-pressed="false">聲音</button></div>
   </div>
+  <canvas id="mini" aria-label="臺北市小地圖，點一下切換全市路線"></canvas>
+  <div id="trainInd" hidden><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="16" height="17" rx="4" fill="#e9ecef"/><rect x="7.5" y="6" width="11" height="6" rx="1.5" fill="#2a3a4a"/><circle cx="9" cy="16" r="1.6" fill="#ffe08a"/><circle cx="17" cy="16" r="1.6" fill="#ffe08a"/><rect x="5" y="13" width="16" height="1.6" fill="#a1662f"/><path d="M8 20l-2 4M18 20l2 4" stroke="#e9ecef" stroke-width="1.6"/></svg><svg id="trainArrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v12M4 9l5 5 5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="trainTxt"></span></div>
   <div id="banner"></div>
   <div id="prompt"></div>
   <div id="pops"></div>
@@ -123,6 +131,16 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
     <div class="row" style="margin-top:0"><button id="startBtn" class="go" disabled>載入中…</button><button id="installBtn" class="ghostbtn" hidden>安裝成 App</button></div>
     <p class="tip" id="orient" style="margin-top:12px"></p>
     <p class="tip" id="installTip" hidden></p>
+  </div>
+</div>
+<div id="installAsk" class="ov" style="background:rgba(9,6,20,.96)" hidden role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="card" style="max-width:460px">
+    <img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin-bottom:12px">
+    <h2 id="iaTitle" style="font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.15">要把夜奔裝成 App 嗎？</h2>
+    <p class="lead" style="margin-top:8px">全螢幕、沒網路也能玩，桌面會多一個「夜奔」圖示。不用下載安裝檔，不會被手機的安全防護擋下來。</p>
+    <p class="tip" id="iaHow" hidden></p>
+    <div class="row"><button id="iaYes" class="go">安裝</button><button id="iaLater" class="ghostbtn">先不要</button></div>
+    <p class="tip" style="margin-top:10px"><button id="iaNever" style="background:none;border:0;color:var(--dim);text-decoration:underline;font-size:14px;min-height:44px">不要再問我</button></p>
   </div>
 </div>
 <div id="over" class="ov" hidden>

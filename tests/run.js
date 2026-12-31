@@ -5,7 +5,7 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(551.5), J(564), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1320)];
 
 function run(opt = {}) {
   C.reset(opt.cp || 0); C.drain();
@@ -18,6 +18,8 @@ function run(opt = {}) {
     for (const a of acts) if (!a.done && S.p.s >= a.s) { a.done = true; inp[a.k === 'j' ? 'jump' : 'slide'] = true; }
     if (react && t >= reactAt) { inp[react] = true; react = null; }
     let tx = holdX !== null ? holdX : opt.tx ? opt.tx(S, C) : 0;
+    if (holdX === null && S.p.s > 1238 && S.p.s < 1249) tx = 1.2;
+    if (holdX === null && !opt.routeB && S.p.s > 523 && S.p.s < 546 && S.p.y < 6) tx = -2.5;
     for (const n of L.npcs) if (!n.hit && n.s > S.p.s + 0.5 && n.s < S.p.s + 9 && Math.abs(n.x - tx) < 1.0) tx = n.x > 0 ? n.x - 1.4 : n.x + 1.4;
     inp.lat = S.mode === 'wall' ? 0 : Math.max(-1, Math.min(1, (tx - S.p.x) * 2));
     C.update(1 / 60, inp);
@@ -48,11 +50,13 @@ const cases = [
   ['從第 4 個檢查點出發', { cp: 3, acts: PLAN.filter(a => a.s > 571) }, 'win'],
   ['從第 6 個檢查點出發', { cp: 5, acts: PLAN.filter(a => a.s > 940) }, 'win'],
   ['不跳滑索', { acts: without(989.6) }, 'fall'],
+  ['從第 8 個檢查點出發', { cp: 7, acts: PLAN.filter(a => a.s > 1190) }, 'win'],
   ['大樓間不跳', { acts: without(894.3) }, 'fall'],
+  ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : 0), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
 ];
 let fail = 0;
 for (const [name, opt, want] of cases) {
-  const r = run(opt); const ok = r.over === want; if (!ok) fail++;
+  const r = run(opt); const ok = r.over === want && (!opt.check || opt.check(S)); if (!ok) fail++;
   console.log((ok ? '✔' : '✘') + ' ' + name + `：結果=${r.over} 位置=${r.s}m 最近距離=${r.minGap}m`);
 }
 process.exit(fail ? 1 : 0);
