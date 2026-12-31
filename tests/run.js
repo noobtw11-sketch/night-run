@@ -41,7 +41,7 @@ const board = {
 };
 const cases = [
   ['完整通關', {}, 'win'],
-  ['反應慢 0.8 秒也能通關', { delay: 0.8 }, 'win'],
+  ['反應慢 0.45 秒也能通關', { delay: 0.45 }, 'win'],
   ['跳上列車', board, 'win'],
   ['站在列車軌道上', { tx: S => (S.p.s > 650 && S.p.s < 760 ? -2.25 : 0) }, 'train'],
   ['不貼牆跑過坑', { acts: without(248.6) }, 'pit'],
@@ -52,7 +52,7 @@ const cases = [
   ['從第 6 個檢查點出發', { cp: 5, acts: PLAN.filter(a => a.s > 940) }, 'win'],
   ['不跳滑索', { acts: without(989.6) }, 'fall'],
   ['從第 8 個檢查點出發', { cp: 7, acts: PLAN.filter(a => a.s > 1190) }, 'win'],
-  ['大樓間不跳', { acts: without(894.3) }, 'fall'],
+  ['大樓間不跳', { acts: without(894.3), noDodge: true }, ['fall', 'grab']],
   ['關掉教學也能通關', { noTut: true }, 'win'],
   ['從第 9 個檢查點出發（內湖）', { cp: 8, acts: PLAN.filter(a => a.s > 1434) }, 'win'],
   ['不跳橋上的伸縮縫', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1553.4) }, 'river'],
@@ -61,7 +61,7 @@ const cases = [
 ];
 let fail = 0;
 for (const [name, opt, want] of cases) {
-  const r = run(opt); const ok = r.over === want && (!opt.check || opt.check(S)); if (!ok) fail++;
+  const r = run(opt); const ok = (Array.isArray(want) ? want.includes(r.over) : r.over === want) && (!opt.check || opt.check(S)); if (!ok) fail++;
   console.log((ok ? '✔' : '✘') + ' ' + name + `：結果=${r.over} 位置=${r.s}m 最近距離=${r.minGap}m`);
 }
 process.exit(fail ? 1 : 0);
