@@ -71,6 +71,10 @@ L.segs.forEach((g, i) => {
   cases.push(['選關 ' + g.n + ' → 101', { cp: ci, acts: PLAN.filter(a => a.s > s0) }, 'win']);
   cases.push(['選關 只跑 ' + g.n, { cp: ci, goal: end, acts: PLAN.filter(a => a.s > s0), check: S => S.p.s < end + 3 }, 'win']);
 });
+// 檢查點要照順序排
+cases.push(['檢查點照順序', { acts: [], check: () => L.cps.every((c, i) => i === 0 || c.s > L.cps[i - 1].s) }, ['caught', 'fall', 'grab', 'pit', 'shot']]);
+// 跑過去會一個一個記到最後一個檢查點
+cases.push(['檢查點一路記到最後', { check: S => S.cp === L.cps.length - 1 }, 'win']);
 let fail = 0;
 for (const [name, opt, want] of cases) {
   const r = run(opt); const ok = (Array.isArray(want) ? want.includes(r.over) : r.over === want) && (!opt.check || opt.check(S)); if (!ok) fail++;
