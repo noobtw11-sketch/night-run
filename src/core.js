@@ -543,12 +543,14 @@ L.winWhere='台北101';L.winT='跨年成功！';L.winSub='2027 新年快樂';L.n
 L.t101={x:95,s:3062};L.midS=3060;L.fwS=[3056,3400];L.finishS=3140;
 /* ===== 在 ⑨ 前面插入「南港車站」：⑨ 之後的東西全部往後移 ND 公尺 ===== */
 const NS0=2290,ND=430;
-{const F=['s','s0','s1','minS','maxS','act'],seen=new Set(),ref=e=>typeof e.minS==='number'?e.minS:typeof e.s0==='number'?e.s0:e.s;
+/* 把 S0 之後蓋好的東西全部往後移 D 公尺（L 裡面的陣列都會移；L.fwS 是陣列，也一起移） */
+function shiftFrom(S0,D){const F=['s','s0','s1','minS','maxS','act'],seen=new Set(),ref=e=>typeof e.minS==='number'?e.minS:typeof e.s0==='number'?e.s0:e.s;
   for(const k in L){const a=L[k];if(!Array.isArray(a)||k==='segs')continue;for(let i=0;i<a.length;i++){const e=a[i];
-    if(typeof e==='number'){if(e>=NS0-0.1)a[i]=e+ND;continue;}
-    if(Array.isArray(e)){if(typeof e[0]==='number'&&e[0]>=NS0-0.1)for(let j=0;j<e.length;j++)e[j]+=ND;continue;}
-    if(!e||typeof e!=='object'||seen.has(e))continue;const r=ref(e);if(typeof r==='number'&&r>=NS0-0.1){seen.add(e);for(const f of F)if(typeof e[f]==='number')e[f]+=ND;}}}
-  L.t101.s+=ND;L.midS+=ND;L.finishS+=ND;} // L.fwS 是陣列，上面已經一起移了
+    if(typeof e==='number'){if(e>=S0-0.1)a[i]=e+D;continue;}
+    if(Array.isArray(e)){if(typeof e[0]==='number'&&e[0]>=S0-0.1)for(let j=0;j<e.length;j++)e[j]+=D;continue;}
+    if(!e||typeof e!=='object'||seen.has(e))continue;const r=ref(e);if(typeof r==='number'&&r>=S0-0.1){seen.add(e);for(const f of F)if(typeof e[f]==='number')e[f]+=D;}}}
+  L.t101.s+=D;L.midS+=D;L.finishS+=D;}
+shiftFrom(NS0,ND);
 /* ===== ⑨ 南港車站（無教學）：展覽館站下樓 → 南港路 → 地下一樓閘門 → 板南線月台 → 上樓轉乘通道 → 台鐵・高鐵月台 → 手扶梯上市民大道 → 流行音樂中心表演廳的山形屋頂 → 造型天橋 → 產業區水晶屋頂 ===== */
 {
 /* 地面：中間挖兩個洞給樓梯和手扶梯，其他地方是地下一樓的天花板 */
@@ -634,6 +636,65 @@ L.bz.push({s0:2290,s1:2308,y0:-20,y1:30,lo:[4.2,4.2],hi:[6.4,6.4]},{s0:2308,s1:2
 L.amb.push({s0:2502,x0:0,y:-12,type:'grab',act:2490},{s0:2676,x0:0,y:11,type:'low',act:2664});
 egg('bento',3.5,-11.55,2511.2,'高鐵月台的便當');egg('vinyl',-4.8,TMCY(2638),2638,'流行音樂中心屋頂的黑膠唱片');
 }
+/* ===== 在 ⑪ 信義 前面插入「松山區」：信義之後的東西再往後移 MD 公尺 ===== */
+const MS0=3081,MD=420;shiftFrom(MS0,MD);
+box(-600,600,-1,0,3830,4300,'asphalt'); // 原本的地面只到 3830，往後移的路段要接上
+/* ===== ⑪ 松山區（無教學）：富錦街林蔭道 → 鷹架爬上民生社區頂樓 → 跳過防火巷 → 跳到敦化北路中央公車站 → 林蔭大道 → 南京東路天橋 → 小巨蛋廣場 → 小巨蛋屋頂 → 南京東路 ===== */
+{
+/* A. 富錦街：兩排大樹在頭上蓋成綠色隧道，路邊是咖啡店 */
+deco(-3.2,3.2,0.012,0.024,3084,3130,'asphalt2');for(const sd of[-1,1])deco(sd*3.2,sd*6.2,0,0.15,3084,3130,'concrete');streetName(-3.6,3087,'富錦街');deco(-30,30,0,0.15,3082,3083.5,'concrete');
+for(let z=3088;z<3130;z+=6)for(const sd of[-1,1]){cyl(sd*4.2,0,z,0.32,4.8,'trunk');box(sd*3.9,sd*4.5,0,4.6,z-0.3,z+0.3,null);deco(sd*0.6,sd*7.6,4.4,8.4,z-3.3,z+3.3,'leaf');bulb(sd*3.0,4.2,z+3,'#ffe2a8',2);}
+for(const sd of[-1,1]){let z=3084;for(const [w,h,f] of[[11,13,'fA'],[9,12,'fC'],[12,14,'fB'],[10,13,'fD']]){const e=Math.min(3128,z+w);box(sd*6.3,sd*22,0,h,z,e,f,{col:false});deco(sd*6.3,sd*22,h,h+0.25,z,e,'roof');deco(sd*6.25,sd*6.3,0.2,3.2,z+0.6,e-0.6,'shop');z=e;}}
+hsign(6.2,3.7,3096,4.2,'-x','COFFEE 咖啡','lbr');hsign(-6.2,3.7,3106,4.2,'+x','早午餐','lby');hsign(6.2,3.7,3118,4.2,'-x','花店','lb');vsign(-6.1,7,3114,'+x',['民生社區','lbb']);
+tables(5.2,[3100,3112]);curbRow(1,3090,3126,2.7);
+box(-1.5,1.5,0,1.1,3104,3106.2,'cart');deco(-1.4,1.4,1.1,1.5,3104.2,3106,'bag');box(0.8,2.7,0,1.45,3116,3120.4,'taxi');deco(1.0,2.5,1.45,1.95,3117,3119.6,'taxi');
+npcAt(-2.2,3096,0);npcAt(-1.9,3122,0);
+/* B. 前面那棟公寓在整修，鷹架樓梯爬上頂樓 */
+for(let i=0;i<20;i++)box(-1.4,1.4,0,0.46*(i+1),3128+0.77*i,3128+0.77*(i+1),'grate');for(const sd of[-1,1]){deco(sd*1.4,sd*1.55,0,10.4,3128,3143.4,'steel');deco(sd*1.6,sd*1.7,0,10.4,3128,3143.4,'fence');}
+for(let z=3128;z<3144;z+=3)deco(-1.6,1.6,0,10.4,z,z+0.1,'steel');deco(-7,7,0,9.2,3143.1,3143.4,'fence');
+roofBldg(3143.4,3166,9.2,'fA');waterTower(-4.6,9.2,3150,true);solar(4.6,9.2,3155);box(-1.0,1.0,9.2,10.2,3158,3159.4,'ac');
+for(const [x,z] of[[-4.8,3160],[4.8,3146],[4.8,3162]]){deco(x-0.5,x+0.5,9.2,9.8,z,z+1,'pot');deco(x-0.4,x+0.4,9.8,10.8,z+0.1,z+0.9,'plant');}
+deco(-60,60,0,0.02,3166,3171.5,'asphalt2');
+roofBldg(3171.5,3200,9.2,'fB');laundry(3176,9.2,-2.8,2.8,1.9);laundry(3184,9.2,-2.8,2.8,1.9);for(const [x,z] of[[-4.8,3173],[4.8,3188],[-4.8,3194]]){deco(x-0.5,x+0.5,9.2,9.8,z,z+1,'pot');deco(x-0.4,x+0.4,9.8,10.8,z+0.1,z+0.9,'plant');}
+waterTower(4.6,9.2,3196,true);light(0,12,3150,'#ffe2b8');light(0,12,3185,'#ffe2b8');
+/* C. 往下跳：矮一點的屋頂 → 公車站的遮雨棚 → 敦化北路中間 */
+roofBldg(3200,3212,6.2,'fC');box(-2.3,2.3,2.9,3.2,3212,3224,'roofM');for(const z of[3212.4,3223.4])for(const x of[-2.1,2.1])deco(x-0.08,x+0.08,0,2.9,z,z+0.16,'steel');deco(-2.2,-2.1,0.5,2.6,3214,3222,'glass2');
+hsign(0,2.5,3211.9,4.2,'-s','敦化北路 公車站','lbb');for(let z=3214;z<3223;z+=2)bulb(0,2.8,z,'#f2f6ff',0);
+/* D. 敦化北路林蔭大道：走中央分隔島，兩邊都是車 */
+deco(-2.2,2.2,0.012,0.03,3224,3330,'bikeP');for(const sd of[-1,1]){deco(sd*2.2,sd*3.4,0,0.2,3200,3330,'concrete');deco(sd*3.4,sd*14,0.01,0.022,3200,3332,'asphalt2');for(let z=3204;z<3330;z+=8)for(const x of[5.6,9.4])deco(sd*x-0.08,sd*x+0.08,0.023,0.03,z,z+3,'white');}
+for(let z=3226;z<3330;z+=7)for(const sd of[-1,1]){cyl(sd*2.85,0,z,0.36,6,'trunk');box(sd*2.55,sd*3.15,0,6,z-0.3,z+0.3,null);deco(sd*0.5,sd*6.5,5.4,10.5,z-3.6,z+3.6,'leaf');}
+for(let z=3230,k=0;z<3330;z+=14,k++){const x=k%2?2.35:-2.35;deco(x-0.08,x+0.08,0,5,z,z+0.16,'steel');bulb(x*0.8,5.1,z,'#fff0d0',2);}
+for(const sd of[-1,1]){let z=3196;while(z<3336){const e=z+22,h=40+((z*13)%30);box(sd*15,sd*42,0,h,z,e-2,'office',{col:false});z=e;}}
+hsign(-15,12,3262,10,'+x','商業銀行','lbb');hsign(15,14,3296,10,'-x','證券大樓','lb');streetName(2.4,3228,'敦化北路');L.roadS2={s0:3196,s1:3336,lanes:[-11.5,-7.6,7.6,11.5]};
+box(-1.2,1.2,0,1.1,3248,3249.6,'bikeY');deco(-1.1,1.1,1.1,1.25,3248.2,3249.4,'steel');box(1.1,2.2,0,0.45,3266,3268,'bench');box(-2.2,0.3,0,0.9,3292,3294,'concrete');deco(-2.1,0.2,0.9,1.5,3292.2,3293.8,'plant');
+npcAt(-1.1,3278,0);
+/* E. 南京東路：走天橋過去 */
+for(let i=0;i<12;i++)box(-1.4,1.4,0,0.46*(i+1),3330+0.7*i,3338.4,'concrete');box(-1.4,1.4,5.2,5.52,3338.4,3356,'concrete');for(let i=0;i<12;i++)box(-1.4,1.4,0,5.52-0.46*(i+1),3356+0.7*i,3356+0.7*(i+1),'concrete');
+for(const sd of[-1,1]){deco(sd*1.4,sd*1.5,0,6.7,3330,3364.4,'steel');for(let z=3339;z<3356;z+=2)deco(sd*1.38,sd*1.48,5.52,6.6,z,z+0.06,'steel');}
+for(const sd of[-1,1])deco(sd*1.3,sd*1.4,5.52,9,3347,3347.3,'steel');hangSign(-1.4,1.4,6.67,7.9,3347,'南京東路','lbb');for(let z=3340;z<3356;z+=4)bulb(0,7.4,z,'#ffd27a',0);
+deco(-90,90,0.016,0.03,3338,3358,'asphalt2');for(const z of[3341,3347,3353])deco(-90,90,0.031,0.04,z,z+0.15,'white');L.streets.push(3343,3352);
+/* F. 小巨蛋廣場：演唱會剛散場的人潮 */
+deco(-40,40,0.012,0.024,3364,3404,'plaza');for(const sd of[-1,1]){for(let z=3366;z<3380;z+=1.4)npcAt(sd*(3.9+((z*7)%1.3)),z,0);for(let z=3392;z<3402;z+=2.2)npcAt(sd*(3.5+((z*5)%1.2)),z,6);}
+for(let i=0;i<13;i++)box(-8,8,0,0.4615*(i+1),3380+0.77*i,3404,'concrete');deco(-8,8,6,6.012,3390,3404,'plaza');for(const sd of[-1,1])deco(sd*8,sd*8.3,0,7,3380,3404,'steel');
+/* G. 小巨蛋：外面的樓梯爬上圓弧屋頂 */
+for(let i=0;i<18;i++)box(-1.4,1.4,6,6+0.4445*(i+1),3404+0.77*i,3418,'grate');for(const sd of[-1,1])deco(sd*1.4,sd*1.55,6,15.2,3404,3418,'steel');
+box(-34,34,0,14,3418,3470,'arenaW');for(const sd of[-1,1])box(sd*1.6,sd*34,0,14,3404,3418,'arenaW',{col:false});
+const ARY=z=>14+2.6*Math.sin(Math.PI*Math.max(0,Math.min(1,(z-3418)/52)));
+for(let z=3418;z<3470;z+=0.75){const y=ARY(z+0.375);box(-26,26,14,y,z,z+0.75,'arenaR');}for(let k=2,j=0;3418+0.75*k<3468;k+=5,j++){const z=3418+0.75*k,y=ARY(z+0.375);deco(-25,25,y+0.005,y+0.035,z+0.2,z+0.5,['ledB','ledC','ledP'][j%3]);}
+for(const sd of[-1,1]){deco(sd*1.6,sd*34,9.2,11.2,3403.95,3404,'ledScreen');}hsign(-16,12.6,3403.9,15,'-s','臺北小巨蛋','lbb');hsign(16,12.6,3403.9,15,'-s','TAIPEI ARENA','lb');
+box(-1.0,1.0,ARY(3436),ARY(3436)+1.0,3436,3437.4,'ac');box(2.4,4.6,ARY(3452),ARY(3452)+1.1,3452,3454,'ac');light(-3,19,3430,'#9fc8ff');light(3,19,3456,'#c9b8ff');
+/* H. 後面的樓梯下到南京東路 */
+for(let i=0;i<30;i++)box(-1.4,1.4,0,14-0.4667*(i+1),3470+0.77*i,3470+0.77*(i+1),'grate');for(const sd of[-1,1])deco(sd*1.4,sd*1.55,0,15,3470,3493.1,'steel');
+deco(-30,30,0,0.15,3494,3495,'concrete');curbRow(-1,3495,3501,4.6);streetName(4.6,3496,'南京東路四段');
+L.bz.push({s0:3081,s1:3088,y0:-9,y1:30,lo:[-4.4,-3],hi:[4.4,3]},{s0:3088,s1:3124,y0:-9,y1:30,lo:[-3,-3],hi:[3,3]},{s0:3124,s1:3128,y0:-9,y1:30,lo:[-3,-1.1],hi:[3,1.1]},{s0:3128,s1:3143.4,y0:-9,y1:30,lo:[-1.1,-1.1],hi:[1.1,1.1]},
+  {s0:3143.4,s1:3147,y0:-9,y1:30,lo:[-1.1,-3],hi:[1.1,3]},{s0:3147,s1:3206,y0:-9,y1:30,lo:[-3,-3],hi:[3,3]},{s0:3206,s1:3210,y0:-9,y1:30,lo:[-3,-2],hi:[3,2]},{s0:3210,s1:3224,y0:-9,y1:30,lo:[-2,-2],hi:[2,2]},{s0:3224,s1:3226,y0:-9,y1:30,lo:[-2,-2.2],hi:[2,2.2]},{s0:3226,s1:3326,y0:-9,y1:30,lo:[-2.2,-2.2],hi:[2.2,2.2]},
+  {s0:3326,s1:3330,y0:-9,y1:30,lo:[-2.2,-1.1],hi:[2.2,1.1]},{s0:3330,s1:3364.4,y0:-9,y1:30,lo:[-1.1,-1.1],hi:[1.1,1.1]},{s0:3364.4,s1:3368,y0:-9,y1:30,lo:[-1.1,-3.3],hi:[1.1,3.3]},{s0:3368,s1:3376,y0:-9,y1:30,lo:[-3.3,-3.3],hi:[3.3,3.3]},
+  {s0:3376,s1:3380,y0:-9,y1:30,lo:[-3.3,-1.3],hi:[3.3,1.3]},{s0:3380,s1:3390,y0:-9,y1:30,lo:[-1.3,-1.3],hi:[1.3,1.3]},{s0:3390,s1:3392,y0:-9,y1:30,lo:[-1.3,-3],hi:[1.3,3]},{s0:3392,s1:3400,y0:-9,y1:30,lo:[-3,-3],hi:[3,3]},
+  {s0:3400,s1:3404,y0:-9,y1:30,lo:[-3,-1.1],hi:[3,1.1]},{s0:3404,s1:3418,y0:-9,y1:30,lo:[-1.1,-1.1],hi:[1.1,1.1]},{s0:3418,s1:3422,y0:-9,y1:30,lo:[-1.1,-5],hi:[1.1,5]},{s0:3422,s1:3466,y0:-9,y1:30,lo:[-5,-5],hi:[5,5]},
+  {s0:3466,s1:3470,y0:-9,y1:30,lo:[-5,-1.1],hi:[5,1.1]},{s0:3470,s1:3493.1,y0:-9,y1:30,lo:[-1.1,-1.1],hi:[1.1,1.1]},{s0:3493.1,s1:3501,y0:-9,y1:30,lo:[-1.1,-4.4],hi:[1.1,4.4]});
+L.amb.push({s0:3190,x0:0,y:9.2,type:'low',act:3178},{s0:3310,x0:0,y:0,type:'grab',act:3298},{s0:3398,x0:0,y:6,type:'grab',act:3388});
+egg('shiba',2.5,0,3110,'富錦街的柴犬');egg('ticket',-3.4,ARY(3444),3444,'小巨蛋屋頂的跨年演唱會門票');
+}
 /* 彩蛋 */
 egg('cat',2.5,0,120,'頂樓的黑貓');egg('lucky',1.0,0,300,'窄巷的招財貓');egg('charm',3.4,0,458,'福聚宮的平安符');egg('cactus',1.0,6.5,543.5,'鐵窗上的仙人掌');
 egg('balloon',-3.2,0,975,'天台的跨年氣球');egg('plane',3.7,3.55,1223.7,'登機梯上的飛機模型');egg('teaegg',-1.2,0.12,1720.2,'便利商店的茶葉蛋');egg('doll',2.1,0,1688,'夾娃娃機的娃娃');
@@ -653,13 +714,13 @@ for(const [ns,nx] of[[1446,2.2],[1580,3.5],[1652,1.6],[1684,0.1],[1731,-2.6],[17
 
 L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});L.cps.sort((a,b)=>a.s-b.s);L.cps.forEach((c,i)=>c.gt=i*37);
 // 選關用：內湖站月台（⑧ 起點）、南港展覽館站月台（⑨ 起點）、南港車站裡面、流行音樂中心、水晶屋頂盡頭（⑩ 起點）。gt：讓號誌時相和從下一個檢查點出發時一樣
-L.cps.push({s:1896,x:5.2,y:11,gt:10*37-8.2},{s:2284,x:5.2,y:11,gt:12*37-40.1},{s:2400,x:1.5,y:-12,gt:12*37-28.9},{s:2470,y:-12,gt:12*37-21.2},{s:2574,y:4.6,gt:12*37-15.6},{s:2694,y:11,gt:12*37-4.7},{s:2716,x:5.2,y:11,gt:12*37-2.7});L.cps.sort((a,b)=>a.s-b.s);
-L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'},{s:1906,n:'⑧ 南港',sub:'文湖線高架 → 軟體園區頂樓 → 南港展覽館'},{s:2284,n:'⑨ 南港車站',sub:'三鐵轉乘上下樓梯 → 流行音樂中心屋頂'},{s:2716,n:'⑩ 松山',sub:'彩虹橋 → 饒河夜市 → 松山車站'},{s:3080,n:'⑪ 信義',sub:'空橋 → 跨年人潮 → 101'});
+L.cps.push({s:1896,x:5.2,y:11,gt:10*37-8.2},{s:2284,x:5.2,y:11,gt:12*37-40.1},{s:2400,x:1.5,y:-12,gt:12*37-28.9},{s:2470,y:-12,gt:12*37-21.2},{s:2574,y:4.6,gt:12*37-15.6},{s:2694,y:11,gt:12*37-4.7},{s:2716,x:5.2,y:11,gt:12*37-2.7},{s:3082,y:0,gt:14*37-34.4},{s:3150,y:9.2,gt:14*37-27},{s:3232,y:0,gt:14*37-21.1},{s:3370,y:0,gt:14*37-11.9},{s:3426,y:15.25,gt:14*37-7.7});L.cps.sort((a,b)=>a.s-b.s); // ⑪ 松山區的 gt 用模擬校正過
+L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'},{s:1906,n:'⑧ 南港',sub:'文湖線高架 → 軟體園區頂樓 → 南港展覽館'},{s:2284,n:'⑨ 南港車站',sub:'三鐵轉乘上下樓梯 → 流行音樂中心屋頂'},{s:2716,n:'⑩ 松山',sub:'彩虹橋 → 饒河夜市 → 松山車站'},{s:3081,n:'⑪ 松山區',sub:'富錦街 → 民生社區頂樓 → 敦化北路 → 小巨蛋'},{s:3501,n:'⑫ 信義',sub:'空橋 → 跨年人潮 → 101'});
 // 選關：每一段從離起點最近的檢查點出發
 L.segCp=L.segs.map((g,i)=>{if(i===0)return 0;let b=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s)+(c.s<g.s?0:6);if(d<bd){bd=d;b=k;}});return b;});
 L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1388,x0:0,y:8.6,type:'grab',act:1376},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
 for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;}
-L.shotPts=[110,406,600,849,1350,1540,1812,1945,2120,2470,2740,2950].map(s=>s>=NS0?s+ND:s).concat([2480,2610]).sort((a,b)=>a-b).map(s=>({s,used:false}));
+L.shotPts=[110,406,600,849,1350,1540,1812,1945,2120,2470,2740,2950].map(s=>s>=NS0?s+ND:s).map(s=>s>=MS0?s+MD:s).concat([2480,2610,3240]).sort((a,b)=>a-b).map(s=>({s,used:false}));
 
 /* --- 碰撞索引 --- */
 const BK=8,buckets=new Map();let stamp=0;
@@ -684,7 +745,7 @@ function bounds(s,y){if(L.taxi&&S.pl&&S.pl.on&&!S.onPlane&&S.mode!=='air'&&s>=12
   if(s>=770&&s<806&&y>=10.6&&y<12.8){lo=3.95;hi=s<800?6.6:6.6-(6.6-4.2)*(s-800)/6;}
   if(s>=1858&&s<1906&&y>=10.6&&y<12.8){lo=3.95;hi=6.6;}
   return[lo,hi];}
-function corridor(s){if(s>=NS0&&s<NS0+ND)return 4;return corridor0(s>=NS0+ND?s-ND:s);}
+function corridor(s){if(s>=MS0&&s<MS0+MD)return 4;if(s>=MS0+MD)s-=MD;if(s>=NS0&&s<NS0+ND)return 4;return corridor0(s>=NS0+ND?s-ND:s);}
 function corridor0(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;if(s<1404)return 11;if(s<1408)return 11+(1.4-11)*(s-1404)/4;if(s<1426)return 1.4;if(s<1432)return 4;if(s<1468)return 5.2;if(s<1470)return 5.2+(2.2-5.2)*(s-1468)/2;if(s<1474)return 2.2;if(s<1482)return 5;if(s<1632)return 4.4;if(s<1636)return 2.2;if(s<1640)return 2.2;if(s<1700)return 2.6;if(s<1716)return 3.6;if(s<1752)return 3.6;if(s<1802.5)return 1.65;if(s<1832)return 5.6;if(s<1862)return 7;if(s<1975)return 4.2;if(s<2046)return 7;if(s<2050)return 7+(1.65-7)*(s-2046)/4;if(s<2064)return 1.65;if(s<2068)return 1.65+(7-1.65)*(s-2064)/4;if(s<2099)return 7;if(s<2232)return 9;if(s<2290)return 4.2;if(s<2312)return 4.2;if(s<2336)return 5;if(s<2340)return 5+(1.1-5)*(s-2336)/4;if(s<2350)return 1.1;if(s<2420)return 2.1;if(s<2430)return 1.1;if(s<2432)return 2.2;if(s<2436)return 2.2;if(s<2440)return 2.2;if(s<2650)return 4.4;return 4.4;}
 
 /* --- 狀態 --- */
