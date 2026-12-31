@@ -6,7 +6,7 @@ function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 const R=mul(20261216);
 const pick=a=>a[Math.floor(R()*a.length)];
 const OPT={tut:true};
-const L={eggs:[],cross:[],bz:[],sigs:[],doors:[],fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:1898};
+const L={eggs:[],cross:[],bz:[],sigs:[],doors:[],fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:2278};
 function box(x0,x1,y0,y1,s0,s1,mat,o){o=o||{};const b={minX:Math.min(x0,x1),maxX:Math.max(x0,x1),minY:Math.min(y0,y1),maxY:Math.max(y0,y1),minS:Math.min(s0,s1),maxS:Math.max(s0,s1),mat:mat||null,col:o.col!==false,wall:!!o.wall,npc:null,_st:0};L.boxes.push(b);return b;}
 function deco(x0,x1,y0,y1,s0,s1,mat){return box(x0,x1,y0,y1,s0,s1,mat,{col:false});}
 function cyl(x,y,s,r,h,mat,axis){L.cyls.push({x,y,s,r,h,mat,axis});}
@@ -131,7 +131,7 @@ function sd0(s){return Math.round(s/12)%2?1:-1;}
 function hangSign(x0,x1,y0,y1,s,text,style){box(x0,x1,y0,y1,s,s+0.3,'board');hsign((x0+x1)/2,(y0+y1)/2,s-0.02,(x1-x0)*0.92,'-s',text,style);}
 
 /* --- ① 頂樓加蓋 --- */
-box(-90,90,-1,0,-90,250,'asphalt');box(-90,-2,-1,0,250,264,'asphalt');box(2,90,-1,0,250,264,'asphalt');box(-90,90,-1,0,264,1503,'asphalt');box(-90,90,-1,0,1607,1770,'asphalt');box(-90,-1.7,-1,0,1770,1782,'asphalt');box(1.7,90,-1,0,1770,1782,'asphalt');box(-90,90,-1,0,1782,2100,'asphalt');
+box(-600,600,-1,0,-90,250,'asphalt');box(-600,-2,-1,0,250,264,'asphalt');box(2,600,-1,0,250,264,'asphalt');box(-600,600,-1,0,264,1503,'asphalt');box(-600,600,-1,0,1607,1770,'asphalt');box(-600,-1.7,-1,0,1770,1782,'asphalt');box(1.7,600,-1,0,1770,1782,'asphalt');box(-600,600,-1,0,1782,2600,'asphalt');
 roofBldg(-30,40,15,'fA');
 box(2.5,7,15,17.8,-14,-6,'tinBlue');deco(3.6,4.8,15,17.1,-6.02,-5.98,'dark');bulb(4.2,17.4,-5.9,'#ffe2a0',0);light(3,17.5,-4,'#ffcf8a');
 waterTower(-4.6,15,10,true);
@@ -375,7 +375,7 @@ L.bz.push({s0:1478,s1:1486,y0:-9,y1:7.5,lo:[-4.4,2.65],hi:[4.4,4.35]},{s0:1486,s
   {s0:1711,s1:1716,y0:-9,y1:3,lo:[-3.6,-0.8],hi:[3.6,0.8]},{s0:1716,s1:1742,y0:-9,y1:3,lo:[-3.4,-3.4],hi:[3.4,3.4]},{s0:1742,s1:1746.2,y0:-9,y1:3,lo:[-3.4,-0.6],hi:[3.4,0.6]},
   {s0:1746.2,s1:1749,y0:-9,y1:3,lo:[-3.4,-3.4],hi:[3.4,3.4]},{s0:1749,s1:1752.3,y0:-9,y1:3,lo:[-3.4,-0.9],hi:[3.4,0.9]},
   {s0:1802.5,s1:1822,y0:6,y1:30,lo:[-5,2.0],hi:[7,5.6]},{s0:1822,s1:1836.5,y0:6,y1:30,lo:[2.0,2.0],hi:[5.6,5.6]},{s0:1836.5,s1:1850,y0:9,y1:30,lo:[2.0,2.0],hi:[8.6,8.6]},{s0:1850,s1:1858,y0:9,y1:30,lo:[2.0,3.95],hi:[8.6,6.6]});
-deco(-1200,1200,-2.62,-2.6,1503,1607,'river');for(const ss of[1503,1605])deco(-90,90,-2.6,0,ss,ss+2,'concrete');
+deco(-1200,1200,-2.62,-2.6,1503,1607,'river');L.rivS=[1503,1607];for(const ss of[1503,1605])deco(-90,90,-2.6,0,ss,ss+2,'concrete');
 for(let i=0;i<17;i++)box(2.4,4.6,0,8-0.47*(i+1),1612+0.71*i,1612+0.71*(i+1),'stair');deco(4.6,4.75,0,9,1612,1624,'steel');
 deco(-60,60,0.01,0.03,1607,1632,'grass');deco(-1.6,1.6,0.031,0.04,1607,1632,'bikeP');
 box(-200,-2.5,0,6,1632,1636,'levee');box(2.5,200,0,6,1632,1636,'levee');box(-2.5,2.5,3.2,6,1632,1636,'levee');for(const sd of[-1,1])deco(sd*2.5,sd*4.6,0,3.2,1631.6,1632,'gateY');
@@ -425,12 +425,44 @@ waterTower(-4,7.0,1812,true);for(let ss=1803;ss<1832;ss+=7)bulb(7.2,7.3,ss,'#ffd
 box(1.6,9,0,11.6,1836.5,1858,'fB');box(1.6,9,11.6,11.9,1836.5,1858,'roof');for(const sd of[1.6,9])deco(sd-0.2,sd+0.2,11.9,12.8,1836.5,1858,'concrete');
 box(2.6,7.4,11.9,13.2,1846,1848,'chiller');
 mrtStation(1862,1912,'內湖',6,1862);stationBase(1862,1912,'內湖',1880);deco(-7.3,7.3,10,14.2,1862,1862.4,'stationW');hsign(0,15.6,1861.95,6,'-s','內湖站','lbb');deco(-3.2,3.2,15,16.2,1861.98,1862.02,'board');
-box(-4.8,4.8,8.6,9.7,1862,1990,'viaduct');box(-4.8,4.8,9.7,10,1862,1990,'deck');for(const sd of[-1,1])box(sd*4.8,sd*7.3,8.6,10,1862,1912,'viaduct');
-for(let ss=1870;ss<1990;ss+=24)deco(-1.3,1.3,0,8.6,ss,ss+2.6,'viaduct');for(const tx of[-2.25,2.25])deco(tx-0.25,tx+0.25,10,10.06,1862,1990,'dark');
-sideBldgs(1838,1990,12);
+box(-4.8,4.8,8.6,9.7,1862,1975,'viaduct');box(-4.8,4.8,9.7,10,1862,1975,'deck');for(const sd of[-1,1])box(sd*4.8,sd*7.3,8.6,10,1862,1912,'viaduct');
+for(let ss=1870;ss<1975;ss+=24)deco(-1.3,1.3,0,8.6,ss,ss+2.6,'viaduct');for(const tx of[-2.25,2.25])deco(tx-0.25,tx+0.25,10,10.06,1862,1975,'dark');
+sideBldgs(1838,1975,12);
 for(const sd of[-1,1])box(sd*9.5,sd*16,0,6,1800,1836,'fA',{col:false});
 signal(-6,1137.5,'+s');signal(6,1152.5,'-s');signal(-6.5,527.2,'-s');signal(6.5,527.2,'-s');for(const st of[42.25,86.5,134,170])signal(7.5,st+3.6,'-s');
-L.winWhere='內湖站';L.winT='抵達內湖站！';L.winSub='新年快樂';L.nextMsg='下一段：南港（製作中）。';
+/* ===== ⑧ 南港（無教學）：文湖線高架 → 軟體園區頂樓 → 雙塔牆跑 → 南港展覽館波浪屋頂 → 南港展覽館站 ===== */
+box(3.6,7.0,11,12.1,1905.6,1905.9,'fence');
+for(const sd of[-1,1]){box(sd*4.8,sd*4.5,10,11.2,1912,1975,'concrete');for(let ss=1914;ss<1975;ss+=18){deco(sd*4.62,sd*4.72,11.2,13.2,ss,ss+0.1,'steel');bulb(sd*4.3,13.2,ss,'#ffb35c',2);}}
+for(const sd of[-1,1])deco(sd*4.45,sd*4.6,10,12.5,1932,1932.3,'steel');box(-4.5,4.5,11.15,12.4,1932,1932.3,'steel');bulb(-2.25,12,1931.9,'#ff2a2a',2);bulb(2.25,12,1931.9,'#3aff7a',2);
+box(-1.2,1.2,10,11.1,1950,1952.5,'cart');deco(-1.1,1.1,11.1,11.4,1950.3,1952.2,'gateY');for(let ss=1920;ss<1975;ss+=12)light(ss%24?2.5:-2.5,12.8,ss,'#ffb35c');
+for(let k=0;k<10;k++){const x=-(k*k)*0.6,z=1975+k*6;deco(x-4.8,x+4.8,8.6,10,z,z+6.3,'viaduct');if(k%2)deco(x-1.3,x+1.3,0,8.6,z+2,z+4.4,'viaduct');}
+box(-8,14,0,9.2,1976.5,2010,'office');box(-8,14,9.2,9.5,1976.5,2010,'roof');for(const x of[-8,14])deco(x-0.15,x+0.15,9.5,10.4,1976.5,2010,'concrete');
+box(5,11,9.5,12.2,1983,1989,'chiller');for(const z of[1984.5,1987.5])cyl(8,12.2,z,1.2,0.4,'steel');box(-2.2,0.6,9.5,10.6,1992,1994,'ac');deco(-7,-3,9.5,9.9,1980,1990,'solar');deco(-7,-3,9.5,9.9,1993,2003,'solar');
+deco(10.5,10.7,9.5,18,2000,2000.2,'steel');bulb(10.6,18.3,2000.1,'#ff2a2a',2);
+deco(-6.5,-0.5,12,14.6,1985,1985.3,'board');hsign(-3.5,13.3,1984.95,5.6,'-s','雲端科技','neonC');for(const x of[-6,-1])deco(x-0.1,x+0.1,9.5,12,1985,1985.3,'steel');
+box(-7,7,11.2,11.8,2004,2004.6,'steel');for(const x of[-7.4,7.4])deco(x-0.3,x+0.3,9.5,11.8,2004,2004.6,'steel');deco(-0.5,0.5,9.5,15,2003.8,2004.8,'steel');
+box(-8,12,0,11.7,2016,2050,'office');box(-8,12,11.7,12,2016,2050,'roof');for(const x of[-8,12])deco(x-0.15,x+0.15,12,12.9,2016,2050,'concrete');
+deco(-3,3,12,12.03,2026,2036,'glass2');for(let ss=2027;ss<2036;ss+=2)bulb(0,11.9,ss,'#bfe0ff',0);for(const x of[-3.1,3.1])deco(x-0.08,x+0.08,12,12.25,2026,2036,'steel');
+for(const [x,z] of[[-6,2020],[-6,2023],[9,2040],[9,2043]]){deco(x-0.5,x+0.5,12,12.6,z,z+1,'pot');deco(x-0.4,x+0.4,12.6,13.6,z+0.1,z+0.9,'plant');}waterTower(8,12,2024,true);
+box(-30,-2,0,60,2050,2064,'office',{wall:true});box(2,30,0,64,2050,2064,'office',{wall:true});for(const sd of[-1,1]){deco(sd*2.0,sd*2.25,12,58,2049.7,2050.1,'neonC');deco(sd*1.98,sd*2.02,12.2,12.5,2050,2064,'neonC');}
+for(const sd of[-1,1])hsign(sd*1.96,26,2057,8,sd<0?'+x':'-x',sd<0?'晶片設計':'數位雲端','neonC');for(let y=16;y<56;y+=8)for(const sd of[-1,1])bulb(sd*1.9,y,2052+((y*5)%10),'#bfe0ff',0);
+box(-8,10,0,11.7,2064,2092,'fB');box(-8,10,11.7,12,2064,2092,'roof');waterTower(-5,12,2072,true);deco(6,8.5,12,12.8,2068,2071,'ac');
+for(const x of[-5.5,5.5])deco(x-0.12,x+0.12,12,18.5,2083,2083.25,'steel');deco(-5.5,5.5,15.4,15.6,2083,2083.25,'steel');deco(-5.2,5.2,15.6,18.4,2083.1,2083.2,'board');hsign(0,17,2083.05,9.6,'-s','南港軟體園區','lbb');
+roadX(2095.5,3.2);crossing(2095.5,3,16,7,2,-60,true);L.cross[L.cross.length-1].bridge=true;
+const ROOFY=z=>11+3.2*Math.pow(Math.sin(Math.PI*(z-2099)/65.5),2);
+for(let z=2099;z<2230;z+=1.5){const y=ROOFY(z+0.75);box(-10,10,0,y,z,z+1.5,'expoRoof');if(Math.round((z-2099)/1.5)%5===0)deco(-8,8,y,y+0.03,z+0.3,z+0.9,'skyl');}
+deco(-10,10,0,10.6,2098.6,2099,'terminal');deco(-7.2,7.2,8.2,10.2,2098.55,2098.6,'board');hsign(0,9.2,2098.5,13,'-s','南港展覽館','lbr');for(let x=-9;x<=9;x+=1.8)bulb(x,10.7,2098.5,'#ffd27a',0);
+for(const z of[2120,2150,2176,2210])box(-1,1,ROOFY(z),ROOFY(z)+1.0,z,z+1.2,'ac');for(const z of[2135,2190]){light(-4,ROOFY(z)+3,z,'#ffe2b8');light(4,ROOFY(z)+3,z+12,'#ffe2b8');}
+mrtStation(2236,2290,'南港展覽館',6,2236);stationBase(2236,2290,'南港展覽館',2244);box(-4.8,4.8,8.6,9.7,2236,2300,'viaduct');box(-4.8,4.8,9.7,10,2236,2300,'deck');
+for(const sd of[-1,1])box(sd*4.8,sd*7.3,8.6,10,2236,2290,'viaduct');for(const tx of[-2.25,2.25]){deco(tx-0.25,tx+0.25,10,10.06,2236,2296,'dark');deco(tx-1.0,tx+1.0,10,11.4,2296,2297.2,'gateY');bulb(tx,11.6,2295.9,'#ff2a2a',2);}
+deco(-7.3,7.3,10,14.2,2236,2236.4,'stationW');deco(-4.2,4.2,15,16.2,2235.98,2236.02,'board');hsign(0,15.6,2235.95,8,'-s','南港展覽館站','lbb');hsign(5.3,12.9,2258,3.6,'-s','轉乘 板南線','lbb');hsign(5.3,12.9,2272,3,'-s','終點站','lb');
+for(let z=2240;z<2300;z+=24)deco(-1.3,1.3,0,8.6,z,z+2.6,'viaduct');
+sideBldgs(1976,2100,14);sideBldgs(2100,2300,10);
+L.bz.push({s0:1906,s1:1914,y0:-9,y1:10.6,lo:[-4.2,-4.2],hi:[6.6,4.2]},{s0:2205,s1:2230,y0:9,y1:30,lo:[-9,3.6],hi:[9,6.8]},{s0:2230,s1:2236,y0:-30,y1:30,lo:[3.8,3.95],hi:[6.8,6.6]},{s0:2236,s1:2286,y0:10.6,y1:12.8,lo:[3.95,3.95],hi:[6.6,6.6]});
+L.cps.push({s:1990,y:9.5},{s:2106,y:ROOFY(2106)});
+L.amb.push({s0:2043,x0:0,y:12,type:'grab',act:2029},{s0:2081,x0:0,y:12,type:'low',act:2069});
+egg('coffee',3,9.5,1998,'頂樓的工程師咖啡');egg('kite',-3,ROOFY(2197),2197,'展覽館屋頂的風箏');
+L.winWhere='南港展覽館站';L.winT='抵達南港展覽館站！';L.winSub='新年快樂';L.nextMsg='下一段：松山（製作中）。';
 /* 彩蛋 */
 egg('cat',2.5,0,120,'頂樓的黑貓');egg('lucky',1.0,0,300,'窄巷的招財貓');egg('charm',3.4,0,458,'福聚宮的平安符');egg('cactus',1.0,6.5,543.5,'鐵窗上的仙人掌');
 egg('balloon',-3.2,0,975,'天台的跨年氣球');egg('plane',3.7,3.55,1228,'機翼上的飛機模型');egg('teaegg',-1.2,0.12,1720.2,'便利商店的茶葉蛋');egg('doll',2.1,0,1688,'夾娃娃機的娃娃');
@@ -446,11 +478,11 @@ const CARB=[];for(const c of L.cross){const K=Math.max(1,Math.floor((c.period-c.
 L.carBoxes=CARB;
 for(const [ns,nx] of[[1446,2.2],[1580,3.5],[1652,1.6],[1684,0.1],[1731,-2.6],[1737,2.9],[1821,-2]])L.npcs.push((()=>{const n={x:nx,s:ns,ry:R()*6.28,c:R(),hit:false,hitT:0,dir:1};const b=box(nx-0.28,nx+0.28,nx===-2?7:0,(nx===-2?7:0)+1.7,ns-0.2,ns+0.2,null);b.npc=n;n.box=b;return n;})());
 
-L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});
-L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'});
+L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});L.cps.sort((a,b)=>a.s-b.s);
+L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'},{s:1906,n:'⑧ 南港',sub:'文湖線高架 → 軟體園區頂樓 → 南港展覽館'});
 L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1272,x0:0,y:0,type:'grab',act:1256},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
 for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;}
-L.shotPts=[110,406,600,849,1262,1540,1812].map(s=>({s,used:false}));
+L.shotPts=[110,406,600,849,1262,1540,1812,1945,2120].map(s=>({s,used:false}));
 
 /* --- 碰撞索引 --- */
 const BK=8,buckets=new Map();let stamp=0;
@@ -473,7 +505,7 @@ function bounds(s,y){const w=corridor(s);let lo=-w,hi=w;
   if(s>=770&&s<806&&y>=10.6&&y<12.8){lo=3.95;hi=s<800?6.6:6.6-(6.6-4.2)*(s-800)/6;}
   if(s>=1858&&s<1906&&y>=10.6&&y<12.8){lo=3.95;hi=6.6;}
   return[lo,hi];}
-function corridor(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;if(s<1404)return 11;if(s<1408)return 11+(1.4-11)*(s-1404)/4;if(s<1426)return 1.4;if(s<1432)return 4;if(s<1468)return 5.2;if(s<1470)return 5.2+(2.2-5.2)*(s-1468)/2;if(s<1474)return 2.2;if(s<1482)return 5;if(s<1632)return 4.4;if(s<1636)return 2.2;if(s<1640)return 2.2;if(s<1700)return 2.6;if(s<1716)return 3.6;if(s<1752)return 3.6;if(s<1802.5)return 1.65;if(s<1832)return 5.6;if(s<1862)return 7;return 4.2;}
+function corridor(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;if(s<1404)return 11;if(s<1408)return 11+(1.4-11)*(s-1404)/4;if(s<1426)return 1.4;if(s<1432)return 4;if(s<1468)return 5.2;if(s<1470)return 5.2+(2.2-5.2)*(s-1468)/2;if(s<1474)return 2.2;if(s<1482)return 5;if(s<1632)return 4.4;if(s<1636)return 2.2;if(s<1640)return 2.2;if(s<1700)return 2.6;if(s<1716)return 3.6;if(s<1752)return 3.6;if(s<1802.5)return 1.65;if(s<1832)return 5.6;if(s<1862)return 7;if(s<1975)return 4.2;if(s<2046)return 7;if(s<2050)return 7+(1.65-7)*(s-2046)/4;if(s<2064)return 1.65;if(s<2068)return 1.65+(7-1.65)*(s-2064)/4;if(s<2099)return 7;if(s<2232)return 9;return 4.2;}
 
 /* --- 狀態 --- */
 const S={p:{x:0,y:15,s:6},v:{x:0,y:0},cp:0,over:null};
