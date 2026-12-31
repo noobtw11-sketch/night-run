@@ -8,6 +8,7 @@ const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
 const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1334)];
 
 function run(opt = {}) {
+  C.OPT.tut = !opt.noTut;
   C.reset(opt.cp || 0); C.drain();
   const acts = (opt.acts || PLAN).map(a => ({ ...a, done: false }));
   let t = 0, react = null, reactAt = 0, dashAt = -1, dashDir = 0, holdX = null, minGap = 99;
@@ -52,6 +53,7 @@ const cases = [
   ['不跳滑索', { acts: without(989.6) }, 'fall'],
   ['從第 8 個檢查點出發', { cp: 7, acts: PLAN.filter(a => a.s > 1190) }, 'win'],
   ['大樓間不跳', { acts: without(894.3) }, 'fall'],
+  ['關掉教學也能通關', { noTut: true }, 'win'],
   ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : 0), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
 ];
 let fail = 0;

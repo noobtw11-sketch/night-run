@@ -5,6 +5,7 @@ const K={G:26,JUMP_V:8.6,RUN_BASE:9.5,RUN_MAX:13.5,LAT:6.2,HW:0.3,H_STAND:1.75,H
 function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const R=mul(20261216);
 const pick=a=>a[Math.floor(R()*a.length)];
+const OPT={tut:true};
 const L={fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:1398};
 function box(x0,x1,y0,y1,s0,s1,mat,o){o=o||{};const b={minX:Math.min(x0,x1),maxX:Math.max(x0,x1),minY:Math.min(y0,y1),maxY:Math.max(y0,y1),minS:Math.min(s0,s1),maxS:Math.max(s0,s1),mat:mat||null,col:o.col!==false,wall:!!o.wall,npc:null,_st:0};L.boxes.push(b);return b;}
 function deco(x0,x1,y0,y1,s0,s1,mat){return box(x0,x1,y0,y1,s0,s1,mat,{col:false});}
@@ -567,14 +568,14 @@ function update(dtR,inp){
   if(S.gap<0.9){die('caught');return;}
   S.flow=Math.max(0,S.flow-0.035*dt);
   const P=S.p;
-  S.hint='';for(const q of L.hints)if(P.s>=q.s0&&P.s<q.s1){S.hint=q.t;break;}
+  S.hint='';if(OPT.tut)for(const q of L.hints)if(P.s>=q.s0&&P.s<q.s1){S.hint=q.t;break;}
   let al='';const lg=L.amb.find(a=>a.state==='lunge');
   const tr=S.tr;
   if(tr.on&&P.s-tr.s<38&&P.s-tr.s>-1&&P.x<-0.55&&P.x>-3.95&&P.y<11.3&&!S.riding)al='train';
   else if(lg)al=lg.type==='grab'?'slide':'jump';
   else if(S.bul.some(b=>!b.res&&!b.dead&&b.s<P.s))al='dash';
   else if(S.aim)al='aim';
-  else if(P.s<L.noTutS&&(S.mode==='air'||S.mode==='wall')&&!S.rollQ){const top=supportTop(P.x,P.y,P.s);if(top>-1e8){const imp=Math.sqrt(S.v.y*S.v.y+2*K.G*Math.max(0,P.y-top));if(imp>K.HARD_V&&imp<=K.DEATH_V)al='roll';}}
+  else if(OPT.tut&&P.s<L.noTutS&&(S.mode==='air'||S.mode==='wall')&&!S.rollQ){const top=supportTop(P.x,P.y,P.s);if(top>-1e8){const imp=Math.sqrt(S.v.y*S.v.y+2*K.G*Math.max(0,P.y-top));if(imp>K.HARD_V&&imp<=K.DEATH_V)al='roll';}}
   S.alert=al;
   for(let i=S.cp+1;i<L.cps.length;i++)if(P.s>=L.cps[i].s&&S.mode==='ground'){S.cp=i;emit('cp',i);}
   let sg=0;for(let i=0;i<L.segs.length;i++)if(P.s>=L.segs[i].s)sg=i;if(sg!==S.seg){S.seg=sg;emit('seg',sg);}
@@ -589,5 +590,5 @@ function sample(d){
   return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,s:a.s+(b.s-a.s)*u,dx:b.x-a.x,ds:b.s-a.s};
 }
 reset(0);
-return{K,L,S,reset,update,drain,sample,corridor,bounds,supportTop};
+return{K,L,S,OPT,reset,update,drain,sample,corridor,bounds,supportTop};
 })();

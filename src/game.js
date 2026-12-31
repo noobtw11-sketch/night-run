@@ -640,6 +640,9 @@ $('muteBtn').addEventListener('click',toggleMute);
 
 /* ---------- game flow ---------- */
 let overTimer=-1,hbT=0,lastSeg=-1,toldShot=false,beepT=0;
+{const on=$('tutOn'),off=$('tutOff');let v=true;try{v=localStorage.getItem('nr_tut')!=='0';}catch(e){}
+  const set=t=>{C.OPT.tut=t;on.setAttribute('aria-pressed',String(t));off.setAttribute('aria-pressed',String(!t));try{localStorage.setItem('nr_tut',t?'1':'0');}catch(e){}};
+  set(v);on.addEventListener('click',()=>set(true));off.addEventListener('click',()=>set(false));}
 function start(){toldShot=false;audioInit();$('menu').hidden=true;$('hud').hidden=false;C.reset(0);C.drain();playing=true;onReset();banner('他們追上來了！','快跑');}
 function retry(ci){$('over').hidden=true;$('hud').hidden=false;C.reset(ci);C.drain();playing=true;onReset();banner(L.segs[S.seg].n,'從檢查點出發');}
 function onReset(){cam.py=S.p.y;jet.t=-1;jet.g.visible=false;ffShown=S.p.s>1060;dayLast=-1;glassM.forEach(m=>m.visible=true);shT=-1;shA.fill(-999);shG.attributes.position.needsUpdate=true;overTimer=-1;cam.look=0;cam.trauma=0;cam.dip=0;cam.dipV=0;hud.pops.textContent='';lastSeg=S.seg;flashV=0;cam.kick=0;if(A.ctx)A.nextT=A.ctx.currentTime+0.05;}
@@ -785,7 +788,7 @@ function updateHUD(dt){
   hud.spd.textContent=Math.round((S.mode==='climb'?3:S.speed+(S.riding?S.tr.v:S.mode==='air'?S.carryV:0))*3.6);hud.flow.style.width=(S.flow*100).toFixed(1)+'%';hud.sty.textContent=S.style.toLocaleString();
   if(S.seg>=0){hud.seg.textContent=L.segs[S.seg].n;hud.sub.textContent=L.segs[S.seg].sub;}
   if(hud.hpv!==S.hp){hud.hpv=S.hp;[...$('hp').children].forEach((el,i)=>el.classList.toggle('off',i>=S.hp));}
-  const al=S.over?null:(S.p.s>=L.noTutS?ALERT2:ALERT)[S.alert];const txt=al?al[0]:(S.over?'':S.hint);
+  const al=S.over?null:(S.p.s>=L.noTutS||!C.OPT.tut?ALERT2:ALERT)[S.alert];const txt=al?al[0]:(S.over?'':S.hint);
   if(hud.prompt.textContent!==txt)hud.prompt.textContent=txt;
   hud.prompt.className=(txt?'on ':'')+(al?al[1]:'');
   if(bannerT>0){bannerT-=dt;if(bannerT<=0)hud.banner.classList.remove('on');}

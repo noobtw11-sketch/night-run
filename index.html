@@ -112,6 +112,8 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .tip{font-size:14px;color:var(--dim);margin:6px 0 14px}
 .go{min-height:56px;padding:0 34px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:19px;box-shadow:0 10px 34px rgba(255,61,85,.5)}
 .go:disabled{background:#4a3f55;box-shadow:none;color:var(--dim)}
+.tutRow{display:flex;align-items:center;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.tutRow span{font-weight:800;margin-right:4px}
+.seg{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;font-size:16px}.seg[aria-pressed="true"]{background:#fff;color:#14101f;border-color:#fff}
 .ghostbtn{min-height:56px;padding:0 26px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;font-weight:700;font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -124,12 +126,14 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
   <div class="card">
     <p class="kick">第一人稱跑酷 · 鬼抓人</p>
     <h1>夜奔<span>南京復興</span></h1>
-    <p class="lead">午夜的中山區，黑衣人從樓梯間衝上頂樓追你。翻過鐵皮屋頂、衝進招牌窄巷、閃過遼寧街夜市的埋伏，爬上文湖線高架，再從玻璃大樓之間牆跑、搭滑索衝向跨年煙火，跑到最後一棟頂樓就算逃脫。</p>
+    <p class="lead">跨年夜的中山區，黑衣人從樓梯間衝上頂樓追你。翻過鐵皮屋頂、衝進招牌窄巷、閃過遼寧街夜市的埋伏，爬上文湖線高架，在玻璃大樓之間牆跑、搭滑索衝向跨年煙火，一路跑到天亮的松山機場觀景台就算逃脫。</p>
     <div class="ctl">
       <div><h3>手機</h3><ul><li><b>上滑或點一下</b>跳、攀爬、蹬牆跳</li><li><b>下滑</b>滑鏟；在空中下滑＝落地翻滾</li><li><b>按住左右拖</b>左右移動</li><li><b>左右快滑</b>側身閃過子彈</li></ul></div>
       <div><h3>鍵盤</h3><ul><li><b>空白鍵／↑</b>跳、攀爬、蹬牆跳</li><li><b>↓／Shift</b>滑鏟；空中按＝翻滾</li><li><b>←→／A D</b>左右移動，<b>Q</b>回頭看</li><li><b>Z／X</b>側身閃（或連按 ←→）</li></ul></div>
     </div>
     <p class="tip">會自動往前跑。碰到矮牆會自動翻越，在窄巷跳起來會自動貼牆跑。從高處落下前記得翻滾，不然會重摔減速。聽到背後「嗶嗶」瞄準聲就準備側閃，中三槍就倒地。</p>
+    <div class="tutRow" role="group" aria-label="教學提示"><span>教學提示</span><button id="tutOn" class="seg" aria-pressed="true">開</button><button id="tutOff" class="seg" aria-pressed="false">關（老手）</button></div>
+    <p class="tip" id="tutTip" style="margin-top:4px">開：①～③ 會提示怎麼滑鏟、翻滾、閃子彈。關：一樣從頭跑，但只剩危險警告。</p>
     <div class="row" style="margin-top:0"><button id="startBtn" class="go" disabled>載入中…</button><button id="installBtn" class="ghostbtn" hidden>安裝成 App</button></div>
     <p class="tip" id="orient" style="margin-top:12px"></p>
     <p class="tip" id="installTip" hidden></p>
