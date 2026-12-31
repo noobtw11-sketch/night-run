@@ -6,7 +6,7 @@ function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 const R=mul(20261216);
 const pick=a=>a[Math.floor(R()*a.length)];
 const OPT={tut:true};
-const L={fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:1398};
+const L={eggs:[],cross:[],bz:[],sigs:[],doors:[],fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:1898};
 function box(x0,x1,y0,y1,s0,s1,mat,o){o=o||{};const b={minX:Math.min(x0,x1),maxX:Math.max(x0,x1),minY:Math.min(y0,y1),maxY:Math.max(y0,y1),minS:Math.min(s0,s1),maxS:Math.max(s0,s1),mat:mat||null,col:o.col!==false,wall:!!o.wall,npc:null,_st:0};L.boxes.push(b);return b;}
 function deco(x0,x1,y0,y1,s0,s1,mat){return box(x0,x1,y0,y1,s0,s1,mat,{col:false});}
 function cyl(x,y,s,r,h,mat,axis){L.cyls.push({x,y,s,r,h,mat,axis});}
@@ -75,9 +75,20 @@ function plane(x,nose,type,liv,num,col){const T=PT[type];L.planes.push({x,nose,t
   for(const sd of[-1,1]){const ex=x+sd*T.eng,le=nose-T.root-(T.eng-T.r)*T.sw;box(ex-T.er,ex+T.er,rootY-0.3-2*T.er+0.2,rootY-0.1,le-T.el*0.55,le+T.el*0.45,null);
     box(x+sd*(T.gear-0.3),x+sd*(T.gear+0.3),0,rootY,nose-T.root-4.2,nose-T.root-2.8,null);}
   box(x-0.35,x+0.35,0,T.belly,nose-T.ng-0.8,nose-T.ng,null);}
-function scooterX(x,s){const c=pick(['scooter','scooterR','scooterW']);
-  deco(x-0.7,x+0.7,0.25,0.75,s-0.17,s+0.17,c);deco(x-0.95,x-0.7,0.3,1.1,s-0.2,s+0.2,c);deco(x-0.2,x+0.6,0.75,0.9,s-0.15,s+0.15,'dark');
-  deco(x-1.0,x-0.95,1.0,1.06,s-0.34,s+0.34,'steel');deco(x-0.95,x-0.55,0,0.4,s-0.05,s+0.05,'dark');deco(x+0.5,x+0.9,0,0.4,s-0.05,s+0.05,'dark');}
+function egg(id,x,y,s,name){L.eggs.push({id,x,y,s,name});}
+function crossing(s,half,period,green,lanes,x0){const ln=[];for(let i=0;i<lanes;i++){const ds=-half+half*2*(i+0.5)/lanes;ln.push({ds,dir:i<lanes/2?1:-1});}
+  L.cross.push({s,half,period,green,lanes:ln,x0,x1:-x0,v:12,off:(s*7)%period});
+  for(let z=s-half+0.4;z<s+half-0.4;z+=0.9)deco(-3,3,0.021,0.03,z,z+0.45,'white');for(const sd of[-1,1])deco(sd*3.4,sd*3.6,0.021,0.03,s-half,s+half,'white');
+  for(const sd of[-1,1]){deco(sd*3.8,sd*9.8,0.021,0.03,s-half+0.3,s-half+0.5,'white');deco(sd*3.8,sd*9.8,0.021,0.03,s-half+2.8,s-half+3.0,'white');}}
+function signal(x,s,face){L.sigs.push({x,s,face});}
+function streetName(x,s,name){deco(x-0.05,x+0.05,0,3.6,s,s+0.1,'steel');hsign(x,3.55,s-0.06,2.2,'-s',name,'lbb');}
+function curbRow(sd,s0,s1,x){for(let ss=s0;ss<s1;ss+=0.85){if(R()<0.85)scooterX(sd*x,ss+0.42);deco(sd*(x-1.1),sd*(x+1.1),0.021,0.03,ss,ss+0.05,'white');}deco(sd*(x-1.1),sd*(x-1.05),0.021,0.03,s0,s1,'white');}
+function sideRow(x,s0,s1){for(let ss=s0;ss<s1;){const e=Math.min(s1,ss+7+R()*9),h=8+R()*16;box(x-14,x,0,h,ss,e,pick(FAC),{col:false});deco(x-14,x,h,h+0.2,ss,e,'roof');hsign(x+0.04,3.8,(ss+e)/2,Math.min(e-ss-1,5),'+x');ss=e;}}
+function roadLanes(x0,x1,s0,s1){deco(x1,x0,0.012,0.02,s0,s1,'asphalt2');for(let ss=s0;ss<s1;ss+=6)for(const x of[(x0+x1)/2-2.2,(x0+x1)/2+2.2])deco(x-0.07,x+0.07,0.021,0.03,ss,ss+3,'white');deco((x0+x1)/2-0.1,(x0+x1)/2+0.1,0.021,0.03,s0,s1,'yellow');}
+function scooterX(x,s){const c=pick(['scooter','scooterR','scooterW','scooterB','scooterK','scooterW']),f=x>0?1:-1;
+  deco(x-0.32*f,x+0.3*f,0.28,0.4,s-0.16,s+0.16,'dark');deco(x+0.05*f,x+0.72*f,0.35,0.82,s-0.18,s+0.18,c);deco(x-0.05*f,x+0.62*f,0.82,0.94,s-0.15,s+0.15,'seat');
+  deco(x-0.82*f,x-0.58*f,0.32,1.12,s-0.2,s+0.2,c);deco(x-0.86*f,x-0.8*f,0.75,0.95,s-0.08,s+0.08,'lamp');deco(x-0.74*f,x-0.64*f,1.12,1.18,s-0.36,s+0.36,'steel');
+  deco(x+0.7*f,x+0.74*f,0.6,0.7,s-0.08,s+0.08,'tail');cyl(x-0.62*f,0.24,s,0.24,0.12,'tire','s');cyl(x+0.56*f,0.24,s,0.24,0.14,'tire','s');}
 function tables(x,ss){for(const s of ss){cyl(x,0,s,0.62,0.76,'tableR');box(x-0.62,x+0.62,0,0.78,s-0.62,s+0.62,null);for(const [dx,dz] of[[0.95,0],[-0.95,0],[0,0.95],[0,-0.95]])cyl(x+dx,0,s+dz,0.19,0.44,'stoolR');}}
 function smallSeafood(sd,s0,s1){box(sd*4.9,sd*6.9,0,1.0,s0+1,s1-3,'iceC');deco(sd*4.95,sd*6.85,1.0,1.16,s0+1.2,s1-3.2,'seafood');
   deco(sd*6.9,sd*8.6,0.4,2.3,s0+0.5,s1-0.5,'tank2');for(let ss=s0+1;ss<s1-1;ss+=1.6)bulb(sd*5.9,2.75,ss,'#f4fbff',0);light(sd*5,3,(s0+s1)/2,'#e8f6ff');
@@ -115,7 +126,7 @@ function sd0(s){return Math.round(s/12)%2?1:-1;}
 function hangSign(x0,x1,y0,y1,s,text,style){box(x0,x1,y0,y1,s,s+0.3,'board');hsign((x0+x1)/2,(y0+y1)/2,s-0.02,(x1-x0)*0.92,'-s',text,style);}
 
 /* --- ① 頂樓加蓋 --- */
-box(-90,90,-1,0,-90,250,'asphalt');box(-90,-2,-1,0,250,264,'asphalt');box(2,90,-1,0,250,264,'asphalt');box(-90,90,-1,0,264,1700,'asphalt');
+box(-90,90,-1,0,-90,250,'asphalt');box(-90,-2,-1,0,250,264,'asphalt');box(2,90,-1,0,250,264,'asphalt');box(-90,90,-1,0,264,1503,'asphalt');box(-90,90,-1,0,1607,1770,'asphalt');box(-90,-1.7,-1,0,1770,1782,'asphalt');box(1.7,90,-1,0,1770,1782,'asphalt');box(-90,90,-1,0,1782,2100,'asphalt');
 roofBldg(-30,40,15,'fA');
 box(2.5,7,15,17.8,-14,-6,'tinBlue');deco(3.6,4.8,15,17.1,-6.02,-5.98,'dark');bulb(4.2,17.4,-5.9,'#ffe2a0',0);light(3,17.5,-4,'#ffcf8a');
 waterTower(-4.6,15,10,true);
@@ -188,7 +199,8 @@ for(let s=348;s<522;s+=12)for(let x=-3.6;x<=3.61;x+=1.2)bulb(x,4.5+Math.cos(x)*0
 for(let s=344,i=0;s<528;s+=10,i++)light((i%2?-2:2),4.2,s,NEON[i%NEON.length]);
 box(-1.4,1.4,0,1.0,355,356.5,'table');deco(-1.3,1.3,1.0,1.5,355.2,356.3,'glass');deco(-1.6,1.6,2.0,2.1,354.8,356.7,'awnR');bulb(0,1.9,355.7,'#fff0c2',0);hint(348,355,'推車會自動翻越');
 deco(-4.1,-3.95,0,2.1,388,388.15,'steel');deco(3.95,4.1,0,2.1,388,388.15,'steel');hangSign(-3.95,3.95,1.15,2.05,388,'週年慶 全面八折','bill');hint(381,388,'↓ 滑鏟');
-box(-3.95,3.95,0,1.1,428,429.8,null);for(let x=-3.4;x<3.5;x+=1.15)scooter(x,428.05);hint(421,428,'機車會自動翻越');
+box(-3.95,3.95,0,1.1,428,429.8,null);for(let x=-3.5;x<3.6;x+=0.62){box(x-0.29,x+0.29,0,0.42,428.2,428.8,'crateG');deco(x-0.29,x+0.29,0.42,0.84,428.25,428.75,'crateG');}for(let x=-3.2;x<3.3;x+=1.6){cyl(x,0.84,429.3,0.2,0.26,'stoolR');}hint(421,428,'矮的東西會自動翻越');
+for(const sd of[-1,1])curbRow(sd,336.5,345,5.2);curbRow(1,1100.5,1109,5.4);
 deco(-4.1,-3.95,0,2.1,507,507.15,'steel');deco(3.95,4.1,0,2.1,507,507.15,'steel');hangSign(-3.95,3.95,1.15,2.05,507,'歡迎光臨','bill');hint(500,507,'↓ 滑鏟');
 box(-1.4,1.4,0,1.0,516,517.5,'table');deco(-1.3,1.3,1.0,1.5,516.2,517.3,'glass');deco(-1.6,1.6,2.0,2.1,515.8,517.7,'awnB');bulb(0,1.9,516.7,'#fff0c2',0);
 smallSeafood(1,393,407);
@@ -283,7 +295,7 @@ for(const sd of[-1,1])deco(sd*1.4,sd*1.2,4,7.4,1057.5,1058.3,'steel');deco(-1.4,
 box(-10,10,0,3.7,1050,1110,'fC');box(-10,10,3.7,4,1050,1110,'roof');for(const sd of[-1,1])box(sd*10,sd*9.7,4,4.9,1050,1110,'concrete');
 for(let s=1062;s<1108;s+=4)for(const x of[-6,6])bulb(x,5.6,s,s%8?'#ffd27a':'#ff7ad9',0);
 for(let x=-6;x<=6;x+=1.5)bulb(x,6.2,1076,'#ffd27a',0);light(0,7,1070,'#ffcf8a');light(0,7,1090,'#ff7ad9');
-hsign(0,6.4,1084.9,6,'-s','新年快樂','gate');
+hsign(0,6.4,1084.9,6,'-s','倒數跨年','gate');
 sideBldgs(806,880,10);sideBldgs(935,1110,8);
 for(const sd of[-1,1]){box(sd*14,sd*40,0,30+((sd+1)*9),992,1050,'office',{col:false});}
 /* --- ⑥ 松山機場（無教學） --- */
@@ -328,16 +340,91 @@ deco(-34,34,6.8,7.4,1335.95,1336,'neonC');hsign(0,4.6,1335.94,9,'-s','第一航�
 for(const sd of[-1,1])deco(sd*6.4,sd*6.7,8.6,13.6,1352,1352.3,'steel');deco(-6.7,6.7,10.9,13.4,1352,1352.3,'dark');hsign(0,12.15,1351.96,12.6,'-s','臺北松山機場','lbb');
 box(-5,5,8.6,9.6,1366,1367.4,'chiller');
 for(const sd of[-1,1]){deco(sd*12,sd*12.1,8.6,9.7,1374,1404,'steel');for(let ss=1376;ss<1404;ss+=4){deco(sd*10.8,sd*11.6,8.6,9.05,ss,ss+1.6,'bench');}}
-deco(-12,12,9.6,9.7,1403.9,1404,'steel');for(let x=-11;x<=11;x+=2)deco(x-0.04,x+0.04,8.6,9.6,1403.9,1404,'steel');
+for(const sd of[-1,1]){deco(sd*1.6,sd*12,9.6,9.7,1403.9,1404,'steel');for(let x=1.6;x<=12;x+=2)deco(sd*x-0.04,sd*x+0.04,8.6,9.6,1403.9,1404,'steel');}hsign(0,10.3,1403.85,3.2,'-s','往內湖 →','lbb');
 for(const x of[-6,6])deco(x-0.12,x+0.12,8.6,9.9,1400,1400.3,'steel'),deco(x-0.3,x+0.3,9.9,10.3,1399.9,1400.6,'gear');
 hsign(0,10.6,1371.9,5,'-s','觀景台','lb');deco(-2.7,2.7,10.05,11.15,1371.95,1372.05,'board');for(const sd of[-1,1])deco(sd*2.6,sd*2.75,8.6,10.1,1372,1372.1,'steel');
 for(let ss=1376;ss<1404;ss+=6)for(const x of[-9,9])bulb(x,9.9,ss,'#ffd9a0',0);light(0,11,1382,'#ffd9a0');light(0,11,1398,'#ffd9a0');
 deco(36,42,0,40,1356,1362,'tower');deco(35,43,40,45,1355,1363,'towerCab');deco(34.5,43.5,45,46,1354.5,1363.5,'roofM');bulb(39,46.8,1359,'#ff2a2a',2);
-/* 跑道、基隆河、對岸 */
-deco(-900,900,0,0.02,1410,1440,'grass');deco(-900,900,0,0.025,1440,1500,'runway');deco(-900,900,0,0.02,1500,1700,'grass');deco(-1200,1200,0,0.03,1700,1760,'river');
-for(let x=-880;x<900;x+=50)deco(x,x+30,0.026,0.032,1469.6,1470.4,'white');
-for(let x=-880;x<=880;x+=30){bulb(x,0.35,1440.5,'#f4f0e0',0);bulb(x,0.35,1499.5,'#f4f0e0',0);}
-for(let x=-880;x<=880;x+=60)bulb(x,0.3,1425,'#3a7bff',0);
+/* 跑道在左手邊，沿著前進方向 */
+deco(-420,-95,-0.01,0.0,1186,2400,'grass');deco(-205,-145,0,0.025,1180,2400,'runway');L.rwy={x:-175,s0:1180,s1:2400,w:60};
+/* ===== ⑦ 內湖（無教學）：濱江街 → 疏散門 → 民權大橋 → 成功路 → 便利商店 → 後巷 → 內湖站 ===== */
+box(-3,3,5.4,5.7,1410.2,1417,'roofM');for(const sd of[-1,1])deco(sd*2.8,sd*3,0,5.4,1416.6,1416.9,'steel');bulb(0,5.3,1413,'#fff0d0',0);box(-1.4,1.4,0,3.1,1413,1425,'bus');deco(-1.42,1.42,1.6,2.6,1413.3,1424.7,'busWin');deco(-1.2,1.2,3.1,3.3,1415,1423,'roofM');
+box(-1.1,1.1,0,1.4,1428,1432.4,'taxi');deco(-0.9,0.9,1.4,1.9,1429,1431.6,'taxi');
+deco(-60,60,0.012,0.022,1435,1436.6,'redP');curbRow(-1,1437,1445,5.6);curbRow(1,1437,1445,5.6);
+crossing(1452,6,18,10,2,-40);signal(-4.6,1445,'-s');signal(4.6,1459,'+s');
+deco(-60,60,0,0.15,1459,1461,'concrete');curbRow(-1,1461,1468,5.6);streetName(-5.4,1462,'濱江街');
+box(-200,-2.5,0,6,1470,1474,'levee');box(2.5,200,0,6,1470,1474,'levee');box(-2.5,2.5,3.2,6,1470,1474,'levee');deco(-2.5,2.5,6,6.3,1470,1474,'levee');
+for(const sd of[-1,1])deco(sd*2.5,sd*4.6,0,3.2,1469.6,1470,'gateY');hsign(0,4.6,1469.55,4.4,'-s','疏散門','lb');for(const sd of[-1,1])bulb(sd*2.2,3.0,1470.5,'#ffd27a',0);
+deco(-60,60,0.01,0.03,1474,1503,'grass');deco(-1.6,1.6,0.031,0.04,1474,1503,'bikeP');for(let ss=1478;ss<1502;ss+=6)for(const sd of[-1,1]){deco(sd*5.2,sd*5.35,0,3.4,ss,ss+0.15,'steel');bulb(sd*5.2,3.5,ss,'#fff0d0',0);}
+for(let i=0;i<17;i++)box(2.4,4.6,0,0.47*(i+1),1486+0.71*i,1498.2,'stair');deco(4.6,4.75,0,9,1486,1498.2,'steel');
+box(-14,1.8,7.6,8,1462,1648,'bridgeD');box(1.8,4.6,7.6,8,1498,1555,'bridgeD');box(1.8,4.6,7.6,8,1558.5,1612,'bridgeD');for(const sd of[1555,1558.5])deco(2.2,4.6,8,8.6,sd-0.1,sd+0.1,'gateY');hsign(3.4,9.3,1551.9,2.6,'-s','伸縮縫施工','warn');deco(1.8,2.2,8,9.0,1498,1612,'concrete');deco(4.6,4.8,8,9.1,1498,1612,'steel');
+for(let ss=1500;ss<1612;ss+=2.2)deco(4.62,4.72,8,9.05,ss,ss+0.06,'steel');for(let ss=1505;ss<1612;ss+=14){deco(1.9,2.1,9,15,ss,ss+0.2,'steel');deco(1.2,2.1,14.8,15,ss,ss+0.2,'steel');bulb(1.3,14.7,ss+0.1,'#ffd9a0',2);}
+for(let ss=1510;ss<1606;ss+=24){deco(-9,0,-6,7.6,ss,ss+3,'bridgeP');}
+box(2.2,3.2,8,9.05,1532,1533.2,'roadwork');for(const x of[2.6,3.3,4.1])deco(x-0.2,x+0.2,8,8.7,1530+x,1530.4+x,'cone');hsign(3.4,9.5,1531.9,2.4,'-s','道路施工','warn');
+L.bz.push({s0:1478,s1:1486,y0:-9,y1:7.5,lo:[-4.4,2.65],hi:[4.4,4.35]},{s0:1486,s1:1498.2,y0:-9,y1:8.5,lo:[2.65,2.65],hi:[4.35,4.35]},{s0:1498.2,s1:1612,y0:7,y1:30,lo:[2.5,2.5],hi:[4.3,4.3]},
+  {s0:1612,s1:1624,y0:-9,y1:8.5,lo:[2.65,2.65],hi:[4.35,4.35]},{s0:1624,s1:1632,y0:-9,y1:7,lo:[2.65,-2.2],hi:[4.35,2.2]},{s0:1636,s1:1700,y0:-9,y1:5,lo:[-1.3,-1.3],hi:[2.3,2.3]},
+  {s0:1711,s1:1716,y0:-9,y1:3,lo:[-3.6,-0.8],hi:[3.6,0.8]},{s0:1716,s1:1742,y0:-9,y1:3,lo:[-3.4,-3.4],hi:[3.4,3.4]},{s0:1742,s1:1746.2,y0:-9,y1:3,lo:[-3.4,-0.6],hi:[3.4,0.6]},
+  {s0:1746.2,s1:1749,y0:-9,y1:3,lo:[-3.4,-3.4],hi:[3.4,3.4]},{s0:1749,s1:1752.3,y0:-9,y1:3,lo:[-3.4,-0.9],hi:[3.4,0.9]},
+  {s0:1802.5,s1:1822,y0:6,y1:30,lo:[-5,2.0],hi:[7,5.6]},{s0:1822,s1:1836.5,y0:6,y1:30,lo:[2.0,2.0],hi:[5.6,5.6]},{s0:1836.5,s1:1850,y0:9,y1:30,lo:[2.0,2.0],hi:[8.6,8.6]},{s0:1850,s1:1858,y0:9,y1:30,lo:[2.0,3.95],hi:[8.6,6.6]});
+deco(-1200,1200,-2.62,-2.6,1503,1607,'river');for(const ss of[1503,1605])deco(-90,90,-2.6,0,ss,ss+2,'concrete');
+for(let i=0;i<17;i++)box(2.4,4.6,0,8-0.47*(i+1),1612+0.71*i,1612+0.71*(i+1),'stair');deco(4.6,4.75,0,9,1612,1624,'steel');
+deco(-60,60,0.01,0.03,1607,1632,'grass');deco(-1.6,1.6,0.031,0.04,1607,1632,'bikeP');
+box(-200,-2.5,0,6,1632,1636,'levee');box(2.5,200,0,6,1632,1636,'levee');box(-2.5,2.5,3.2,6,1632,1636,'levee');for(const sd of[-1,1])deco(sd*2.5,sd*4.6,0,3.2,1631.6,1632,'gateY');
+/* 成功路：騎樓跑，左邊停滿機車，再過去是車道 */
+for(let ss=1640;ss<1700;ss+=4)deco(-2.0,-1.6,0,3.6,ss,ss+0.4,'concrete');box(2.6,20,0,3.6,1640,1700,'shopS');box(-2,20,3.6,4.0,1640,1700,'concrete');
+let ss7=1640;for(const [len,mat,h] of[[9,'fB',16],[7,'fC',12],[10,'fA',22],[8,'fD',14],[9,'fC',13],[8,'fB',18],[9,'fA',12]]){if(ss7>=1700)break;const e=Math.min(1700,ss7+len);box(2.6,22,4.0,h,ss7,e,mat);deco(2.6,22,h,h+0.2,ss7,e,'roof');hsign(2.56,5.2,(ss7+e)/2,Math.min(len-1.5,6),'-x');vsign(2.1,8.5+Math.random()*2,ss7+1,'-x');ss7=e;}
+curbRow(-1,1641,1699,2.9);deco(-4.3,-4.15,0.012,0.022,1640,1700,'redP');for(let ss=1641;ss<1700;ss+=10)deco(-4.0,-3.9,0,1.1,ss,ss+0.12,'steel');
+box(1.4,2.6,0,1.1,1648,1649.6,'scooterB');deco(1.5,2.5,1.1,1.35,1648.2,1649.4,'dark');
+box(-1.6,2.6,0,0.32,1656,1666,'tile');box(-1.6,2.6,0,0.16,1666,1667,'tile');
+box(0.9,2.6,0,1.25,1671,1672.4,'deliv');deco(1.3,2.3,1.25,1.9,1671.2,1672.2,'delivBox');
+deco(2.0,2.6,0,2.4,1676,1679,'betel');for(let k=0;k<6;k++)bulb(2.2,2.5,1676.3+k*0.5,['#ff2a2a','#2aff6a','#2a8aff','#ffd23a','#ff4ad8','#ffffff'][k],0);hsign(2.05,2.7,1677.5,2.4,'-x','檳榔 香菸','neonG');
+deco(2.62,2.7,0.2,3.4,1683,1693,'claw');hsign(2.56,3.0,1688,4.6,'-x','夾娃娃機','neonP');light(1.5,3,1688,'#ff6ad8');
+hsign(2.56,3.0,1646,3.4,'-x','藥局','lbr');hsign(2.56,3.0,1661,4,'-x','手搖飲','lby');light(1.5,3.2,1660,'#ffe2a8');
+for(let ss=1641;ss<1700;ss+=4.5)bulb(0.4,3.45,ss,'#fff0d0',0);
+roadLanes(-4.4,-16,1630,1720);for(const sd of[-1,1])sideRow(-17.5,1640,1700);
+/* 成功路 × 內湖路口 */
+deco(-2,24,0.0,0.15,1700,1701,'concrete');crossing(1708,8,20,11,4,-42);signal(-4.4,1700.5,'-s');signal(4.4,1715.5,'+s');streetName(4.2,1700.2,'內湖路一段');
+deco(-3.8,-1.2,0.022,0.03,1702.3,1704.6,'white');deco(-3.8,-1.2,0.022,0.03,1711.6,1713.8,'white');
+/* 轉角的便利商店：前門進、後門出 */
+deco(-2,24,0.0,0.15,1715,1716,'concrete');
+box(-30,-4.25,0,8,1716,1754,'fB',{col:false});box(4.25,30,0,9,1716,1754,'fD',{col:false});
+box(-3.9,3.9,3.2,7.6,1716,1754,'fC');deco(-3.9,3.9,7.6,7.8,1716,1754,'roof');
+deco(-3.9,3.9,2.6,3.2,1715.9,1716.05,'storeBand');hsign(0,2.92,1715.85,5.4,'-s','夜貓便利 24H','store');
+for(const sd of[-1,1])box(sd*1.1,sd*3.9,0,3.6,1716,1716.12,'glassS');box(-3.9,3.9,3.1,3.2,1716,1752,'ceil');L.doors.push({s:1716.06,x0:-1.1,x1:1.1,h:2.5,chime:true});
+box(-3.9,3.9,0,0.12,1716,1752,'storeF');for(const sd of[-1,1])box(sd*3.9,sd*4.2,0,3.2,1716,1752,'stationW');
+for(let ss=1717;ss<1752;ss+=1.5)for(const x of[-2.4,0,2.4])bulb(x,3.1,ss,'#f6fbff',0);light(0,3,1722,'#f2f8ff');light(0,3,1738,'#f2f8ff');
+deco(3.45,3.9,0.12,2.3,1720,1746,'fridge');deco(-3.9,-3.45,0.12,2.3,1736,1746,'fridge');
+box(-3.9,-1.6,0.12,1.05,1718.5,1724,'counter');deco(-3.8,-2.0,1.05,1.12,1719,1723.5,'steel');cyl(-1.95,1.05,1720.2,0.28,0.25,'eggPot');L.steam.push({x:-1.95,y:1.35,s:1720.2});deco(-3.4,-2.6,1.12,1.5,1722.4,1723.4,'register');
+cyl(-2.4,1.05,1721.5,0.32,0.18,'oden');L.steam.push({x:-2.4,y:1.3,s:1721.5});
+for(const x of[-1.4,1.6])box(x-0.35,x+0.35,0.12,1.7,1727,1742,'shelf');deco(-3.85,-3.5,0.12,1.4,1727,1734,'shelf');
+deco(-3.7,-3.2,0.12,1.9,1717,1718,'atm');hsign(-3.45,2.25,1717.5,0.9,'+x','ATM','lbb');
+box(0.9,1.5,0.12,0.75,1745,1745.5,'wetSign');
+deco(-0.9,0.9,2.4,3.2,1746,1746.2,'stationW');hsign(0,2.8,1745.95,1.2,'-s','倉庫','lb');
+box(-3.9,-0.9,0.12,3.2,1746,1746.2,'stationW');box(0.9,3.9,0.12,3.2,1746,1746.2,'stationW');
+for(const [x,ss,h] of[[-2.8,1748,1.6],[2.6,1747.5,1.2],[-2.2,1750,1.0],[2.9,1750.5,2.0]])box(x-0.6,x+0.6,0.12,0.12+h,ss,ss+1.1,'cardboard');
+L.glass.push(Object.assign(box(-1.2,1.2,0.12,2.4,1752.05,1752.25,null),{brk:true,kind:'door'}));hsign(0,1.6,1751.95,1.5,'-s','員工專用','lb');
+deco(-3.9,-1.2,0,3.2,1752,1752.3,'stationW');deco(1.2,3.9,0,3.2,1752,1752.3,'stationW');deco(-1.2,1.2,2.4,3.2,1752,1752.3,'stationW');
+/* 後巷：牆跑過施工坑，爬上頂樓加蓋 */
+box(-14,-1.7,0,10,1752,1802.5,'fA',{wall:true});box(1.7,14,0,11,1752,1802.5,'fD',{wall:true});
+for(const [x,ss] of[[-1.7,1758],[1.7,1764],[-1.7,1786],[1.7,1792]])deco(x>0?1.2:-1.7,x>0?1.7:-1.2,2.6,3.3,ss,ss+1.1,'ac');
+for(let ss=1755;ss<1800;ss+=5)deco(-1.7,-1.6,0,9,ss,ss+0.12,'pipe');
+box(-1.7,1.7,0,0.9,1760,1761.4,'trashBin');
+L.pit7={s0:1770,s1:1782};deco(-1.7,1.7,-0.2,-0.1,1770,1782,'dark');for(const sd of[-1,1])deco(sd*1.7,sd*1.2,0,1.0,1769.6,1770,'gateY');hsign(0,1.6,1769.5,2.6,'-s','施工中','warn');
+box(-1.6,1.6,0,1.3,1790,1794,'crate');box(-1.6,1.6,0,2.6,1794,1798,'crate');box(-1.6,1.6,0,3.9,1798,1802.5,'crate');
+box(-6,8,0,6.7,1802.5,1832,'fC');box(-6,8,6.7,7.0,1802.5,1832,'roof');box(1.6,6,7.0,9.3,1822,1832,'tinBlue');deco(1.4,6.2,9.3,9.55,1821.8,1832.2,'tinRust');
+waterTower(-4,7.0,1812,true);for(let ss=1803;ss<1832;ss+=7)bulb(7.2,7.3,ss,'#ffd27a',0);deco(-5.8,-3,7.0,8.4,1804,1808,'pot');
+box(1.6,9,0,11.6,1836.5,1858,'fB');box(1.6,9,11.6,11.9,1836.5,1858,'roof');for(const sd of[1.6,9])deco(sd-0.2,sd+0.2,11.9,12.8,1836.5,1858,'concrete');
+box(2.6,7.4,11.9,13.2,1846,1848,'chiller');
+mrtStation(1862,1912,'內湖',6,1862);deco(-7.3,7.3,10,14.2,1862,1862.4,'stationW');hsign(0,15.6,1861.95,6,'-s','內湖站','lbb');deco(-3.2,3.2,15,16.2,1861.98,1862.02,'board');
+box(-4.8,4.8,8.6,9.7,1862,1990,'viaduct');box(-4.8,4.8,9.7,10,1862,1990,'deck');for(const sd of[-1,1])box(sd*4.8,sd*7.3,8.6,10,1862,1912,'viaduct');
+for(let ss=1870;ss<1990;ss+=24)deco(-1.3,1.3,0,8.6,ss,ss+2.6,'viaduct');for(const tx of[-2.25,2.25])deco(tx-0.25,tx+0.25,10,10.06,1862,1990,'dark');
+sideBldgs(1838,1990,12);
+for(const sd of[-1,1])box(sd*9.5,sd*16,0,6,1800,1836,'fA',{col:false});
+signal(-6,1137.5,'+s');signal(6,1152.5,'-s');signal(-6.5,527.2,'-s');signal(6.5,527.2,'-s');for(const st of[42.25,86.5,134,170])signal(7.5,st+3.6,'-s');
+L.winWhere='內湖站';L.winT='抵達內湖站！';L.nextMsg='下一段：南港（製作中）。';
+/* 彩蛋 */
+egg('cat',2.5,0,120,'頂樓的黑貓');egg('lucky',1.0,0,300,'窄巷的招財貓');egg('charm',3.4,0,458,'福聚宮的平安符');egg('cactus',1.0,6.5,543.5,'鐵窗上的仙人掌');
+egg('balloon',-3.2,0,975,'天台的跨年氣球');egg('plane',3.7,3.55,1228,'機翼上的飛機模型');egg('teaegg',-1.2,0.12,1720.2,'便利商店的茶葉蛋');egg('doll',2.1,0,1688,'夾娃娃機的娃娃');
 L.wheel={x:-330,s:1830,r:36};
 sideBldgs(1110,1180,7);
 
@@ -345,12 +432,16 @@ sideBldgs(548,700,11);sideBldgs(700,840,11);
 L.train={x:-2.25,hw:1.3,y:10,h:3.1,n:4,carL:12.2,gapL:0.5,trig:646,meet:692,v:19,stop:792,dec:2.4};
 const TRB=[];for(let i=0;i<L.train.n;i++)TRB.push({minX:L.train.x-L.train.hw,maxX:L.train.x+L.train.hw,minY:L.train.y,maxY:L.train.y+L.train.h,minS:-1e4,maxS:-1e4,mat:null,col:false,wall:false,npc:null,_st:0,dyn:true});
 L.trainBoxes=TRB;
+const CARB=[];for(const c of L.cross){const K=Math.max(1,Math.floor((c.period-c.green-4.4)/1.15)+1);c.cars=[];
+  for(const ln of c.lanes)for(let k=0;k<K;k++){const sc=k<3,b={minX:0,maxX:0,minY:0,maxY:sc?1.25:1.45,minS:c.s+ln.ds-(sc?0.4:0.9),maxS:c.s+ln.ds+(sc?0.4:0.9),mat:null,col:false,wall:false,npc:null,_st:0,dyn:true,car:true,len:sc?1.9:4.4,sc,k,dir:ln.dir,c};CARB.push(b);c.cars.push(b);}}
+L.carBoxes=CARB;
+for(const [ns,nx] of[[1446,2.2],[1580,3.5],[1652,1.6],[1684,0.1],[1731,-2.6],[1737,2.9],[1821,-2]])L.npcs.push((()=>{const n={x:nx,s:ns,ry:R()*6.28,c:R(),hit:false,hitT:0,dir:1};const b=box(nx-0.28,nx+0.28,nx===-2?7:0,(nx===-2?7:0)+1.7,ns-0.2,ns+0.2,null);b.npc=n;n.box=b;return n;})());
 
-L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0});
-L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'});
-L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1272,x0:0,y:0,type:'grab',act:1256});
+L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});
+L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'});
+L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1272,x0:0,y:0,type:'grab',act:1256},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
 for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;}
-L.shotPts=[64.5,110,296,406,482,600,738,849,940,1262].map(s=>({s,used:false}));
+L.shotPts=[64.5,110,296,406,482,600,738,849,940,1262,1540,1812].map(s=>({s,used:false}));
 
 /* --- 碰撞索引 --- */
 const BK=8,buckets=new Map();let stamp=0;
@@ -358,19 +449,22 @@ for(const b of L.boxes){if(!b.col)continue;const i0=Math.floor(b.minS/BK),i1=Mat
 const qOut=[];
 function near(s0,s1){stamp++;qOut.length=0;const i0=Math.floor(s0/BK),i1=Math.floor(s1/BK);for(let i=i0;i<=i1;i++){const a=buckets.get(i);if(!a)continue;for(const b of a){if(b._st===stamp)continue;b._st=stamp;if(b.col)qOut.push(b);}}
   if(S.tr&&(S.tr.on||S.tr.done))for(const b of TRB)if(b.maxS>=s0-1&&b.minS<=s1+1)qOut.push(b);
+  for(const b of CARB)if(b.col&&b.maxS>=s0-1&&b.minS<=s1+1)qOut.push(b);
   return qOut;}
 function ov(b,x,y,s,h){return x-K.HW<b.maxX-1e-4&&x+K.HW>b.minX+1e-4&&y<b.maxY-1e-3&&y+h>b.minY+1e-3&&s-K.HW<b.maxS-1e-4&&s+K.HW>b.minS+1e-4;}
 function hits(x,y,s,h){for(const b of near(s-1,s+1))if(!b.npc&&ov(b,x,y,s,h))return b;return null;}
 function supportTop(x,y,s){let best=-1e9;for(const b of near(s-1,s+1)){if(b.npc)continue;if(x-K.HW<b.maxX&&x+K.HW>b.minX&&s-K.HW<b.maxS&&s+K.HW>b.minS&&b.maxY<=y+0.02&&b.maxY>best)best=b.maxY;}return best;}
 function bounds(s,y){const w=corridor(s);let lo=-w,hi=w;
+  for(const z of L.bz)if(s>=z.s0&&s<z.s1&&y>=z.y0&&y<z.y1){const u=(s-z.s0)/(z.s1-z.s0);lo=z.lo[0]+(z.lo[1]-z.lo[0])*u;hi=z.hi[0]+(z.hi[1]-z.hi[0])*u;return[lo,hi];}
   if(s>=523&&s<546&&y<6)hi=Math.min(hi,s<527?w+(1.5-w)*(s-523)/4:1.5);
   if(s>=548&&s<566&&y>5.5&&y<10.5){const k=Math.min(1,(s-548)/7.5);lo=-w+(4.35+w)*k;hi=w+(6.05-w)*k;}
   if(s>=556&&s<630&&y>=10.5&&y<12.8){if(s<566){lo=4.4;hi=6.0;}else if(s<622){lo=3.95;hi=6.6;}else{const k=(s-622)/8;lo=3.95-(3.95+w)*k;hi=6.6-(6.6-w)*k;}}
   if(s>=622&&s<630&&y<10.5){const k=(s-622)/8;hi=6.6-(6.6-w)*k;}
   if(s>=764&&s<806&&y<10.6){const k=Math.min(1,(s-764)/6);lo=-w+(w-3.3)*k;hi=Math.min(hi,w-(w-3.25)*k);}
   if(s>=770&&s<806&&y>=10.6&&y<12.8){lo=3.95;hi=s<800?6.6:6.6-(6.6-4.2)*(s-800)/6;}
+  if(s>=1858&&s<1906&&y>=10.6&&y<12.8){lo=3.95;hi=6.6;}
   return[lo,hi];}
-function corridor(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;return 11;}
+function corridor(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;if(s<1404)return 11;if(s<1408)return 11+(1.4-11)*(s-1404)/4;if(s<1426)return 1.4;if(s<1432)return 4;if(s<1468)return 5.2;if(s<1470)return 5.2+(2.2-5.2)*(s-1468)/2;if(s<1474)return 2.2;if(s<1482)return 5;if(s<1632)return 4.4;if(s<1636)return 2.2;if(s<1640)return 2.2;if(s<1700)return 2.6;if(s<1716)return 3.6;if(s<1752)return 3.6;if(s<1802.5)return 1.65;if(s<1832)return 5.6;if(s<1862)return 7;return 4.2;}
 
 /* --- 狀態 --- */
 const S={p:{x:0,y:15,s:6},v:{x:0,y:0},cp:0,over:null};
@@ -388,7 +482,7 @@ function reset(ci){
   S.path=[{x:cp.x||0,y:cp.y,s:cp.s,d:0}];S.pd=0;S.ch=[{d:-K.START_GAP},{d:-K.START_GAP-2.3}];S.gap=K.START_GAP;S.chV=9;
   for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;a.lx=0;}
   for(const n of L.npcs){n.hit=false;n.box.col=true;}
-  for(const g of(L.glass||[]))g.col=true;S.glassN=0;
+  for(const g of(L.glass||[]))g.col=true;S.glassN=0;S.eggs={};S.gt=ci*37;S.carCool=0;S.chBlk=false;for(const b of CARB)b.col=false;
   S.tr={on:false,s:-1e4,v:0,done:false};for(const b of TRB){b.col=false;b.minS=b.maxS=-1e4;}S.riding=false;S.carryV=0;S.boarded=false;S.rides=0;S.zips=0;S.zipU=0;
   S.hp=K.HP;S.aim=null;S.bul=[];S.dashT=0;S.dashDir=0;S.dashCool=0;S.dashBuf=0;S.dashBufDir=0;S.lastDash=-9;
   for(const sp of L.shotPts)sp.used=sp.s<=cp.s+1;
@@ -479,7 +573,7 @@ function step(h){
     for(const b of near(P.s-1,P.s+1).slice()){if(!ov(b,P.x,P.y,P.s,H0))continue;if(b.npc){npcHit(b);continue;}
       if(V.x>0)P.x=b.minX-K.HW-1e-3;else if(V.x<0)P.x=b.maxX+K.HW+1e-3;else{const l=P.x-(b.minX-K.HW),r=(b.maxX+K.HW)-P.x;P.x+=l<r?-l-1e-3:r+1e-3;}V.x=0;}}
   const bd=bounds(P.s,P.y);if(P.x>bd[1]){P.x=bd[1];if(V.x>0)V.x=0;}if(P.x<bd[0]){P.x=bd[0];if(V.x<0)V.x=0;}
-  if(S.mode==='ground'){const top=supportTop(P.x,P.y,P.s);if(top<P.y-0.06){S.mode='air';S.coyote=0.12;S.jumped=false;V.y=0;}else{P.y=Math.max(P.y,top);V.y=0;}}
+  if(S.mode==='ground'){const top=supportTop(P.x,P.y,P.s);if(top<P.y-0.06&&top>P.y-0.56&&!S.jumped){P.y=top;V.y=0;}else if(top<P.y-0.06){S.mode='air';S.coyote=0.12;S.jumped=false;V.y=0;}else{P.y=Math.max(P.y,top);V.y=0;}}
   if(S.mode==='air'||S.mode==='wall'){
     V.y-=(S.mode==='wall'?K.WR_G:K.G)*h;if(V.y<-40)V.y=-40;
     const py=P.y;P.y+=V.y*h;let landTop=-1e9;
@@ -487,13 +581,13 @@ function step(h){
       if(V.y<=0&&py>=b.maxY-0.08){if(b.maxY>landTop)landTop=b.maxY;}
       else if(V.y>0&&py+H0<=b.minY+0.08){P.y=b.minY-H0-1e-3;V.y=0;}}
     if(landTop>-1e8){land(landTop,-V.y);if(S.over)return;}
-    else if(P.y<-3){die('pit');return;}
+    else if(P.y<-3){die(P.s>1500&&P.s<1612?'river':'pit');return;}
     else if(S.mode==='air'){const z=L.zip;if(z&&P.s>=z.s0-1&&P.s<=z.s0+4&&Math.abs(P.x-z.x0)<1.6){const yc=z.y0+(z.y1-z.y0)*Math.max(0,(P.s-z.s0)/(z.s1-z.s0));if(P.y+2.45>yc&&P.y+1.0<yc){S.mode='zip';S.zipU=Math.max(0,(P.s-z.s0)/z.len);S.dashT=0;V.y=0;S.zips=(S.zips||0)+1;style(250,'滑索！');emit('zip');}}if(S.mode==='air')tryWall();}
     else if(S.mode==='wall'){S.wall.t-=h;if(S.wall.t<=0||wallAt(S.wall.side,S.wall.x)===null)endWall();}
   }
   const ps=P.s;P.s+=(S.speed+(S.mode==='air'?S.carryV:0))*h;
   let hb=null,lowY=1e9;
-  for(const b of near(P.s-1.5,P.s+1.5).slice()){if(!ov(b,P.x,P.y,P.s,H0))continue;if(b.npc){npcHit(b);continue;}if(b.brk&&b.col&&S.speed>1){b.col=false;S.speed*=0.92;S.glassN=(S.glassN||0)+1;style(250,'破窗而入！');emit('glass',{x:P.x,y:P.y+1.2,s:b.minS});continue;}if(b.minY<lowY)lowY=b.minY;if(!hb||b.maxY>hb.maxY)hb=b;}
+  for(const b of near(P.s-1.5,P.s+1.5).slice()){if(!ov(b,P.x,P.y,P.s,H0))continue;if(b.npc){npcHit(b);continue;}if(b.brk&&b.col&&S.speed>1){b.col=false;S.speed*=0.92;S.glassN=(S.glassN||0)+1;style(250,b.kind==='door'?'撞開後門！':'破窗而入！');emit('glass',{x:P.x,y:P.y+1.2,s:b.minS,kind:b.kind||'glass'});continue;}if(b.minY<lowY)lowY=b.minY;if(!hb||b.maxY>hb.maxY)hb=b;}
   if(hb){let top=hb.maxY;
     for(let k=0;k<3;k++){let up=null;for(const b of near(P.s-1.5,P.s+1.5)){if(b.npc||Math.abs(b.minY-top)>0.06||b.maxY<=top)continue;if(P.x-K.HW<b.maxX&&P.x+K.HW>b.minX&&b.minS<=P.s+K.HW+0.4&&b.maxS>P.s)up=up&&up.maxY>b.maxY?up:b;}if(!up)break;top=up.maxY;}
     frontal({minY:lowY,maxY:top,minS:hb.minS},ps,H0);}
@@ -536,6 +630,14 @@ function stepShoot(h){
   if(S.bul.length&&S.bul.every(b=>b.dead))S.bul.length=0;
 }
 function layoutTrain(){const T=L.train;for(let i=0;i<T.n;i++){const b=TRB[i];b.maxS=S.tr.s-i*(T.carL+T.gapL);b.minS=b.maxS-T.carL;b.col=true;}}
+function crossPhase(c,t){const tc=((t+c.off)%c.period+c.period)%c.period;return{tc,green:tc<c.green,left:c.green-tc,flash:tc<c.green&&c.green-tc<4};}
+function stepCars(h){S.gt+=h;if(S.carCool>0)S.carCool-=h;const P=S.p;
+  for(const c of L.cross){if(Math.abs(P.s-c.s)>90){for(const b of c.cars)b.col=false;continue;}const ph=crossPhase(c,S.gt),span=c.x1-c.x0;
+    for(const b of c.cars){b.col=false;for(const tc of[ph.tc,ph.tc+c.period]){const d=c.v*(tc-(c.green+0.4+b.k*1.15));if(d<0||d>span+b.len)continue;
+      const x=b.dir>0?c.x0+d:c.x1-d;b.minX=x-b.len/2;b.maxX=x+b.len/2;b.col=true;break;}
+      if(b.col&&ov(b,P.x,P.y,P.s,H())&&P.y<b.maxY-0.25&&!(S.carCool>0)){S.carCool=1.3;S.hp--;S.combo=0;S.flow=0;S.speed=Math.min(S.speed,4.5);S.stumbleT=0.5;emit('carHit',b.sc?'scooter':'car');if(S.hp<=0){die('car');return;}}}}
+  for(const e of L.eggs)if(!S.eggs[e.id]&&Math.abs(P.x-e.x)<1.05&&Math.abs(P.s-e.s)<1.05&&P.y<e.y+1.2&&P.y+2.1>e.y){S.eggs[e.id]=1;style(150,'彩蛋：'+e.name);emit('egg',e);}}
+function chaserBlocked(d){const cs=sample(d).s;for(const c of L.cross){if(Math.abs(cs-c.s)<c.half&&!crossPhase(c,S.gt).green)return c;}return null;}
 function stepTrain(h){
   const T=L.train,P=S.p,tr=S.tr;
   if(!tr.on&&!tr.done){S.riding=false;if(P.s>=T.trig&&P.s<T.stop-30){tr.on=true;const tm=Math.max(0,T.meet-P.s)/Math.max(6,S.speed);tr.s=Math.min(P.s-8,T.meet-T.v*tm);tr.v=T.v;layoutTrain();emit('train');}return;}
@@ -561,9 +663,9 @@ function update(dtR,inp){
   if(inp.dash){S.dashBuf=0.15;S.dashBufDir=inp.dash;}
   S.lat=inp.lat||0;
   const n=Math.max(1,Math.ceil(dt*150)),h=dt/n;
-  for(let i=0;i<n&&!S.over;i++){step(h);if(!S.over)stepTrain(h);if(!S.over)stepAmb(h);if(!S.over)stepShoot(h);}
+  for(let i=0;i<n&&!S.over;i++){step(h);if(!S.over)stepTrain(h);if(!S.over)stepCars(h);if(!S.over)stepAmb(h);if(!S.over)stepShoot(h);}
   if(S.over)return;
-  const gap=S.pd-S.ch[0].d,v=K.CH_V+Math.max(0,Math.min(5,(gap-14)*0.35));
+  const gap=S.pd-S.ch[0].d,blk=chaserBlocked(S.ch[0].d+0.8),v=blk?0:K.CH_V+Math.max(0,Math.min(5,(gap-14)*0.35));if(blk&&!S.chBlk)emit('chBlock');S.chBlk=!!blk;
   S.ch[0].d+=v*dt;S.ch[1].d=S.ch[0].d-2.3;S.gap=S.pd-S.ch[0].d;S.chV=v;
   if(S.gap<0.9){die('caught');return;}
   S.flow=Math.max(0,S.flow-0.035*dt);
@@ -590,5 +692,5 @@ function sample(d){
   return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,s:a.s+(b.s-a.s)*u,dx:b.x-a.x,ds:b.s-a.s};
 }
 reset(0);
-return{K,L,S,OPT,reset,update,drain,sample,corridor,bounds,supportTop};
+return{K,L,S,OPT,crossPhase,reset,update,drain,sample,corridor,bounds,supportTop};
 })();
