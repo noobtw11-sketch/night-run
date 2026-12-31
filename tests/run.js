@@ -5,7 +5,7 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1320)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1334)];
 
 function run(opt = {}) {
   C.reset(opt.cp || 0); C.drain();
@@ -24,7 +24,7 @@ function run(opt = {}) {
     inp.lat = S.mode === 'wall' ? 0 : Math.max(-1, Math.min(1, (tx - S.p.x) * 2));
     C.update(1 / 60, inp);
     for (const e of C.drain()) {
-      if (e.t === 'bnear' && !opt.noDash) { dashAt = t + (opt.delay || 0); dashDir = S.p.x >= 0 ? -1 : 1; }
+      if (e.t === 'bnear' && !opt.noDash) { const bd = C.bounds(S.p.s, S.p.y); dashAt = t + (opt.delay || 0); dashDir = (S.p.x - bd[0]) > (bd[1] - S.p.x) ? -1 : 1; }
       if (e.t === 'bdodge' || e.t === 'hit' || e.t === 'spark') holdX = null;
       if (e.t === 'lunge' && !opt.noDodge) { react = e.d.type === 'grab' ? 'slide' : 'jump'; reactAt = t + (opt.delay || 0); }
     }
