@@ -8,8 +8,8 @@ const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
 const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1334), J(1553.4), J(1768.6), J(1801.4), J(1821.3), J(1831.6), J(1857.6), D(1928), D(2001.5), J(2009.6), J(2048.6), J(2091.4), J(2229.4), D(2489.5), D(2779.5)];
 
 function run(opt = {}) {
-  C.OPT.tut = !opt.noTut;
-  C.reset(opt.cp || 0); C.drain();
+  C.OPT.tut = !opt.noTut; C.OPT.goal = opt.goal || 0;
+  C.reset(opt.cp || 0, true); C.drain();
   const acts = (opt.acts || PLAN).map(a => ({ ...a, done: false }));
   let t = 0, react = null, reactAt = 0, dashAt = -1, dashDir = 0, holdX = null, minGap = 99;
   while (!S.over && t < 330) {
@@ -35,6 +35,7 @@ function run(opt = {}) {
   return { over: S.over, s: +S.p.s.toFixed(1), t: +t.toFixed(1), minGap: +minGap.toFixed(1), hp: S.hp };
 }
 const without = s => PLAN.filter(a => a.s !== s);
+const cpAt = s => { const i = L.cps.findIndex(c => c.s === s); if (i < 0) throw new Error('沒有這個檢查點 ' + s); return i; };
 const board = {
   tx: S => (S.p.s > 666 && S.p.s < 730 && !S.riding && S.p.y >= 12.3 && S.mode !== 'ground') ? -2.25 : (S.p.s > 666 && S.p.s < 725 && !S.riding && S.p.y < 12.3) ? -4.05 : S.riding ? -2.25 : 0,
   hook: (S, C, inp) => { if (!S.riding && S.p.y > 12.3 && S.p.y < 12.5 && S.mode === 'ground' && C.L.trainBoxes.find(b => b.col && b.minS < S.p.s + 1 && b.maxS > S.p.s + 3)) inp.jump = true; }
@@ -57,13 +58,19 @@ const cases = [
   ['從第 9 個檢查點出發（內湖）', { cp: 8, acts: PLAN.filter(a => a.s > 1434) }, 'win'],
   ['不跳橋上的伸縮縫', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1553.4) }, 'river'],
   ['後巷不貼牆跑', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1768.6) }, 'pit'],
-  ['從南港出發', { cp: 10, acts: PLAN.filter(a => a.s > 1990) }, 'win'],
-  ['雙塔之間不牆跑', { cp: 10, acts: PLAN.filter(a => a.s > 1990 && a.s !== 2048.6) }, 'fall'],
-  ['從松山出發（彩虹橋）', { cp: 12, acts: PLAN.filter(a => a.s > 2316) }, 'win'],
-  ['從信義出發', { cp: 14, acts: PLAN.filter(a => a.s > 2660) }, 'win'],
-  ['夜市招牌不滑鏟', { cp: 13, acts: PLAN.filter(a => a.s > 2448 && a.s !== 2489.5) }, 'caught'],
+  ['從南港出發', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990) }, 'win'],
+  ['雙塔之間不牆跑', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990 && a.s !== 2048.6) }, 'fall'],
+  ['從松山出發（彩虹橋）', { cp: cpAt(2316), acts: PLAN.filter(a => a.s > 2316) }, 'win'],
+  ['從信義出發', { cp: cpAt(2660), acts: PLAN.filter(a => a.s > 2660) }, 'win'],
+  ['夜市招牌不滑鏟', { cp: cpAt(2448), acts: PLAN.filter(a => a.s > 2448 && a.s !== 2489.5) }, 'caught'],
   ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : 0), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
 ];
+// 選關：每一段的起點都要能跑到 101，也要能只跑那一段
+L.segs.forEach((g, i) => {
+  const ci = L.segCp[i], s0 = L.cps[ci].s, end = i + 1 < L.segs.length ? L.segs[i + 1].s : L.finishS;
+  cases.push(['選關 ' + g.n + ' → 101', { cp: ci, acts: PLAN.filter(a => a.s > s0) }, 'win']);
+  cases.push(['選關 只跑 ' + g.n, { cp: ci, goal: end, acts: PLAN.filter(a => a.s > s0), check: S => S.p.s < end + 3 }, 'win']);
+});
 let fail = 0;
 for (const [name, opt, want] of cases) {
   const r = run(opt); const ok = (Array.isArray(want) ? want.includes(r.over) : r.over === want) && (!opt.check || opt.check(S)); if (!ok) fail++;

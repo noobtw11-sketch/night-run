@@ -1,9 +1,13 @@
 package tw.noobtw11.nightrun;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -41,12 +45,41 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
 
+        web.addJavascriptInterface(new Bridge(), "NRApp");
+
         setContentView(web);
         hideBars();
         if (state == null) {
             web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
         } else {
             web.restoreState(state);
+        }
+    }
+
+    /** 讓網頁可以叫出 Android 的分享選單（傳到 LINE）和複製文字。只有 App 自己的頁面會載入。 */
+    private class Bridge {
+        @JavascriptInterface
+        public void share(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, text);
+                    startActivity(Intent.createChooser(send, "傳給朋友"));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void copy(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("夜奔", text));
+                }
+            });
         }
     }
 

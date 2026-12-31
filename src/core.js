@@ -5,7 +5,7 @@ const K={G:26,JUMP_V:8.6,RUN_BASE:10.4,RUN_MAX:14.8,LAT:6.2,HW:0.3,H_STAND:1.75,
 function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const R=mul(20261216);
 const pick=a=>a[Math.floor(R()*a.length)];
-const OPT={tut:true};
+const OPT={tut:true,goal:0}; // goal：這一局的終點（0 = 一路跑到 101）
 const L={eggs:[],cross:[],bz:[],sigs:[],doors:[],fires:[],arches:[],planes:[],pools:[],steam:[],boxes:[],cyls:[],signs:[],bulbs:[],lights:[],hints:[],amb:[],npcs:[],cps:[],segs:[],streets:[],finishS:3075};
 function box(x0,x1,y0,y1,s0,s1,mat,o){o=o||{};const b={minX:Math.min(x0,x1),maxX:Math.max(x0,x1),minY:Math.min(y0,y1),maxY:Math.max(y0,y1),minS:Math.min(s0,s1),maxS:Math.max(s0,s1),mat:mat||null,col:o.col!==false,wall:!!o.wall,npc:null,_st:0};L.boxes.push(b);return b;}
 function deco(x0,x1,y0,y1,s0,s1,mat){return box(x0,x1,y0,y1,s0,s1,mat,{col:false});}
@@ -551,8 +551,11 @@ const CARB=[];for(const c of L.cross){const K=Math.max(1,Math.floor((c.period-c.
 L.carBoxes=CARB;
 for(const [ns,nx] of[[1446,2.2],[1580,3.5],[1652,1.6],[1684,0.1],[1731,-2.6],[1737,2.9],[1821,-2]])L.npcs.push((()=>{const n={x:nx,s:ns,ry:R()*6.28,c:R(),hit:false,hitT:0,dir:1};const b=box(nx-0.28,nx+0.28,nx===-2?7:0,(nx===-2?7:0)+1.7,ns-0.2,ns+0.2,null);b.npc=n;n.box=b;return n;})());
 
-L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});L.cps.sort((a,b)=>a.s-b.s);
+L.cps.push({s:6,y:15},{s:173.5,y:12},{s:339,y:0},{s:571,x:5.2,y:11},{s:808,y:10},{s:940,y:12},{s:1080,y:4},{s:1190,y:0},{s:1434,y:0},{s:1641,x:0.5,y:0});L.cps.sort((a,b)=>a.s-b.s);L.cps.forEach((c,i)=>c.gt=i*37);
+L.cps.push({s:1896,x:5.2,y:11,gt:10*37-8.2},{s:2284,x:5.2,y:11,gt:12*37-2.9}); // gt：讓號誌時相和從下一個檢查點出發時一樣L.cps.sort((a,b)=>a.s-b.s); // 選關用：內湖站月台（⑧ 起點）、南港展覽館站月台（⑨ 起點）
 L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'},{s:1906,n:'⑧ 南港',sub:'文湖線高架 → 軟體園區頂樓 → 南港展覽館'},{s:2284,n:'⑨ 松山',sub:'彩虹橋 → 饒河夜市 → 松山車站'},{s:2650,n:'⑩ 信義',sub:'空橋 → 跨年人潮 → 101'});
+// 選關：每一段從離起點最近的檢查點出發
+L.segCp=L.segs.map((g,i)=>{if(i===0)return 0;let b=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s)+(c.s<g.s?0:6);if(d<bd){bd=d;b=k;}});return b;});
 L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1272,x0:0,y:0,type:'grab',act:1256},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
 for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;}
 L.shotPts=[110,406,600,849,1262,1540,1812,1945,2120,2470,2740,2950].map(s=>({s,used:false}));
@@ -588,7 +591,7 @@ function drain(){const e=events;events=[];return e;}
 function H(){return(S.slideT>0||S.rollT>0)?K.H_LOW:K.H_STAND;}
 function style(p,label){S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);const pts=Math.round(p*(1+Math.min(S.combo,10)*0.1));S.style+=pts;emit('style',{p:pts,label,combo:S.combo});}
 
-function reset(ci){
+function reset(ci,fresh){
   const cp=L.cps[ci];S.cp=ci;
   S.p.x=cp.x||0;S.p.y=cp.y;S.p.s=cp.s;S.v.x=0;S.v.y=0;S.speed=K.RUN_BASE;S.mode='ground';
   S.slideT=0;S.rollT=0;S.stumbleT=0;S.coyote=0;S.jumpBuf=0;S.slideBuf=0;S.rollQ=false;S.jumped=false;S.lastWall=0;S.wallN=0;S.wrCool=0;S.wall=null;S.vk=null;S.ck=null;
@@ -596,11 +599,11 @@ function reset(ci){
   S.path=[{x:cp.x||0,y:cp.y,s:cp.s,d:0}];S.pd=0;S.ch=[{d:-K.START_GAP},{d:-K.START_GAP-2.3}];S.gap=K.START_GAP;S.chV=9;
   for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;a.lx=0;}
   for(const n of L.npcs){n.hit=false;n.box.col=true;}
-  for(const g of(L.glass||[]))g.col=true;S.glassN=0;S.eggs={};S.gt=ci*37;S.carCool=0;S.chBlk=false;for(const b of CARB)b.col=false;
+  for(const g of(L.glass||[]))g.col=true;S.glassN=0;S.eggs={};S.gt=cp.gt!=null?cp.gt:ci*37;S.carCool=0;S.chBlk=false;for(const b of CARB)b.col=false;
   S.tr={on:false,s:-1e4,v:0,done:false};for(const b of TRB){b.col=false;b.minS=b.maxS=-1e4;}S.riding=false;S.carryV=0;S.boarded=false;S.rides=0;S.zips=0;S.zipU=0;
   S.hp=K.HP;S.aim=null;S.bul=[];S.dashT=0;S.dashDir=0;S.dashCool=0;S.dashBuf=0;S.dashBufDir=0;S.lastDash=-9;
   for(const sp of L.shotPts)sp.used=sp.s<=cp.s+1;
-  if(ci===0||S.runTime===undefined){S.style=0;S.runTime=0;S.dodges=0;S.rolls=0;S.wallruns=0;S.maxCombo=0;S.retries=0;S.bdodges=0;S.shots=0;}else S.retries++;
+  if(ci===0||fresh||S.runTime===undefined){S.style=0;S.runTime=0;S.dodges=0;S.rolls=0;S.wallruns=0;S.maxCombo=0;S.retries=0;S.bdodges=0;S.shots=0;}else S.retries++;
   S.seg=-1;for(let i=0;i<L.segs.length;i++)if(cp.s>=L.segs[i].s)S.seg=i;
   events=[];emit('reset',ci);
 }
@@ -795,7 +798,7 @@ function update(dtR,inp){
   S.alert=al;
   for(let i=S.cp+1;i<L.cps.length;i++)if(P.s>=L.cps[i].s&&S.mode==='ground'){S.cp=i;emit('cp',i);}
   let sg=0;for(let i=0;i<L.segs.length;i++)if(P.s>=L.segs[i].s)sg=i;if(sg!==S.seg){S.seg=sg;emit('seg',sg);}
-  if(P.s>=L.finishS){S.over='win';S.overT=0;emit('win');}
+  if(P.s>=(OPT.goal||L.finishS)){S.over='win';S.overT=0;emit('win');}
 }
 function sample(d){
   const p=S.path;

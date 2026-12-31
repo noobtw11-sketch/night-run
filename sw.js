@@ -1,6 +1,6 @@
 // 離線快取：先上網拿最新版，沒網路時用快取，所以更新後打開就是新版。
-const CACHE = 'night-run-v6';
-const FILES = ['./', 'index.html', 'src/core.js', 'src/game.js', 'vendor/three.module.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'map/taipei.png', 'map/meta.json'];
+const CACHE = 'night-run-v7';
+const FILES = ['./', 'index.html', 'src/core.js', 'src/net.js', 'src/game.js', 'vendor/three.module.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'map/taipei.png', 'map/meta.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
