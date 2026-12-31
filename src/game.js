@@ -167,10 +167,24 @@ const M={
   grate:lam({map:plainTex('#5a6068',(g,w,h)=>{g.fillStyle='#2a2e34';for(let y=0;y<h;y+=10)for(let x=0;x<w;x+=10)g.fillRect(x+2,y+2,6,6);}),emissive:'#101216'}),
   glass2:new THREE.MeshLambertMaterial({color:'#9fd8ff',emissive:'#1a3a52',transparent:true,opacity:.55}),
   solar:lam({color:'#1f3c6e',emissive:'#0c1a33'}),pot:lam({color:'#8a4b2e'}),plant:lam({color:'#2f6b3a',emissive:'#0a1a0c'}),
+  /* 南港車站、流行音樂中心 */
+  tileW:lam({map:plainTex('#e4e7ea',(g,w,h)=>{g.fillStyle='#c4c9cf';for(let x=0;x<w;x+=16)g.fillRect(x,0,1,h);for(let y=0;y<h;y+=16)g.fillRect(0,y,w,1);speck(g,w,h,80,.04);}),emissive:'#4a4e54'}),
+  tileF:lam({map:plainTex('#a9adb2',(g,w,h)=>{g.fillStyle='#8a8f96';for(let x=0;x<w;x+=32)g.fillRect(x,0,2,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,2);speck(g,w,h,200,.06);}),emissive:'#26282c'}),
+  ceilW:lam({map:plainTex('#d6dade',(g,w,h)=>{g.fillStyle='#f8fbff';for(let y=8;y<h;y+=32)g.fillRect(0,y,w,6);g.fillStyle='#b8bec6';for(let x=0;x<w;x+=32)g.fillRect(x,0,1,h);}),emissive:'#8a9098'}),
+  pdoor:new THREE.MeshLambertMaterial({map:plainTex('rgba(0,0,0,0)',(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(160,210,240,.35)';g.fillRect(0,0,w,h);g.fillStyle='#c8cdd3';g.fillRect(0,0,w,6);g.fillRect(0,0,5,h);g.fillRect(w-5,0,5,h);g.fillRect(w/2-2,0,4,h);}),transparent:true,emissive:'#1a3040',depthWrite:false}),
+  trainBL:lam({map:plainTex('#e9ecef',(g,w,h)=>{g.fillStyle='#1f5fbf';g.fillRect(0,h*0.66,w,h*0.1);g.fillRect(0,h*0.2,w,4);g.fillStyle='#22303c';for(let x=6;x<w;x+=32)g.fillRect(x,h*0.25,22,h*0.3);}),emissive:'#4a5058'}),
+  thsr:lam({map:plainTex('#f2f3f5',(g,w,h)=>{g.fillStyle='#1c2430';g.fillRect(0,h*0.3,w,h*0.2);g.fillStyle='#f0702a';g.fillRect(0,h*0.55,w,h*0.07);g.fillStyle='#1c2430';g.fillRect(0,h*0.64,w,h*0.03);}),emissive:'#4a4e54'}),
+  tra:lam({map:plainTex('#eef0f2',(g,w,h)=>{g.fillStyle='#24346a';g.fillRect(0,h*0.28,w,h*0.24);g.fillStyle='#f2c400';g.fillRect(0,h*0.56,w,h*0.05);g.fillStyle='#d23a3a';g.fillRect(0,h*0.63,w,h*0.03);}),emissive:'#44484e'}),
+  tmcRoof:lam({map:plainTex('#8d969f',(g,w,h)=>{for(let i=0;i<14;i++){g.fillStyle='rgba(200,220,255,'+(0.06+rnd()*0.12).toFixed(2)+')';g.beginPath();const x=rnd()*w,y=rnd()*h;g.moveTo(x,y);g.lineTo(x+40,y+10);g.lineTo(x+10,y+44);g.fill();}g.strokeStyle='rgba(20,26,34,.45)';g.lineWidth=2;for(let x=-h;x<w;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x+h,h);g.stroke();}}),emissive:'#262c34'}),
+  tmcWall:lam({map:plainTex('#2c3138',(g,w,h)=>{g.fillStyle='#4a525c';for(let x=0;x<w;x+=6)g.fillRect(x,0,2,h);g.fillStyle='rgba(160,200,255,.25)';for(let y=0;y<h;y+=24)g.fillRect(0,y,w,2);}),emissive:'#0e1216'}),
+  tmcGlass:(()=>{const c=cv(128,128),e=cv(128,128),g=c.getContext('2d'),q=e.getContext('2d');g.fillStyle='#2a3848';g.fillRect(0,0,128,128);q.fillStyle='#000';q.fillRect(0,0,128,128);const cs=['#9fe8ff','#c9b8ff','#ffb3f0','#e8f6ff','#6ac8ff'];
+    for(let y=0;y<128;y+=8)for(let x=0;x<128;x+=8){const k=rnd();if(k<0.55){const col=cs[Math.floor(rnd()*cs.length)];g.fillStyle=col;g.fillRect(x+1,y+1,6,6);q.fillStyle=k<0.3?col:'#202838';q.fillRect(x+1,y+1,6,6);}}
+    return lam({map:T(c),emissive:0xffffff,emissiveMap:T(e),emissiveIntensity:0.75});})(),
+  archW:lam({color:'#e8ecf0',emissive:'#6a7078'}),
   stallR:lam({map:stripes('#c8323a','#f3e2c0'),emissive:'#2a0c0e'}),stallY:lam({map:stripes('#e0a020','#fff3d0'),emissive:'#2a1e06'}),stallB:lam({map:stripes('#2f6fc0','#eef3ff'),emissive:'#0c1830'}),
 };
 {const o=officeTex(.42,'#1a2234');M.office=lam({map:T(o.c),emissive:0xffffff,emissiveMap:T(o.e),emissiveIntensity:0.55});}
-const TILE={mallA:[6,8],mallB:[6,8],podium101:[8,12],plaza:[2,2],barrier2:[2,1.1],stationGlass:[6,8],bridgeW:[2,2],expoRoof:[4,4],river:[30,30],levee:[4,6],bridgeD:[4,4],shelf:[1.2,1.6],fridge:[1.4,2.2],storeF:[1.2,1.2],cardboard:[1.1,1.1],asphalt2:[8,8],gateY:[0.6,0.6],crateG:[0.6,0.4],templeR:[1,1],templeW:[2,2],seafood:[1.9,1.9],tank2:[1.6,1.9],iceC:[1,1],apronC:[10,10],terminal:[6,8.3],uld:[1.2,1.7],runway:[20,20],grass:[8,8],louver:[2,4.2],platform:[2,2],psdH:[2.6,0.55],stair:[3,0.46],shopS:[2.6,2.9],cage:[1.6,1.6],stationW:[4,5.7],tile:[2,2],ceil:[3,3],gate:[3.4,1.05],fare:[1.2,2],escal:[2,0.44],fence:[2,2.6],plane:[3,4.2],jetb:[3,4.1],terminal:[3,3],bag:[1,1],chiller:[3,1.2],grate:[0.8,0.8],deck:[3,3],barrier:[2.2,4.6],cabinet:[1.2,1.2],stallR:[0.9,0.9],stallY:[0.9,0.9],stallB:[0.9,0.9],fA:[6,6],fB:[6,6],fC:[6,6],fD:[6,6],office:[8,8],roof:[5,5],tinBlue:[2.4,2.4],tinRust:[2.4,2.4],asphalt:[7,7],concrete:[3,3],hazard:[1.2,1.2],crate:[0.55,0.55],ac:[0.9,0.7],awnR:[1.1,1.1],awnB:[1.1,1.1],awnG:[1.1,1.1],viaduct:[4,4],sheet:[1.6,1.6],food:[0.8,0.8]};
+const TILE={tileW:[2,2],tileF:[2,2],ceilW:[3,3],pdoor:[2.1,2.3],trainBL:[16,3.4],thsr:[20,3.9],tra:[18,3.8],tmcRoof:[4,4],tmcWall:[3,3],tmcGlass:[3,3],mallA:[6,8],mallB:[6,8],podium101:[8,12],plaza:[2,2],barrier2:[2,1.1],stationGlass:[6,8],bridgeW:[2,2],expoRoof:[4,4],river:[30,30],levee:[4,6],bridgeD:[4,4],shelf:[1.2,1.6],fridge:[1.4,2.2],storeF:[1.2,1.2],cardboard:[1.1,1.1],asphalt2:[8,8],gateY:[0.6,0.6],crateG:[0.6,0.4],templeR:[1,1],templeW:[2,2],seafood:[1.9,1.9],tank2:[1.6,1.9],iceC:[1,1],apronC:[10,10],terminal:[6,8.3],uld:[1.2,1.7],runway:[20,20],grass:[8,8],louver:[2,4.2],platform:[2,2],psdH:[2.6,0.55],stair:[3,0.46],shopS:[2.6,2.9],cage:[1.6,1.6],stationW:[4,5.7],tile:[2,2],ceil:[3,3],gate:[3.4,1.05],fare:[1.2,2],escal:[2,0.44],fence:[2,2.6],plane:[3,4.2],jetb:[3,4.1],terminal:[3,3],bag:[1,1],chiller:[3,1.2],grate:[0.8,0.8],deck:[3,3],barrier:[2.2,4.6],cabinet:[1.2,1.2],stallR:[0.9,0.9],stallY:[0.9,0.9],stallB:[0.9,0.9],fA:[6,6],fB:[6,6],fC:[6,6],fD:[6,6],office:[8,8],roof:[5,5],tinBlue:[2.4,2.4],tinRust:[2.4,2.4],asphalt:[7,7],concrete:[3,3],hazard:[1.2,1.2],crate:[0.55,0.55],ac:[0.9,0.7],awnR:[1.1,1.1],awnB:[1.1,1.1],awnG:[1.1,1.1],viaduct:[4,4],sheet:[1.6,1.6],food:[0.8,0.8]};
 
 /* ---------- geometry merge ---------- */
 function mergeGeos(gs){
@@ -286,7 +300,7 @@ function buildSky(){
   for(let i=0;i<90;i++){const side=rnd()<.5?-1:1,x=side*(140+rnd()*620),s=-400+rnd()*1900,w=20+rnd()*45,d=20+rnd()*45,h=40+rnd()*rnd()*230;
     const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv;const dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const j=f*4+k;uv.setXY(j,uv.getX(j)*dims[f][0]/18,uv.getY(j)*dims[f][1]/18);}
     g.translate(x,h/2-2,-s);geos.push(g);}
-  for(let i=0;i<60;i++){let x=-900+rnd()*1800;if(Math.abs(x)<140)x=(x<0?-1:1)*(140+rnd()*300);const z=2300+rnd()*1300,w=24+rnd()*40,h=40+rnd()*rnd()*190,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-z);geos.push(g);}
+  for(let i=0;i<60;i++){let x=-900+rnd()*1800;if(Math.abs(x)<140)x=(x<0?-1:1)*(140+rnd()*300);const z=2300+rnd()*1750,w=24+rnd()*40,h=40+rnd()*rnd()*190,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-z);geos.push(g);}
   for(let i=0;i<26;i++){let x=-900+rnd()*1800;if(Math.abs(x)<160)x=(x<0?-1:1)*(160+rnd()*200);if(Math.abs(x+330)<70)x+=160;const s=1790+rnd()*520,w=24+rnd()*46,h=30+rnd()*rnd()*150,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-s);geos.push(g);}
   const sk=new THREE.Mesh(mergeGeos(geos),skyMat);sk.frustumCulled=false;scene.add(sk);
   /* 101 剪影 */
@@ -537,6 +551,8 @@ const EGGM={};const EGG=(L.eggs||[]).map(e=>{const g=new THREE.Group(),m=(c,em)=
   else if(e.id==='kite'){const k=new THREE.Mesh(new THREE.OctahedronGeometry(0.4,0),m('#ff5a3a','#601808'));k.scale.set(1,1.3,0.12);k.position.y=1.6;g.add(k);bx(0.02,1.2,0.02,'#eeeeee',0,0.8,0);}
   else if(e.id==='pepper'){const o=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,8),m('#c8862a','#4a2a08'));o.scale.set(1,0.6,1);o.position.y=0.15;g.add(o);}
   else if(e.id==='glasses'){bx(0.5,0.16,0.04,'#ffd23a',0,1.55,0);bx(0.16,0.12,0.05,'#ff3d9a',-0.14,1.55,0.01);bx(0.16,0.12,0.05,'#3ae2ff',0.14,1.55,0.01);}
+  else if(e.id==='bento'){bx(0.42,0.12,0.3,'#c8323a',0,0.06,0);bx(0.4,0.04,0.28,'#f3e2c0',0,0.14,0);bx(0.12,0.06,0.1,'#8a4b2e',0.08,0.18,0);bx(0.1,0.05,0.08,'#e8c04a',-0.1,0.18,0.04);}
+  else if(e.id==='vinyl'){const o=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.03,24),m('#111114','#050506'));o.rotation.x=Math.PI/2.4;o.position.y=0.4;g.add(o);const l=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.035,16),m('#ff3d9a','#601030'));l.rotation.x=Math.PI/2.4;l.position.y=0.4;g.add(l);}
   else if(e.id==='doll'){bx(0.34,0.36,0.26,'#ff8ac8',0,0.2,0);bx(0.3,0.28,0.26,'#ff8ac8',0,0.52,0);bx(0.09,0.09,0.09,'#ff8ac8',0.1,0.7,0);bx(0.09,0.09,0.09,'#ff8ac8',-0.1,0.7,0);}
   else{bx(0.24,0.32,0.04,'#e8c04a',0,0.3,0);bx(0.18,0.08,0.05,'#c8102e',0,0.36,0.01);}
   const sp=new THREE.BufferGeometry();const pp=[];for(let i=0;i<8;i++)pp.push(Math.cos(i)*0.55,0.3+(i%3)*0.25,Math.sin(i)*0.55);sp.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
@@ -573,6 +589,9 @@ function updShards(dt){if(shT<0)return;shT+=dt;for(let i=0;i<SH;i++){shV[i*3+1]-
 
 /* ---------- 起飛的飛機 ---------- */
 const jet={g:planeGroup('A321',3),t:-1},taxiP=planeGroup('A330',0);jet.g.visible=false;
+/* 準備起飛的那架：跟著 core 的位置跑，過了起飛點就抬頭飛過航廈 */
+const tkf=L.taxi?planeGroup(L.taxi.type,L.taxi.liv):null;
+function updTakeoff(){if(!tkf)return;const T=L.taxi,p=S.pl||{ds:0},n=T.nose0+p.ds;let y=0,pt=0;if(p.lift){const d=Math.max(0,n-T.lift);pt=Math.min(0.3,d*0.02);y=d*Math.tan(pt)*0.95;}tkf.position.set(T.x,y,-n);tkf.rotation.x=pt;tkf.visible=!p.gone;}
 function updJet(dt){
   if(jet.t<0&&L.jet&&S.p.s>L.jet.trig&&playing&&!S.over){jet.t=0;sfx.jet();}
   if(jet.t>=0){jet.t+=dt;const t=jet.t,ss=1250+8*t+3.4*t*t,lift=Math.max(0,t-9);jet.g.visible=t<40;
@@ -765,12 +784,12 @@ $('cpBtn').addEventListener('click',()=>{if(S.over==='win'){if(RUN.live){if(LIVE
 $('rsBtn').addEventListener('click',()=>again());
 const fmt=t=>{const m=Math.floor(t/60),s=t%60;return(m?m+':':'')+(m?s.toFixed(1).padStart(4,'0'):s.toFixed(1)+' 秒');};
 function showOver(){
-  const win=S.over==='win';const R={caught:['被抓到了','差一點！'],grab:['被埋伏撲倒','沒閃過'],shot:['中彈倒地','被打中三槍'],train:['被列車撞到','列車來了'],fall:['摔下去了','太高了'],pit:['掉進施工坑','要貼牆跑'],river:['掉進基隆河','要跳過伸縮縫'],car:['被車撞倒','紅燈別硬闖'],win:['成功逃脫','甩掉了！']}[S.over]||['遊戲結束',''];
+  const win=S.over==='win';const R={caught:['被抓到了','差一點！'],grab:['被埋伏撲倒','沒閃過'],shot:['中彈倒地','被打中三槍'],train:['被列車撞到','列車來了'],fall:['摔下去了','太高了'],pit:['掉進施工坑','要貼牆跑'],river:['掉進基隆河','要跳過伸縮縫'],car:['被車撞倒','紅燈別硬闖'],plane:['被飛機載走了','跟著起飛了'],win:['成功逃脫','甩掉了！']}[S.over]||['遊戲結束',''];
   $('ovKick').textContent=R[0];$('ovTitle').textContent=R[1];
   const st=[[fmt(S.runTime),'用時'],[S.style.toLocaleString(),'技巧分'],[S.dodges+' / '+L.amb.filter(a=>a.s0>=L.cps[RUN.cp0].s&&a.s0<=(C.OPT.goal||L.finishS)).length,'閃過埋伏'],[S.bdodges+' / '+S.shots,'閃過子彈'],[S.rolls,'翻滾'],[S.wallruns,'牆跑']];
   if(!win){st.pop();st.unshift([Math.round(Math.max(0,S.p.s-6))+' m','跑了']);}
   const box=$('ovStats');box.textContent='';for(const[v,l]of st){const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=v;s.textContent=l;d.append(b,s);box.appendChild(d);}
-  $('ovNext').textContent=S.over==='river'?'橋上人行道有一段伸縮縫在施工，看到黃黑斑馬條就要跳。':S.over==='car'?'紅燈時車會衝過來，看對面的小綠人倒數秒數。追你的人遇到紅燈也會被擋住。':win?(clockStr(clockMin(L.finishS))+' 抵達'+(L.winWhere||'終點')+'。'+(L.winMsg||'')+(S.rides?'你還跳上了列車。':'高架上的列車其實可以從電箱跳上去搭。')+(L.nextMsg||'')+eggSummary()):S.over==='car'?'過馬路請走天橋。':S.over==='train'?'列車從背後開過來時，離開左邊的軌道，或從電箱上跳上車頂。':(S.over==='shot'?(touch?'提示：聽到嗶嗶的瞄準聲後會開槍，看到「側身閃過」就左右快滑。滑鏟或跳也閃得過。':'提示：聽到嗶嗶的瞄準聲後會開槍，看到「側身閃過」就按 Z / X（或連按 ←→）。滑鏟或跳也閃得過。'):S.over==='fall'||S.over==='pit'?'提示：從高處落下前，在空中下滑（或按 ↓）就能翻滾落地。':S.over==='grab'?'提示：埋伏的人撲過來時會慢動作，看提示滑鏟或跳。':'提示：撞牆、重摔都會掉速度，連續做動作能累積心流加速。');
+  $('ovNext').textContent=S.over==='plane'?'站上機翼後飛機會開始加速，看到「跳下飛機」就跳，會自動往右邊的塔台跳過去。':S.over==='river'?'橋上人行道有一段伸縮縫在施工，看到黃黑斑馬條就要跳。':S.over==='car'?'紅燈時車會衝過來，看對面的小綠人倒數秒數。追你的人遇到紅燈也會被擋住。':win?(clockStr(clockMin(L.finishS))+' 抵達'+(L.winWhere||'終點')+'。'+(L.winMsg||'')+(S.rides?'你還跳上了列車。':'高架上的列車其實可以從電箱跳上去搭。')+(L.nextMsg||'')+eggSummary()):S.over==='car'?'過馬路請走天橋。':S.over==='train'?'列車從背後開過來時，離開左邊的軌道，或從電箱上跳上車頂。':(S.over==='shot'?(touch?'提示：聽到嗶嗶的瞄準聲後會開槍，看到「側身閃過」就左右快滑。滑鏟或跳也閃得過。':'提示：聽到嗶嗶的瞄準聲後會開槍，看到「側身閃過」就按 Z / X（或連按 ←→）。滑鏟或跳也閃得過。'):S.over==='fall'||S.over==='pit'?'提示：從高處落下前，在空中下滑（或按 ↓）就能翻滾落地。':S.over==='grab'?'提示：埋伏的人撲過來時會慢動作，看提示滑鏟或跳。':'提示：撞牆、重摔都會掉速度，連續做動作能累積心流加速。');
   $('cpBtn').textContent=win?'再跑一次':'從檢查點再來';$('rsBtn').hidden=win;
   ovExtra(win);
   $('hud').hidden=true;$('over').hidden=false;playing=false;showVs();
@@ -980,6 +999,9 @@ function handleEvents(){
       case'land':sfx.land(e.d);cam.dipV-=Math.min(2.2,e.d*0.12);break;
       case'hard':sfx.bonk();cam.dipV-=3.2;cam.trauma=Math.min(1,cam.trauma+0.65);pop('重摔！','掉速',true);break;
       case'roll':sfx.roll();break;
+      case'planeGo':sfx.jet();pop('跳上飛機！','抓穩');break;
+      case'liftoff':sfx.jet();break;
+      case'hop':sfx.whoosh();cam.trauma=Math.min(1,cam.trauma+0.3);break;
       case'slide':sfx.slide();break;
       case'vault':case'mantle':case'climb':sfx.grab();break;
       case'wallrun':sfx.wall();break;
@@ -1036,7 +1058,7 @@ function updateCamera(dt){
   const sway=!playing&&!S.over?Math.sin(cam.idle*0.3)*0.25:0;
   if(S.mode==='ground'&&Math.abs(P.y-cam.py)<0.75)cam.py+=(P.y-cam.py)*Math.min(1,dt*16);else cam.py=P.y;
   camera.position.set(P.x+bx+rn()*tr*0.25,cam.py+cam.eye+by+cam.dip*0.4+rn()*tr*0.25,-P.s);
-  {let ct=0,cp=0;if(live&&L.t101&&P.s>L.midS-50&&P.s<L.midS+40){const u=Math.min(1,(P.s-(L.midS-50))/45);ct=0;cp=0.62*u;}cam.cine=(cam.cine||0)+(ct-(cam.cine||0))*Math.min(1,dt*2.6);cam.cineP=(cam.cineP||0)+(cp-(cam.cineP||0))*Math.min(1,dt*2.6);pitch+=cam.cineP;}
+  {let ct=0,cp=0;const T1=L.t101;if(live&&T1&&P.s>L.midS-75&&P.s<L.midS+45){const k=Math.min(1,(P.s-(L.midS-75))/30)*Math.min(1,(L.midS+45-P.s)/25),dx=T1.x-P.x,dz=P.s-T1.s;ct=clamp(Math.atan2(-dx,-dz),-1.35,1.35)*k;cp=Math.min(0.72,Math.atan2(150,Math.hypot(dx,dz)))*k;}cam.cine=(cam.cine||0)+(ct-(cam.cine||0))*Math.min(1,dt*2.6);cam.cineP=(cam.cineP||0)+(cp-(cam.cineP||0))*Math.min(1,dt*2.6);pitch+=cam.cineP;}
   camera.rotation.set(pitch+rn()*tr*0.05,cam.look+sway+cam.cine,cam.tilt+rn()*tr*0.08);
   const asp=innerWidth/Math.max(1,innerHeight);
   const hf=88+Math.max(0,sp-K.RUN_BASE)*2.6*(live?1:0)+(S.slideT>0?6:0)-(1-S.ts)*14+Math.abs(cam.kick)*7;
@@ -1090,7 +1112,7 @@ function updateWorld(dt,t){
     const x=((d[0]-cx+16)%32+32)%32-16+cx,z=((d[2]-cz+20)%40+40)%40-20+cz,y=cy+d[1],o=k*6;
     rp[o]=x;rp[o+1]=y;rp[o+2]=z;rp[o+3]=x-0.04;rp[o+4]=y+0.75;rp[o+5]=z;}
   rainG.attributes.position.needsUpdate=true;
-  {const P=S.p,inSt=(P.s>546&&P.s<630&&P.y>5.5)||(P.s>770&&P.s<812&&P.y>9.5&&P.y<14)||(P.s>1862&&P.s<1912&&P.y>9.5)||(P.s>2236&&P.s<2290&&P.y>9.5)||(P.s>2700&&P.s<2860&&P.y>5)||(P.s>2610&&P.s<2636&&P.y<5)||(P.s>1716&&P.s<1752&&P.y<3);rain.visible=!inSt&&rain.material.opacity>0.01;}
+  {const P=S.p,inSt=(P.s>546&&P.s<630&&P.y>5.5)||(P.s>770&&P.s<812&&P.y>9.5&&P.y<14)||(P.s>1862&&P.s<1912&&P.y>9.5)||(P.s>2236&&P.s<2290&&P.y>9.5)||(P.s>3130&&P.s<3290&&P.y>5)||(P.s>3040&&P.s<3066&&P.y<5)||(P.s>2326&&P.s<2544&&P.y<-0.5)||(P.s>2540&&P.s<2558&&P.y<6)||(P.s>2655&&P.s<2685&&P.y>10)||(P.s>1716&&P.s<1752&&P.y<3);rain.visible=!inSt&&rain.material.opacity>0.01;}
 }
 
 /* ---------- HUD & FX ---------- */
@@ -1098,8 +1120,8 @@ const fx=$('fx'),fg=fx.getContext('2d');
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);fx.width=w;fx.height=h;
   $('orient').textContent=touch&&h>w?'建議把手機橫放，視野更寬。':'';}
 addEventListener('resize',resize);resize();
-const ALERT2={slide:['埋伏！','hot'],jump:['埋伏！','hot'],aim:['背後瞄準中…','warn'],dash:['子彈！','hot'],train:['列車！','warn']};
-const ALERT={train:['列車！','warn'],roll:['↓ 翻滾！','warn'],slide:['↓ 滑鏟閃過！','hot'],jump:['↑ 跳過去！','hot'],aim:['背後瞄準中…','warn'],dash:[touch?'← 左右快滑 → 側身閃過！':'Z / X 側身閃過！','hot']};
+const ALERT2={hop:['→ 跳下飛機！','hot'],hold:['飛機要起飛了！站穩','warn'],slide:['埋伏！','hot'],jump:['埋伏！','hot'],aim:['背後瞄準中…','warn'],dash:['子彈！','hot'],train:['列車！','warn']};
+const ALERT={hop:['→ 跳下飛機！','hot'],hold:['飛機要起飛了！站穩','warn'],train:['列車！','warn'],roll:['↓ 翻滾！','warn'],slide:['↓ 滑鏟閃過！','hot'],jump:['↑ 跳過去！','hot'],aim:['背後瞄準中…','warn'],dash:[touch?'← 左右快滑 → 側身閃過！':'Z / X 側身閃過！','hot']};
 function updateHUD(dt){
   if(!playing&&!S.over)return;
   const g=Math.max(0,S.gap);hud.chF.style.width=(clamp(1-(g-1)/24,0,1)*100).toFixed(1)+'%';hud.chM.textContent=g.toFixed(0)+' m';
@@ -1136,7 +1158,7 @@ function frame(now){
   if(playing&&!window.__freeze){inp.lat=readLat();C.update(dt,inp);inp.jump=false;inp.slide=false;inp.dash=0;handleEvents();REC.tick(S.runTime,S.p.s,S.p.x,S.p.y,(S.slideT>0||S.rollT>0)?1:0);
     if(S.over&&overTimer>0){overTimer-=dt;if(overTimer<=0)showOver();}}
   music();liveTick();
-  updateCamera(dt);updateWorld(dt,wt);updRival();updateShots(dt,wt);updFireworks(dt);updJet(dt);updShards(dt);updDay();updateHUD(dt);updRivalHUD();updTrainInd();if((++frameN&1)===0||miniFull)drawMini();
+  updateCamera(dt);updateWorld(dt,wt);updRival();updateShots(dt,wt);updFireworks(dt);updJet(dt);updTakeoff();updShards(dt);updDay();updateHUD(dt);updRivalHUD();updTrainInd();if((++frameN&1)===0||miniFull)drawMini();
   renderer.clear();renderer.render(scene,camera);renderer.clearDepth();renderer.render(armScene,armCam);
 }
 const fontsReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('900 64px "Noto Sans TC"'),document.fonts.load('700 16px "Noto Sans TC"')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve();

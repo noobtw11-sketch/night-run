@@ -5,14 +5,14 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1334), J(1553.4), J(1768.6), J(1801.4), J(1821.3), J(1831.6), J(1857.6), D(1928), D(2001.5), J(2009.6), J(2048.6), J(2091.4), J(2229.4), D(2489.5), D(2779.5)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1553.4), J(1768.6), J(1801.4), J(1821.3), J(1831.6), J(1857.6), D(1928), D(2001.5), J(2009.6), J(2048.6), J(2091.4), J(2229.4), D(2394), D(2919.5), D(3209.5)];
 
 function run(opt = {}) {
   C.OPT.tut = !opt.noTut; C.OPT.goal = opt.goal || 0;
   C.reset(opt.cp || 0, true); C.drain();
   const acts = (opt.acts || PLAN).map(a => ({ ...a, done: false }));
   let t = 0, react = null, reactAt = 0, dashAt = -1, dashDir = 0, holdX = null, minGap = 99;
-  while (!S.over && t < 330) {
+  while (!S.over && t < 420) {
     const inp = { lat: 0, jump: false, slide: false, dash: 0 };
     if (opt.hook) opt.hook(S, C, inp);
     if (dashAt >= 0 && t >= dashAt) { inp.dash = dashDir; dashAt = -1; holdX = S.p.x + dashDir * 1.8; }
@@ -41,6 +41,11 @@ const board = {
   hook: (S, C, inp) => { if (!S.riding && S.p.y > 12.3 && S.p.y < 12.5 && S.mode === 'ground' && C.L.trainBoxes.find(b => b.col && b.minS < S.p.s + 1 && b.maxS > S.p.s + 3)) inp.jump = true; }
 };
 const cases = [
+  ['機翼上不跳下飛機', { cp: 7, acts: PLAN.filter(a => a.s > 1190 && a.s !== 1256) }, 'plane'],
+  ['跳上飛機、跳到塔台', { cp: 7, acts: PLAN.filter(a => a.s > 1190), check: S => S.pl.on && S.pl.lift }, 'win'],
+  ['從南港車站出發', { cp: cpAt(2284), acts: PLAN.filter(a => a.s > 2284) }, 'win'],
+  ['板南線月台招牌不滑鏟', { cp: cpAt(2284), acts: PLAN.filter(a => a.s > 2284 && a.s !== 2394) }, 'caught'],
+  ['跑完要剛好 00:00 經過 101 旁邊', { check: S => L.midS > L.t101.s - 10 && L.midS < L.t101.s + 10 && L.finishS > L.t101.s }, 'win'],
   ['完整通關', {}, 'win'],
   ['反應慢 0.45 秒也能通關', { delay: 0.45 }, 'win'],
   ['跳上列車', board, 'win'],
@@ -60,9 +65,9 @@ const cases = [
   ['後巷不貼牆跑', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1768.6) }, 'pit'],
   ['從南港出發', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990) }, 'win'],
   ['雙塔之間不牆跑', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990 && a.s !== 2048.6) }, 'fall'],
-  ['從松山出發（彩虹橋）', { cp: cpAt(2316), acts: PLAN.filter(a => a.s > 2316) }, 'win'],
-  ['從信義出發', { cp: cpAt(2660), acts: PLAN.filter(a => a.s > 2660) }, 'win'],
-  ['夜市招牌不滑鏟', { cp: cpAt(2448), acts: PLAN.filter(a => a.s > 2448 && a.s !== 2489.5) }, 'caught'],
+  ['從松山出發（彩虹橋）', { cp: cpAt(2746), acts: PLAN.filter(a => a.s > 2746) }, 'win'],
+  ['從信義出發', { cp: cpAt(3090), acts: PLAN.filter(a => a.s > 3090) }, 'win'],
+  ['夜市招牌不滑鏟', { cp: cpAt(2878), acts: PLAN.filter(a => a.s > 2878 && a.s !== 2919.5) }, 'caught'],
   ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : 0), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
 ];
 // 選關：每一段的起點都要能跑到 101，也要能只跑那一段
