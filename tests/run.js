@@ -1,0 +1,55 @@
+// 自動通關測試：node tests/run.js
+// 讀取 src/core.js（遊戲邏輯），用腳本機器人照固定時機操作，檢查整條路線能通關、犯錯會失敗。
+const fs = require('fs'), path = require('path');
+global.window = {};
+eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
+const C = window.Core, S = C.S, L = C.L;
+const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(551.5), J(564), D(626.5)];
+
+function run(opt = {}) {
+  C.reset(opt.cp || 0); C.drain();
+  const acts = (opt.acts || PLAN).map(a => ({ ...a, done: false }));
+  let t = 0, react = null, reactAt = 0, dashAt = -1, dashDir = 0, holdX = null, minGap = 99;
+  while (!S.over && t < 150) {
+    const inp = { lat: 0, jump: false, slide: false, dash: 0 };
+    if (opt.hook) opt.hook(S, C, inp);
+    if (dashAt >= 0 && t >= dashAt) { inp.dash = dashDir; dashAt = -1; holdX = S.p.x + dashDir * 1.8; }
+    for (const a of acts) if (!a.done && S.p.s >= a.s) { a.done = true; inp[a.k === 'j' ? 'jump' : 'slide'] = true; }
+    if (react && t >= reactAt) { inp[react] = true; react = null; }
+    let tx = holdX !== null ? holdX : opt.tx ? opt.tx(S, C) : 0;
+    for (const n of L.npcs) if (!n.hit && n.s > S.p.s + 0.5 && n.s < S.p.s + 9 && Math.abs(n.x - tx) < 1.0) tx = n.x > 0 ? n.x - 1.4 : n.x + 1.4;
+    inp.lat = S.mode === 'wall' ? 0 : Math.max(-1, Math.min(1, (tx - S.p.x) * 2));
+    C.update(1 / 60, inp);
+    for (const e of C.drain()) {
+      if (e.t === 'bnear' && !opt.noDash) { dashAt = t + (opt.delay || 0); dashDir = S.p.x >= 0 ? -1 : 1; }
+      if (e.t === 'bdodge' || e.t === 'hit' || e.t === 'spark') holdX = null;
+      if (e.t === 'lunge' && !opt.noDodge) { react = e.d.type === 'grab' ? 'slide' : 'jump'; reactAt = t + (opt.delay || 0); }
+    }
+    if (!S.over) minGap = Math.min(minGap, S.gap);
+    t += 1 / 60;
+  }
+  return { over: S.over, s: +S.p.s.toFixed(1), t: +t.toFixed(1), minGap: +minGap.toFixed(1), hp: S.hp };
+}
+const without = s => PLAN.filter(a => a.s !== s);
+const board = {
+  tx: S => (S.p.s > 666 && S.p.s < 730 && !S.riding && S.p.y >= 12.3 && S.mode !== 'ground') ? -2.25 : (S.p.s > 666 && S.p.s < 725 && !S.riding && S.p.y < 12.3) ? -4.05 : S.riding ? -2.25 : 0,
+  hook: (S, C, inp) => { if (!S.riding && S.p.y > 12.3 && S.p.y < 12.5 && S.mode === 'ground' && C.L.trainBoxes.find(b => b.col && b.minS < S.p.s + 1 && b.maxS > S.p.s + 3)) inp.jump = true; }
+};
+const cases = [
+  ['完整通關', {}, 'win'],
+  ['反應慢 0.8 秒也能通關', { delay: 0.8 }, 'win'],
+  ['跳上列車', board, 'win'],
+  ['站在列車軌道上', { tx: S => (S.p.s > 650 && S.p.s < 760 ? -2.25 : 0) }, 'train'],
+  ['不貼牆跑過坑', { acts: without(248.6) }, 'pit'],
+  ['不閃埋伏', { noDodge: true }, 'grab'],
+  ['完全不閃子彈', { noDash: true }, 'shot'],
+  ['不跳第一個樓距', { acts: without(39) }, 'fall'],
+  ['從第 4 個檢查點出發', { cp: 3, acts: PLAN.filter(a => a.s > 571) }, 'win'],
+];
+let fail = 0;
+for (const [name, opt, want] of cases) {
+  const r = run(opt); const ok = r.over === want; if (!ok) fail++;
+  console.log((ok ? '✔' : '✘') + ' ' + name + `：結果=${r.over} 位置=${r.s}m 最近距離=${r.minGap}m`);
+}
+process.exit(fail ? 1 : 0);
