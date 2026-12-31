@@ -1,0 +1,58 @@
+name: 打包 Android App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 跑自動通關測試
+        run: node tests/run.js
+
+      - name: 把遊戲檔案放進 App
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html manifest.webmanifest src vendor icons android/app/src/main/assets/www/
+
+      - name: 打包 APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: 整理檔名
+        run: cp android/app/build/outputs/apk/release/app-release.apk night-run.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-run-apk
+          path: night-run.apk
+
+      - name: 發佈到 Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ github.run_number }}
+          name: 夜奔 App 第 ${{ github.run_number }} 版
+          make_latest: true
+          body: |
+            下載下面的 night-run.apk，在 Android 手機上打開安裝。
+            第一次安裝時，手機會問要不要允許「安裝未知應用程式」，選允許即可。
+            之後的新版可以直接覆蓋安裝。
+          files: night-run.apk

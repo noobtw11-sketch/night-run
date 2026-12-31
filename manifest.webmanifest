@@ -1,0 +1,17 @@
+{
+  "name": "夜奔：南京復興",
+  "short_name": "夜奔",
+  "description": "第一人稱 3D 跑酷逃脫遊戲，在台北的頂樓、窄巷、夜市和捷運高架上甩掉追擊者。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d0b1c",
+  "theme_color": "#0d0b1c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

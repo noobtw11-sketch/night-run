@@ -5,7 +5,7 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(551.5), J(564), D(626.5)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(551.5), J(564), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6)];
 
 function run(opt = {}) {
   C.reset(opt.cp || 0); C.drain();
@@ -46,6 +46,9 @@ const cases = [
   ['完全不閃子彈', { noDash: true }, 'shot'],
   ['不跳第一個樓距', { acts: without(39) }, 'fall'],
   ['從第 4 個檢查點出發', { cp: 3, acts: PLAN.filter(a => a.s > 571) }, 'win'],
+  ['從第 6 個檢查點出發', { cp: 5, acts: PLAN.filter(a => a.s > 940) }, 'win'],
+  ['不跳滑索', { acts: without(989.6) }, 'fall'],
+  ['大樓間不跳', { acts: without(894.3) }, 'fall'],
 ];
 let fail = 0;
 for (const [name, opt, want] of cases) {

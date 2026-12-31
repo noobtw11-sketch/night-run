@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+def buildNo = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+
+android {
+    namespace 'tw.noobtw11.nightrun'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'tw.noobtw11.nightrun'
+        minSdk 24
+        targetSdk 34
+        versionCode buildNo
+        versionName "1.0.${buildNo}"
+    }
+
+    signingConfigs {
+        // 固定的簽章，讓之後的新版可以直接覆蓋安裝（不用先移除舊版）。
+        nightrun {
+            storeFile file('nightrun.keystore')
+            storePassword 'nightrun-app'
+            keyAlias 'nightrun'
+            keyPassword 'nightrun-app'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.nightrun
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

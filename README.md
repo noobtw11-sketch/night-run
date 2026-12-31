@@ -1,8 +1,13 @@
 # 夜奔：南京復興
 
-第一人稱 3D 跑酷逃脫遊戲，玩法像鬼抓人。午夜的台北中山區，黑衣人一路追你：翻過老公寓的鐵皮屋頂、衝進招牌窄巷、甩掉遼寧街夜市的埋伏，最後爬上文湖線高架，一路衝到中山國中站。
+第一人稱 3D 跑酷逃脫遊戲，玩法像鬼抓人。午夜的台北中山區，黑衣人一路追你：翻過老公寓的鐵皮屋頂、衝進招牌窄巷、甩掉遼寧街夜市的埋伏，爬上文湖線高架衝到中山國中站，最後在跨年夜的玻璃大樓之間牆跑、搭滑索衝向煙火。
 
-網頁直接開就能玩，手機和電腦都可以，不用安裝任何東西。
+**直接玩：** https://noobtw11-sketch.github.io/night-run/
+
+**下載 App：**
+
+- **Android：** 到 [Releases](https://github.com/noobtw11-sketch/night-run/releases/latest) 下載 `night-run.apk`，在手機上打開安裝。第一次會問要不要允許「安裝未知應用程式」，選允許即可。也可以直接點 [最新版 APK](https://github.com/noobtw11-sketch/night-run/releases/latest/download/night-run.apk)。
+- **任何手機或電腦：** 用瀏覽器打開上面的網址。Android Chrome 會出現「安裝成 App」按鈕；iPhone 用 Safari 的分享鈕選「加入主畫面」。裝好後離線也能玩。
 
 ## 路段
 
@@ -12,8 +17,9 @@
 | ② 招牌窄巷 | 南京東路巷弄、直式招牌 | 從屋頂翻滾下來、貼牆跑過施工坑、爬圍牆 |
 | ③ 遼寧街夜市 | 攤販、燈籠、人潮 | 翻推車、閃路人、慢動作閃埋伏 |
 | ④ 文湖線高架 | 南京復興站 → 中山國中站 | **沒有教學提示**。爬上車站、閃子彈、躲開背後開來的列車，或從電箱跳上車頂搭一段 |
+| ⑤ 大樓天台 | 跨年夜的商場屋頂、玻璃大樓、空橋 | **沒有教學提示**。走維修步道、在兩棟大樓之間牆跑、爬上頂樓，最後跳上滑索衝向煙火 |
 
-①～③ 有教學提示，④ 只剩危險警告，考你前面學會的動作。
+①～③ 有教學提示，④⑤ 只剩危險警告，考你前面學會的動作。
 
 ## 操作
 
@@ -48,7 +54,12 @@ src/core.js         關卡、物理、追擊者、子彈、列車（不依賴 th
 src/game.js         3D 畫面、音效、操作
 vendor/three.module.js   three.js r160（MIT 授權，見 vendor/three.LICENSE）
 tests/run.js        自動通關測試
+manifest.webmanifest, sw.js, icons/   安裝成 App、離線遊玩
+android/            Android App（全螢幕 WebView 包住遊戲，離線可玩）
+.github/workflows/android.yml   每次推上 main 就自動跑測試、打包 APK、發到 Releases
 ```
+
+`android/app/nightrun.keystore` 是這個 App 專用的簽章（密碼寫在 `android/app/build.gradle`），讓新版可以直接覆蓋安裝。它跟你的其他帳號或金鑰無關；如果之後要上架 Google Play，請另外產生一把不公開的金鑰。
 
 ## 測試
 
@@ -56,7 +67,7 @@ tests/run.js        自動通關測試
 node tests/run.js
 ```
 
-用腳本機器人照固定時機跑完整條路線，檢查能通關、反應慢 0.8 秒也能過，以及沒翻滾、沒貼牆跑、站在列車軌道上等犯錯情況會正確失敗。
+用腳本機器人照固定時機跑完整條路線，檢查能通關、反應慢 0.8 秒也能過、能跳上列車，以及沒貼牆跑、站在列車軌道上、不跳滑索等犯錯情況會正確失敗。GitHub Actions 每次打包前也會先跑這個測試。
 
 ## 授權
 

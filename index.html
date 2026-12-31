@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>夜奔：南京復興</title>
 <meta name="claude:search" content="第一人稱 3D 跑酷逃脫遊戲。玩家在雨夜的台北街區頂樓加蓋、招牌窄巷和夜市裡自動奔跑，用跳躍、滑鏟、落地翻滾、牆跑、蹬牆跳、翻越和攀爬甩掉黑衣追擊者，還要在子彈時間裡側身閃過背後射來的子彈，最後爬上捷運高架、跳上行駛中的列車，像鬼抓人。霓虹直式招牌、鐵皮屋頂、水塔和捷運高架構成夜景，支援手機滑動與鍵盤操作，玩法類似 Mirror's Edge 式跑酷。">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0b1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -107,14 +114,15 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
   <div class="card">
     <p class="kick">第一人稱跑酷 · 鬼抓人</p>
     <h1>夜奔<span>南京復興</span></h1>
-    <p class="lead">午夜的中山區，黑衣人從樓梯間衝上頂樓追你。翻過鐵皮屋頂、衝進招牌窄巷、閃過遼寧街夜市的埋伏，再爬上文湖線高架，一路衝到中山國中站就算逃脫。</p>
+    <p class="lead">午夜的中山區，黑衣人從樓梯間衝上頂樓追你。翻過鐵皮屋頂、衝進招牌窄巷、閃過遼寧街夜市的埋伏，爬上文湖線高架，再從玻璃大樓之間牆跑、搭滑索衝向跨年煙火，跑到最後一棟頂樓就算逃脫。</p>
     <div class="ctl">
       <div><h3>手機</h3><ul><li><b>上滑或點一下</b>跳、攀爬、蹬牆跳</li><li><b>下滑</b>滑鏟；在空中下滑＝落地翻滾</li><li><b>按住左右拖</b>左右移動</li><li><b>左右快滑</b>側身閃過子彈</li></ul></div>
       <div><h3>鍵盤</h3><ul><li><b>空白鍵／↑</b>跳、攀爬、蹬牆跳</li><li><b>↓／Shift</b>滑鏟；空中按＝翻滾</li><li><b>←→／A D</b>左右移動，<b>Q</b>回頭看</li><li><b>Z／X</b>側身閃（或連按 ←→）</li></ul></div>
     </div>
     <p class="tip">會自動往前跑。碰到矮牆會自動翻越，在窄巷跳起來會自動貼牆跑。從高處落下前記得翻滾，不然會重摔減速。聽到背後「嗶嗶」瞄準聲就準備側閃，中三槍就倒地。</p>
-    <button id="startBtn" class="go" disabled>載入中…</button>
+    <div class="row" style="margin-top:0"><button id="startBtn" class="go" disabled>載入中…</button><button id="installBtn" class="ghostbtn" hidden>安裝成 App</button></div>
     <p class="tip" id="orient" style="margin-top:12px"></p>
+    <p class="tip" id="installTip" hidden></p>
   </div>
 </div>
 <div id="over" class="ov" hidden>
