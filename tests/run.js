@@ -5,7 +5,7 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1366.5), J(1397.5), J(1417.6), D(1475.5), J(1703.4), J(1918.6), J(1951.4), J(1971.3), J(1981.6), J(2007.6), D(2078), D(2151.5), J(2159.6), J(2198.6), J(2241.4), J(2379.4), D(2544), D(3069.5), J(3314.5), D(3492.5), D(3779.5)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1366.5), J(1397.5), J(1417.6), D(1475.5), J(1703.4), J(1918.6), J(1951.4), J(1971.3), J(1981.6), J(2007.6), D(2078), D(2151.5), J(2159.6), J(2198.6), J(2241.4), J(2379.4), D(2544), D(3069.5), J(3314.5), D(3492.5), D(3779.5), J(5146.5), D(5217.5), D(5298.5)];
 
 // 松山機場觀景台：植生牆岔路走左邊（咖啡廳）或右邊（花台），山形景觀牆左右繞
 const airSteer = (s, fork) => s > 1461 && s < 1487 ? (fork === 'R' ? 3.2 : -4.2) : s > 1487 && s < 1532.2 ? (s < 1499.2 ? 2.2 : s < 1510.2 ? -2.2 : s < 1521.2 ? 2.2 : -2.2)
@@ -15,7 +15,7 @@ function run(opt = {}) {
   C.reset(opt.cp || 0, true); C.drain();
   const acts = (opt.acts || PLAN).map(a => ({ ...a, done: false }));
   let t = 0, react = null, reactAt = 0, dashAt = -1, dashDir = 0, holdX = null, minGap = 99;
-  while (!S.over && t < 480) {
+  while (!S.over && t < 720) {
     const inp = { lat: 0, jump: false, slide: false, dash: 0 };
     if (opt.hook) opt.hook(S, C, inp);
     if (dashAt >= 0 && t >= dashAt) { inp.dash = dashDir; dashAt = -1; holdX = S.p.x + dashDir * 1.8; }
@@ -61,8 +61,8 @@ const cases = [
   ['南京東路天橋招牌不滑鏟', { cp: cpAt(3382), acts: PLAN.filter(a => a.s > 3382 && a.s !== 3492.5) }, 'caught'],
   ['從南港車站出發', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434) }, 'win'],
   ['板南線月台招牌不滑鏟', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434 && a.s !== 2544) }, 'caught'],
-  ['101：搭電梯上 89 樓、從 91 樓跳傘降落在市府前廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), check: S => S.chute && S.liftDone && S.landed && Math.abs(S.p.s - L.landS[0]) < 60 && S.p.y < 1 }, 'win'],
-  ['101：一跳下去就開傘，也會降落在廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), hook: (S, C, inp) => { if (S.mode === 'sky' && S.sk.t > 0.6) inp.jump = true; }, check: S => S.landed && Math.abs(S.p.s - L.landS[0]) < 60 }, 'win'],
+  ['101：搭電梯上 89 樓、從 91 樓跳傘降落在市府前廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), check: S => S.chute && S.liftDone && S.landed && Math.abs(S.landAt - L.landS[0]) < 60 }, 'win'],
+  ['101：一跳下去就開傘，也會降落在廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), hook: (S, C, inp) => { if (S.mode === 'sky' && S.sk.t > 0.6) inp.jump = true; }, check: S => S.landed && Math.abs(S.landAt - L.landS[0]) < 60 }, 'win'],
   ['101：排隊區不左右繞', { cp: cpAt(3660), tx: S => (S.p.s > 4030 && S.p.s < 4056 ? 0 : null), acts: PLAN.filter(a => a.s > 3660) }, 'caught'],
   ['00:00 剛好跑到 101 樓下（正門前）', { check: S => L.midS > L.lifts[0].s0 - 120 && L.midS < L.lifts[0].s0 - 60 && L.finishS > L.t101.s }, 'win'],
   ['完整通關', {}, 'win'],
@@ -95,6 +95,8 @@ L.segs.forEach((g, i) => {
   cases.push(['選關 ' + g.n + ' → 101', { cp: ci, acts: PLAN.filter(a => a.s > s0) }, 'win']);
   cases.push(['選關 只跑 ' + g.n, { cp: ci, goal: end, acts: PLAN.filter(a => a.s > s0), check: S => S.p.s < end + 3 }, 'win']);
 });
+// ⑬ 文山：從每個檢查點重來都要能跑完（號誌的時間要對）
+for (const s0 of [4912, 5046, 5310, 5650, 6410]) { const ci = L.cps.findIndex(c => c.s === s0); cases.push(['文山 從檢查點 ' + s0 + ' 重來', { cp: ci, delay: 0.3, acts: PLAN.filter(a => a.s > s0) }, 'win']); }
 // 檢查點要照順序排
 cases.push(['檢查點照順序', { acts: [], check: () => L.cps.every((c, i) => i === 0 || c.s > L.cps[i - 1].s) }, ['caught', 'fall', 'grab', 'pit', 'shot']]);
 // 跑過去會一個一個記到最後一個檢查點
