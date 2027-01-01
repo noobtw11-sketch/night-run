@@ -138,6 +138,16 @@ if __name__ == '__main__':
     save(full, os.path.join(ROOT, 'icons/apple-touch-icon.png'), 180)
     save(safe, os.path.join(ROOT, 'icons/icon-maskable-512.png'), 512)
     save(rounded(full, 180), os.path.join(ROOT, 'icons/logo.png'), 256)
+    # Android：新的資源名稱（ic_launcher_nr）讓三星桌面一定會換掉快取的舊圖示；8.0 以上用可調整圖示，整個填滿
+    fg = draw_logo(0.6)
     for name, px in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
-        save(rounded(full, 180), os.path.join(ROOT, f'android/app/src/main/res/mipmap-{name}/ic_launcher.png'), px)
+        d = os.path.join(ROOT, f'android/app/src/main/res/mipmap-{name}')
+        old = os.path.join(d, 'ic_launcher.png')
+        if os.path.exists(old): os.remove(old)
+        save(rounded(full, 180), os.path.join(d, 'ic_launcher_nr.png'), px)
+        save(fg, os.path.join(d, 'ic_launcher_nr_fg.png'), px * 108 // 48)
+    d = os.path.join(ROOT, 'android/app/src/main/res/mipmap-anydpi-v26'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'ic_launcher_nr.xml'), 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/ic_launcher_nr_bg" />\n    <foreground android:drawable="@mipmap/ic_launcher_nr_fg" />\n</adaptive-icon>\n')
+    d = os.path.join(ROOT, 'android/app/src/main/res/values'); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'ic_launcher_nr.xml'), 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_nr_bg">#0A0822</color>\n</resources>\n')
     print('ok')

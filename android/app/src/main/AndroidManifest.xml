@@ -3,7 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="狂奔臺北"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_nr"
+        android:roundIcon="@mipmap/ic_launcher_nr"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
         android:hardwareAccelerated="true"
         android:allowBackup="true">

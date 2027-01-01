@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -16,9 +17,20 @@ import android.webkit.WebViewClient;
 
 import androidx.webkit.WebViewAssetLoader;
 
-/** 把遊戲網頁（assets/www）包在全螢幕 WebView 裡，離線也能玩。 */
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+/**
+ * 把遊戲網頁包在全螢幕 WebView 裡。
+ * 有網路的時候，遊戲的程式（index.html、src/*.js、地圖資料）直接從 GitHub Pages 拿最新版，
+ * 所以 GitHub 一更新，打開 App 就是新版，不用重新安裝；沒網路時用 App 裡面附的那一份，離線也能玩。
+ * 網址一直是 appassets 那個，存檔（localStorage）不會因為有沒有網路而分成兩份。
+ */
 public class MainActivity extends Activity {
+    private static final String ONLINE = "https://noobtw11-sketch.github.io/night-run/";
     private WebView web;
+    /** 這次打開 App 時連不連得上線上版：第一次拿 index.html 就決定，之後整場都照這個走，避免新舊檔案混在一起。 */
+    private volatile int online = -1;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -34,7 +46,21 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return loader.shouldInterceptRequest(request.getUrl());
+                Uri u = request.getUrl();
+                String path = u.getPath();
+                if ("appassets.androidplatform.net".equals(u.getHost()) && path != null && path.startsWith("/assets/www/") && "GET".equals(request.getMethod())) {
+                    WebResourceResponse r = fetchOnline(path.substring("/assets/www/".length()));
+                    if (r != null) return r;
+                }
+                return loader.shouldInterceptRequest(u);
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if ("appassets.androidplatform.net".equals(u.getHost())) return false;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
+                return true;
             }
         });
 
@@ -80,6 +106,39 @@ public class MainActivity extends Activity {
                     if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("狂奔臺北", text));
                 }
             });
+        }
+    }
+
+    /** 只有會常常改的檔案去線上拿（three.js 和圖片用 App 裡附的，不用每次都下載）。 */
+    private static boolean live(String rel) {
+        return rel.isEmpty() || rel.equals("index.html") || rel.equals("manifest.webmanifest") || (rel.startsWith("src/") && rel.endsWith(".js")) || rel.equals("map/meta.json");
+    }
+
+    private static String mimeOf(String rel) {
+        if (rel.isEmpty() || rel.endsWith(".html")) return "text/html";
+        if (rel.endsWith(".js")) return "text/javascript";
+        if (rel.endsWith(".json")) return "application/json";
+        if (rel.endsWith(".webmanifest")) return "application/manifest+json";
+        return "application/octet-stream";
+    }
+
+    private WebResourceResponse fetchOnline(String rel) {
+        if (online == 0 || !live(rel)) return null;
+        if (online == -1 && !rel.isEmpty() && !rel.equals("index.html")) return null;
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(ONLINE + (rel.isEmpty() ? "index.html" : rel)).openConnection();
+            c.setConnectTimeout(online == -1 ? 2500 : 4000);
+            c.setReadTimeout(8000);
+            c.setUseCaches(false);
+            c.setRequestProperty("Cache-Control", "no-cache");
+            if (c.getResponseCode() != 200) { c.disconnect(); if (online == -1) online = 0; return null; }
+            if (online == -1) online = 1;
+            return new WebResourceResponse(mimeOf(rel), "utf-8", c.getInputStream());
+        } catch (Exception e) {
+            if (c != null) c.disconnect();
+            if (online == -1) online = 0;
+            return null;
         }
     }
 
