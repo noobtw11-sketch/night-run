@@ -36,6 +36,9 @@ function laundry(s,top,x0,x1,y){
 function solar(x,top,s){const sd=Math.sign(x);box(x-0.75,x+0.75,top,top+0.9,s,s+2.2,null);
   deco(x-0.7,x+0.7,top,top+0.5,s+0.1,s+0.2,'steel');deco(x-0.7,x+0.7,top,top+0.9,s+2.0,s+2.1,'steel');
   deco(x-0.7,x+0.7,top+0.5,top+0.6,s+0.15,s+1.1,'solar');deco(x-0.7,x+0.7,top+0.7,top+0.8,s+1.05,s+2.05,'solar');cyl(x,top+1.05,s+2.0,0.22,1.5,'tank','x');}
+/* 辦公大樓（不是老公寓）：sd=1 兩邊都蓋，sd=-1 只蓋在遠處當背景（河濱公園這種空曠的地方） */
+function towers(s0,s1,x0,sd){let k=0;for(const side of[-1,1]){let z=s0;while(z<s1){const w=14+((z*7+k*13)%10),h=sd>0?24+((z*13+k*29)%46):30+((z*11+k*17)%60),xa=sd>0?x0:x0+40;
+  box(side*xa,side*(xa+18+((z*3)%12)),0,h,z,Math.min(s1,z+w),'office',{col:false});deco(side*xa,side*(xa+18+((z*3)%12)),h,h+0.3,z,Math.min(s1,z+w),'roof');z+=w+4;k++;}}}
 function sideBldgs(s0,s1,ref){
   for(const sd of[-1,1]){let s=s0;
     while(s<s1-1){let e=Math.min(s1,s+8+R()*14);if(s1-e<5)e=s1;
@@ -112,7 +115,12 @@ function temple(s0,s1){const x0=7;box(6.6,14,0,0.3,s0,s1,'templeF');box(9.6,14,0
   hsign(9.5,4.15,(s0+s1)/2,3.4,'-x','福聚宮','gate');for(const ss of[s0+2,s0+5,s1-5,s1-2]){cyl(7.6,3.5,ss,0.33,0.62,'lantern');bulb(7.6,3.8,ss,'#ff3b2a',2);}
   cyl(5.9,0,(s0+s1)/2,0.5,0.95,'bronze');L.steam.push({x:5.9,y:1.0,s:(s0+s1)/2});L.steam.push({x:5.85,y:1.0,s:(s0+s1)/2+0.2});light(8,3,(s0+s1)/2,'#ffb35c');
   box(14,24,0,12,s0,s1,'fA',{col:false});deco(14,24,12,12.2,s0,s1,'roof');}
-function stationBase(s0,s1,name,ex){deco(-4.8,4.8,5.6,8.6,s0+2,s1-2,'stationW');for(const sd of[-1,1]){deco(sd*7.3,sd*7.38,6.3,8.1,s0+2,s1-2,'glassS');deco(sd*4.8,sd*7.3,5.4,5.6,s0+1,s1-1,'concrete');}
+function stationBase(s0,s1,name,ex){
+  /* 車站本體：月台下面整段包起來、兩頭封起來、底下有完整樓板，從外面看是一整棟車站（都是裝飾，不擋路） */
+  deco(-7.62,7.62,5.2,5.4,s0,s1,'concrete');for(const sd of[-1,1]){deco(sd*7.3,sd*7.62,8.1,10,s0,s1,'stationW');deco(sd*7.3,sd*7.62,5.4,6.3,s0,s1,'stationW');deco(sd*7.62,sd*7.7,9.6,9.8,s0,s1,'neonC');}
+  for(const z of[s0,s1-0.3])deco(-7.62,7.62,5.2,9.9,z,z+0.3,'stationW');
+  for(const sd of[-1,1]){const e=ex+(sd>0?14:0);for(let i=0;i<5;i++)deco(sd*7.7,sd*9.5,0,1.3+i*1.05,e+5.4+i*1.3,e+6.7+i*1.3,'glassS');deco(sd*7.62,sd*9.5,5.4,8.4,e+11.9,e+14.4,'glassS');deco(sd*7.62,sd*9.6,8.4,8.7,e+11.8,e+14.5,'roofM');for(let i=0;i<5;i++)deco(sd*7.75,sd*9.45,0.02+i*1.05,0.12+i*1.05,e+5.5+i*1.3,e+6.6+i*1.3,'escal');}
+  deco(-4.8,4.8,5.6,8.6,s0+2,s1-2,'stationW');for(const sd of[-1,1]){deco(sd*7.3,sd*7.38,6.3,8.1,s0+2,s1-2,'glassS');deco(sd*4.8,sd*7.3,5.4,5.6,s0+1,s1-1,'concrete');}
   for(let ss=s0+3;ss<s1-2;ss+=12)for(const x of[-3,3])cyl(x,0,ss,0.75,5.6,'viaduct');
   for(const sd of[-1,1]){const f=sd<0?'+x':'-x',e=ex+(sd>0?14:0);deco(sd*8.9,sd*9.05,0,3.3,e,e+5,'stationIn');deco(sd*7.5,sd*9.1,3.3,3.55,e-0.6,e+5.6,'roofM');for(const z of[e-0.5,e+5.3])deco(sd*7.6,sd*7.8,0,3.3,z,z+0.2,'steel');
     hsign(sd*8.86,4.1,e+2.5,4.2,f,'捷運'+name+'站','lbb');deco(sd*7.3,sd*9,5.8,8.4,e+0.4,e+4.6,'glassS');deco(sd*7.3,sd*9,5.6,5.8,e+0.4,e+4.6,'concrete');light(sd*8,3,e+2.5,'#e8f0ff');bulb(sd*8.2,3.2,e+2.5,'#f2f6ff',0);}}
@@ -261,7 +269,7 @@ for(const sd of[-1,1]){box(sd*4.8,sd*4.5,10,11.2,630,640,'concrete');box(sd*4.8,
   box(sd*4.95,sd*4.5,10,14.6,640,760,'barrier',{wall:true});
   for(const tx of[-2.25,2.25])deco(tx+sd*0.72-0.05,tx+sd*0.72+0.05,10,10.16,566,812,'steel');}
 for(const tx of[-2.25,2.25])deco(tx-0.25,tx+0.25,10,10.06,566,812,'dark');
-mrtStation(566,630,'南京復興',8,546);box(3.6,7.0,11,12.1,621.6,621.9,'fence');
+mrtStation(566,630,'南京復興',8,546);stationBase(566,630,'南京復興',584);box(3.6,7.0,11,12.1,621.6,621.9,'fence');
 deco(-7.3,7.3,10,14.2,546,546.4,'stationW');deco(-6.2,6.2,11.1,13.4,545.98,546.02,'board');hsign(0,12.25,545.96,11,'-s','南京復興站','lbb');
 for(const x of[-7.6,-4,4,7.6])deco(x-0.5,x+0.5,0,8.6,600+Math.abs(x)*2,601+Math.abs(x)*2,'viaduct');
 deco(-4.6,-4.45,10,12.5,631,631.3,'steel');deco(4.45,4.6,10,12.5,631,631.3,'steel');box(-4.5,4.5,11.15,12.4,631,631.3,'steel');
@@ -459,7 +467,7 @@ mrtStation(2236,2290,'南港展覽館',6,2236);stationBase(2236,2290,'南港展�
 for(const sd of[-1,1])box(sd*4.8,sd*7.3,8.6,10,2236,2290,'viaduct');for(const tx of[-2.25,2.25]){deco(tx-0.25,tx+0.25,10,10.06,2236,2288,'dark');deco(tx-1.0,tx+1.0,10,11.4,2288,2289.2,'gateY');bulb(tx,11.6,2287.9,'#ff2a2a',2);}
 deco(-7.3,7.3,10,14.2,2236,2236.4,'stationW');deco(-4.2,4.2,15,16.2,2235.98,2236.02,'board');hsign(0,15.6,2235.95,8,'-s','南港展覽館站','lbb');hsign(5.3,12.9,2258,3.6,'-s','轉乘 板南線','lbb');hsign(5.3,12.9,2272,3,'-s','終點站','lb');
 for(let z=2240;z<2290;z+=24)deco(-1.3,1.3,0,8.6,z,z+2.6,'viaduct');
-sideBldgs(1976,2100,14);sideBldgs(2100,2300,10);
+sideBldgs(1976,2100,14);towers(2100,2300,14,1);
 L.bz.push({s0:1906,s1:1914,y0:-9,y1:10.6,lo:[-4.2,-4.2],hi:[6.6,4.2]},{s0:2205,s1:2230,y0:9,y1:30,lo:[-9,3.6],hi:[9,6.8]},{s0:2230,s1:2236,y0:-30,y1:30,lo:[3.8,3.95],hi:[6.8,6.6]},{s0:2236,s1:2290,y0:10.6,y1:12.8,lo:[3.95,3.95],hi:[6.6,6.6]},{s0:2290,s1:2308,y0:-9,y1:11.5,lo:[4.2,4.2],hi:[6.4,6.4]},{s0:2308,s1:2316,y0:-9,y1:3,lo:[4.2,-4],hi:[6.4,4]});
 L.cps.push({s:1990,y:9.5},{s:2106,y:ROOFY(2106)});
 L.amb.push({s0:2043,x0:0,y:12,type:'grab',act:2029},{s0:2081,x0:0,y:12,type:'low',act:2069});
@@ -510,7 +518,7 @@ for(let z=2612;z<2634;z+=0.8){deco(-5.2,-4.0,0,0.9,z,z+0.08,'steel');deco(-5.6,-
 for(const [x,z] of[[2.6,2620],[-1.4,2630],[1.2,2640]])box(x-0.15,x+0.15,0,0.9,z,z+0.3,'steel');
 box(1.8,4.4,0,1.45,2644,2648.4,'taxi');deco(2.0,4.2,1.45,1.95,2645,2647.4,'taxi');
 for(const [z,x] of[[2614,1.0],[2626,-2.6],[2633,3.0]])npcAt(x,z,0);
-sideBldgs(2290,2440,9);sideBldgs(2592,2660,12);
+towers(2290,2440,16,-1);sideBldgs(2592,2660,12);
 /* ===== ⑩ 信義（無教學）：松山路 → 空橋 → 百貨公司之間 → 跨年人潮 → 101 底下 00:00 ===== */
 curbRow(-1,2652,2690,5.4);curbRow(1,2652,2668,5.4);crossing(2676,6,16,9,2,-40);signal(-4.6,2669.5,'+s');signal(4.6,2682.5,'-s');streetName(5.4,2670,'松山路');
 deco(-30,30,0,0.15,2668,2669,'concrete');deco(-30,30,0,0.15,2683,2684,'concrete');
@@ -613,6 +621,13 @@ const TMCY=z=>{const u=Math.max(0,Math.min(1,(z-2580)/75));return 4.6+6.4*u+3.6*
 for(let z=2580;z<2655;z+=0.75){const y=TMCY(z+0.375);box(-9,9,0,y,z,z+0.75,'tmcRoof');}for(let k=3,j=0;2580+0.75*k<2654;k+=6,j++){const z=2580+0.75*k,y=TMCY(z+0.375);deco(-8.8,8.8,y+0.005,y+0.035,z+0.2,z+0.55,['ledC','ledP','ledB'][j%3]);}
 for(const sd of[-1,1])for(let z=2580;z<2655;z+=3){const y=TMCY(z+1.5);deco(sd*9,sd*9.25,0,y+0.4,z,z+3,'tmcWall');bulb(sd*8.6,y+0.15,z+1.5,['#6ac8ff','#9a7aff','#ff7ad9'][Math.floor((z-2580)/9)%3],2);}
 deco(-9,9,4.6,9.2,2579.7,2580,'tmcWall');hsign(0,7.2,2579.65,11,'-s','臺北流行音樂中心','neonC');
+/* 表演廳的完整外型：路線走中間的山谷，兩邊是一層一層的山（內層銀色、外層深色），前後都封起來（裝飾，不擋路） */
+for(const sd of[-1,1])for(let z=2572;z<2660;z+=1.5){const u=(z-2572)/88,b=TMCY(Math.max(2580,Math.min(2654,z+0.75)));
+  const hi=Math.max(b+2.2,9+8*Math.pow(Math.sin(Math.PI*(u*2+(sd>0?0.3:0))),2)+4*u),mid=hi*0.78,lo=hi*0.55;
+  deco(sd*9.25,sd*15,0,hi,z,z+1.5,'tmcRoof');deco(sd*15,sd*22,0,mid,z,z+1.5,'tmcRoof');deco(sd*22,sd*30,0,lo,z,z+1.5,'tmcWall');
+  if(Math.round((z-2572)/1.5)%4===0)bulb(sd*12,hi+0.2,z+0.75,['#6ac8ff','#9a7aff','#ff7ad9'][Math.round((z-2572)/6)%3],2);}
+for(const sd of[-1,1]){deco(sd*10,sd*28,0.6,4.2,2571.9,2572,'glassS');deco(sd*10,sd*28,4.2,4.5,2571.85,2572,'ledC');deco(sd*2.4,sd*9.25,0,11.6,2655,2656,'tmcWall');}
+light(-14,14,2600,'#c9b8ff');light(14,14,2640,'#9fe8ff');
 box(-1.4,1.4,TMCY(2602),TMCY(2602)+1.0,2602,2603.4,'ac');box(2.6,4.6,TMCY(2617),TMCY(2617)+1.0,2617,2619,'ac');box(-4.6,-2.4,TMCY(2644),TMCY(2644)+1.1,2644,2646,'ac');
 light(-3,TMCY(2595)+3,2595,'#c9b8ff');light(3,TMCY(2632)+3,2632,'#9fe8ff');
 /* O. 造型天橋，底下是市民大道 */
@@ -624,6 +639,12 @@ deco(-90,90,0.016,0.03,2660,2680,'asphalt2');for(const z of[2665,2670,2675])deco
 box(-6,7.2,0,11,2685,2720,'tmcWall');deco(-6,7.2,11,11.02,2685,2720,'tmcGlass');for(const x of[-6.05,7.2])deco(x,x+0.05,1,10.9,2686,2719,'tmcGlass');
 for(let z=2688;z<2718;z+=4)for(const x of[-4,1,5.6])bulb(x,11.1,z,['#9fe8ff','#ffb3f0','#ffffff'][Math.round(z/4)%3],0);
 deco(3.6,7.2,11,12.1,2719.8,2720,'glassS');hsign(5.3,12.7,2719.6,3.4,'-s','河濱公園','lb');
+/* 產業區的完整外型：兩邊是一塊一塊的發光水晶，越外面越高（裝飾，不擋路） */
+for(const [sd,x0] of[[-1,6],[1,7.2]])for(let z=2684;z<2721;z+=2.5){const k=Math.round((z-2684)/2.5);
+  deco(sd*x0,sd*(x0+5),0,12+(k%3)*0.8,z,z+2.5,'tmcGlass');deco(sd*(x0+5),sd*(x0+11),0,14.5+((k+1)%3)*1.2,z,z+2.5,'tmcGlass');deco(sd*(x0+11),sd*(x0+15),0,11+(k%2)*1.5,z,z+2.5,'tmcWall');}
+/* 文化館：市民大道對面的方塊大樓 */
+box(-48,-22,0,30,2650,2686,'tmcWall',{col:false});deco(-48,-22,30,30.4,2650,2686,'roofM');for(let y=4;y<30;y+=4.5){deco(-22,-21.95,y,y+0.3,2650,2686,['ledB','ledC','ledP'][Math.round(y/4.5)%3]);deco(-48,-22,y,y+0.3,2649.95,2650,'ledC');}
+hsign(-21.9,25,2668,10,'+x','文化館','lb');
 box(-1.2,1.2,11,12.0,2700,2701.6,'ac');
 L.bz.push({s0:2290,s1:2308,y0:-20,y1:30,lo:[4.2,4.2],hi:[6.4,6.4]},{s0:2308,s1:2316,y0:-20,y1:30,lo:[4.2,-3.4],hi:[6.4,3.6]},{s0:2316,s1:2324,y0:-20,y1:30,lo:[-3.4,-3.4],hi:[3.6,3.6]},{s0:2324,s1:2328,y0:-20,y1:30,lo:[-3.4,-1.2],hi:[3.6,1.2]},
   {s0:2328,s1:2338,y0:-20,y1:30,lo:[-1.2,-1.2],hi:[1.2,1.2]},{s0:2338,s1:2342,y0:-20,y1:30,lo:[-1.2,-5],hi:[1.2,5]},{s0:2342,s1:2360,y0:-20,y1:30,lo:[-5,-5],hi:[5,5]},{s0:2360,s1:2364,y0:-20,y1:30,lo:[-5,-1.2],hi:[5,1.2]},
