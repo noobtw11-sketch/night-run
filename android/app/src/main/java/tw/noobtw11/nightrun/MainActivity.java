@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
                 Uri u = request.getUrl();
                 String path = u.getPath();
                 if ("appassets.androidplatform.net".equals(u.getHost()) && path != null && path.startsWith("/assets/www/") && "GET".equals(request.getMethod())) {
-                    WebResourceResponse r = fetchOnline(path.substring("/assets/www/".length()));
+                    WebResourceResponse r = fetchOnline(path.substring("/assets/www/".length()), u.getQuery());
                     if (r != null) return r;
                 }
                 return loader.shouldInterceptRequest(u);
@@ -122,12 +122,12 @@ public class MainActivity extends Activity {
         return "application/octet-stream";
     }
 
-    private WebResourceResponse fetchOnline(String rel) {
+    private WebResourceResponse fetchOnline(String rel, String query) {
         if (online == 0 || !live(rel)) return null;
         if (online == -1 && !rel.isEmpty() && !rel.equals("index.html")) return null;
         HttpURLConnection c = null;
         try {
-            c = (HttpURLConnection) new URL(ONLINE + (rel.isEmpty() ? "index.html" : rel)).openConnection();
+            c = (HttpURLConnection) new URL(ONLINE + (rel.isEmpty() ? "index.html" : rel) + (rel.equals("src/ver.js") && query != null ? "?" + query : "")).openConnection(); // 檢查新版時帶上 ?t=，拿到的一定是剛上線的版本號
             c.setConnectTimeout(online == -1 ? 2500 : 4000);
             c.setReadTimeout(8000);
             c.setUseCaches(false);
@@ -168,13 +168,18 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        // 切到背景：先叫遊戲把聲音停掉，再暫停 WebView（不然背景會一直有風聲）
+        web.evaluateJavascript("window.__nrSleep&&window.__nrSleep()", null);
         web.onPause();
+        web.pauseTimers();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        web.resumeTimers();
         web.onResume();
+        web.evaluateJavascript("window.__nrWake&&window.__nrWake()", null);
         hideBars();
     }
 

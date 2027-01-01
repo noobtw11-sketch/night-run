@@ -735,11 +735,17 @@ function audioInit(){
   const c=A.ctx;A.master=c.createGain();A.master.gain.value=0.75;A.master.connect(c.destination);
   const len=c.sampleRate*2,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;A.noise=buf;
   const src=c.createBufferSource();src.buffer=buf;src.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=0.5;const wg=c.createGain();wg.gain.value=0;src.connect(bp).connect(wg).connect(A.master);src.start();A.wind=wg;A.windF=bp;
-  const rs=c.createBufferSource();rs.buffer=buf;rs.loop=true;const rf=c.createBiquadFilter();rf.type='highpass';rf.frequency.value=3500;const rg=c.createGain();rg.gain.value=0.035;rs.connect(rf).connect(rg).connect(A.master);rs.start(0.7);
+  const rs=c.createBufferSource();rs.buffer=buf;rs.loop=true;const rf=c.createBiquadFilter();rf.type='highpass';rf.frequency.value=3500;const rg=c.createGain();rg.gain.value=0;A.hiss=rg;rs.connect(rf).connect(rg).connect(A.master);rs.start(0.7);
   A.mus=c.createGain();A.mus.gain.value=0.34;A.musF=c.createBiquadFilter();A.musF.type='lowpass';A.musF.frequency.value=2200;A.mus.connect(A.musF).connect(A.master);
   {const ts=c.createBufferSource();ts.buffer=buf;ts.loop=true;const tf=c.createBiquadFilter();tf.type='lowpass';tf.frequency.value=160;const tg=c.createGain();tg.gain.value=0;ts.connect(tf).connect(tg).connect(A.master);ts.start(0.3);A.rumble=tg;}
   A.nextT=c.currentTime+0.1;A.step=0;A.hb=0;
 }
+/* 切到別的 App、關螢幕、縮到背景：聲音整個停掉；回來才再開 */
+function audioSleep(){if(A.ctx&&A.ctx.state==='running')A.ctx.suspend().catch(()=>{});}
+function audioWake(){if(A.ctx&&A.ctx.state!=='running'&&!document.hidden)A.ctx.resume().catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{document.hidden?audioSleep():audioWake();});
+addEventListener('pagehide',audioSleep);addEventListener('blur',()=>{if(document.hidden)audioSleep();});addEventListener('focus',audioWake);
+window.__nrSleep=audioSleep;window.__nrWake=audioWake;
 function nz(t,dur,f,q,vol,type='bandpass',dest){const c=A.ctx;const s=c.createBufferSource();s.buffer=A.noise;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);s.connect(fl).connect(g).connect(dest||A.master);s.start(t,Math.random()*1.5);s.stop(t+dur+0.05);}
 function tone(t,f0,f1,dur,vol,type='sine',dest){const c=A.ctx;const o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);o.connect(g).connect(dest||A.master);o.start(t);o.stop(t+dur+0.05);}
 const on=()=>A.ctx&&!A.muted;
@@ -1195,7 +1201,7 @@ addEventListener('resize',resize);resize();
 const ALERT2={chute:[touch?'↑ 往上滑開傘！':'↑ 空白鍵開傘！','hot'],hop:['→ 跳下飛機！','hot'],hold:['飛機要起飛了！站穩','warn'],slide:['埋伏！','hot'],jump:['埋伏！','hot'],aim:['背後瞄準中…','warn'],dash:['子彈！','hot'],train:['列車！','warn']};
 const ALERT={chute:[touch?'↑ 往上滑開傘！':'↑ 空白鍵開傘！','hot'],hop:['→ 跳下飛機！','hot'],hold:['飛機要起飛了！站穩','warn'],train:['列車！','warn'],roll:['↓ 翻滾！','warn'],slide:['↓ 滑鏟閃過！','hot'],jump:['↑ 跳過去！','hot'],aim:['背後瞄準中…','warn'],dash:[touch?'← 左右快滑 → 側身閃過！':'Z / X 側身閃過！','hot']};
 function updateHUD(dt){
-  if(!playing&&!S.over)return;
+  if(!playing&&!S.over){if(A.ctx&&A.wind){const t=A.ctx.currentTime;A.wind.gain.setTargetAtTime(0,t,0.1);A.hiss.gain.setTargetAtTime(0,t,0.1);A.rumble.gain.setTargetAtTime(0,t,0.1);}return;}
   const g=Math.max(0,S.gap);if(S.safe){hud.chF.style.width='0%';hud.chM.textContent=S.mode==='sky'||(S.liftDone&&S.p.y>20&&S.over)?'高度 '+Math.round(S.p.y)+' m':'甩掉了';}else{hud.chF.style.width=(clamp(1-(g-1)/24,0,1)*100).toFixed(1)+'%';hud.chM.textContent=g.toFixed(0)+' m';}
   hud.spd.textContent=Math.round((S.mode==='climb'?3:S.speed+(S.riding?S.tr.v:S.mode==='air'?S.carryV:0))*3.6);hud.flow.style.width=(S.flow*100).toFixed(1)+'%';hud.sty.textContent=S.style.toLocaleString();
   if(S.seg>=0){hud.seg.textContent=L.segs[S.seg].n;hud.sub.textContent=L.segs[S.seg].sub;}
@@ -1218,8 +1224,8 @@ function updateHUD(dt){
   if(k>0.02){const w=fx.width,h=fx.height,cx2=w/2,cy2=h*0.48,R=Math.hypot(w,h)/2;fg.strokeStyle='#fff';fg.lineWidth=1.5;
     for(let i=0;i<34;i++){const a=Math.random()*6.283,r0=R*(0.45+Math.random()*0.45),len=30+Math.random()*110*k;fg.globalAlpha=k*0.35*Math.random();
       fg.beginPath();fg.moveTo(cx2+Math.cos(a)*r0,cy2+Math.sin(a)*r0);fg.lineTo(cx2+Math.cos(a)*(r0+len),cy2+Math.sin(a)*(r0+len));fg.stroke();}fg.globalAlpha=1;}
-  if(A.ctx&&!A.muted&&A.rumble){const tr=S.tr,d=tr&&tr.on?Math.abs(S.p.s-(tr.s-24)):999;A.rumble.gain.setTargetAtTime(tr&&tr.on&&!S.over?clamp(1-d/70,0,1)*0.55:0,A.ctx.currentTime,0.15);}
-  if(A.ctx&&!A.muted){const t=A.ctx.currentTime;A.wind.gain.setTargetAtTime(S.over?0:clamp((S.speed-4)/10,0,1)*0.22+(S.mode==='air'?0.06:0),t,0.1);A.windF.frequency.setTargetAtTime(500+S.speed*60,t,0.1);}
+  if(A.ctx&&!A.muted&&A.rumble){const tr=S.tr,d=tr&&tr.on?Math.abs(S.p.s-(tr.s-24)):999;A.rumble.gain.setTargetAtTime(playing&&tr&&tr.on&&!S.over?clamp(1-d/70,0,1)*0.55:0,A.ctx.currentTime,0.15);}
+  if(A.ctx&&!A.muted){const t=A.ctx.currentTime;A.hiss.gain.setTargetAtTime(playing&&!S.over?0.035:0,t,0.3);A.wind.gain.setTargetAtTime(!playing||S.over?0:clamp((S.speed-4)/10,0,1)*0.22+(S.mode==='air'?0.06:0),t,0.1);A.windF.frequency.setTargetAtTime(500+S.speed*60,t,0.1);}
 }
 
 /* ---------- main loop ---------- */
