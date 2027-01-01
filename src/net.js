@@ -1,4 +1,4 @@
-/* 夜奔：一起玩
+/* 狂奔臺北：一起玩
  * 1. 影子賽跑：把一次跑法錄成一串代碼（放在連結裡），朋友打開就能跟半透明影子比快。
  * 2. 直接連線：兩支手機用 WebRTC 直接連，交換兩次代碼（或掃 QR code），不用伺服器。
  * 3. QR code：自己產生，不用外部函式庫。
@@ -87,7 +87,7 @@ async function copy(t) {
 async function share(text, url) {
   const all = url ? text + '\n' + url : text;
   if (G.NRApp && G.NRApp.share) { try { G.NRApp.share(all); return 'app'; } catch (e) {} }
-  if (navigator.share) { try { await navigator.share(url ? { title: '夜奔', text, url } : { title: '夜奔', text }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; } }
+  if (navigator.share) { try { await navigator.share(url ? { title: '狂奔臺北', text, url } : { title: '狂奔臺北', text }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; } }
   return (await copy(all)) ? 'copied' : 'fail';
 }
 

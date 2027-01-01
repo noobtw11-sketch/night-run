@@ -49,7 +49,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: app-v${{ github.run_number }}
-          name: 夜奔 App 第 ${{ github.run_number }} 版
+          name: 狂奔臺北 App 第 ${{ github.run_number }} 版
           make_latest: true
           body: |
             下載下面的 night-run.apk，在 Android 手機上打開安裝。

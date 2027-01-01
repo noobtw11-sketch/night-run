@@ -806,14 +806,18 @@ const Net=window.Net;
 const RUN={cp0:0,goal:0,ghost:null,live:false,myT:0};
 const REC=new Net.Rec(0.1);
 const LIVE={link:null,open:false,host:false,name:'',buf:[],end:null,myEnd:null,sendT:0,cd:0,offer:'',answer:''};
-let pendGhost=null,lvlAll=false,roomAll=false,WORLD=false,rivalS=null;
+let pendGhost=null,lvlAll=false,roomAll=false,WORLD=false,rivalS=null,mpOn=false;
 const segEnd=i=>i+1<L.segs.length?L.segs[i+1].s:L.finishS;
 function segIdxOfCp(ci){const i=L.segCp.indexOf(ci);if(i>=0)return i;let g=0;L.segs.forEach((x,k)=>{if(L.cps[ci].s>=x.s)g=k;});return g;}
 function routeName(ci,goal){const i=segIdxOfCp(ci);return goal&&goal<L.finishS?L.segs[i].n:(i?L.segs[i].n+' → 101':'全程');}
 function myName(){const v=($('myName').value||'').trim();return v||'玩家';}
 function hideOv(){for(const id of['menu','over','lvl','mp'])$(id).hidden=true;}
 function showMenu(){hideOv();clearTimeout(LIVE.cd);$('ready').textContent='';$('hud').hidden=true;$('menu').hidden=false;playing=false;RUN.live=false;RUN.ghost=null;$('startBtn').focus({preventScroll:true});}
-function startRun(ci,o){if(!WORLD)return;o=o||{};toldShot=false;audioInit();hideOv();clearTimeout(LIVE.cd);$('ready').textContent='';$('hud').hidden=false;
+/* 手機用瀏覽器玩的時候，按開始就全螢幕並鎖定橫向（App 本身已經固定橫向；瀏覽器只有全螢幕時才能鎖方向） */
+function goLandscape(){try{if(!touch||/appassets\.androidplatform\.net/.test(location.host)||matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||window.self!==window.top)return;
+  const lock=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(p&&p.catch)p.catch(()=>{});}catch(e){}};
+  const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen){const p=el.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(lock,()=>{});}else lock();}catch(e){}}
+function startRun(ci,o){if(!WORLD)return;o=o||{};if(!o.hold)goLandscape();toldShot=false;audioInit();hideOv();clearTimeout(LIVE.cd);$('ready').textContent='';$('hud').hidden=false;
   RUN.cp0=ci;RUN.goal=o.goal||0;RUN.ghost=o.ghost||null;RUN.live=!!o.live;RUN.myT=0;rivalS=null;
   C.OPT.goal=RUN.goal;C.reset(ci,true);C.drain();REC.reset();onReset();
   playing=!o.hold;if(o.hold)return;
@@ -864,7 +868,7 @@ function ovExtra(win){
   if(win&&seg)$('ovNext').textContent=clockStr(clockMin(L.cps[RUN.cp0].s))+' 出發，'+clockStr(clockMin(S.p.s))+' 跑完 '+L.segs[i].n+'。'+(i+1<L.segs.length?'下一段是 '+L.segs[i+1].n+'。':'')+eggSummary();
   $('rsBtn').textContent=RUN.cp0?'從這段起點重來':'從頭開始';
   $('nextBtn').hidden=!(win&&seg&&!RUN.live&&i+1<L.segs.length);
-  $('shareBtn').hidden=!win;$('shareTip').hidden=true;$('shareCode').hidden=true;
+  $('shareBtn').hidden=!win||!(mpOn||RUN.ghost||RUN.live);$('shareTip').hidden=true;$('shareCode').hidden=true;
   const cb=$('cpBtn');cb.disabled=false;
   if(RUN.live){$('rsBtn').hidden=true;if(win){cb.textContent=LIVE.host?'再比一次':'等房主開下一場';cb.disabled=!LIVE.host||!LIVE.open;}$('menuBtn').textContent=LIVE.open?'回房間':'回選單';}
   else $('menuBtn').textContent='回選單';}
@@ -954,7 +958,7 @@ function initPlay(){
   $('nextBtn').addEventListener('click',()=>{const i=segIdxOfCp(RUN.cp0)+1;if(i<L.segs.length)startRun(L.segCp[i],{goal:segEnd(i)});});
   $('shareBtn').addEventListener('click',async()=>{const btn=$('shareBtn');btn.disabled=true;
     try{const code=await Net.encodeGhost({name:myName(),s0:L.cps[RUN.cp0].s,goal:RUN.goal||L.finishS,time:RUN.myT,dt:REC.dt,pts:REC.pts});
-      const url=Net.siteBase()+'#g='+code,txt='我在夜奔跑 '+routeName(RUN.cp0,RUN.goal)+' 用了 '+fmt(RUN.myT)+'，打開連結跟我的影子比快！';
+      const url=Net.siteBase()+'#g='+code,txt='我在狂奔臺北跑 '+routeName(RUN.cp0,RUN.goal)+' 用了 '+fmt(RUN.myT)+'，打開連結跟我的影子比快！';
       const r=await Net.share(txt,url),tip=$('shareTip');
       if(r==='copied'){tip.textContent='已複製連結，貼到 LINE 傳給朋友。';tip.hidden=false;}
       else if(r==='fail'){tip.textContent='沒辦法自動分享，長按下面的連結全選複製：';tip.hidden=false;const sc=$('shareCode');sc.value=url;sc.hidden=false;}
@@ -963,6 +967,10 @@ function initPlay(){
   const nm=$('myName');try{nm.value=localStorage.getItem('nr_name')||'';}catch(e){}
   nm.addEventListener('input',()=>{try{localStorage.setItem('nr_name',nm.value.trim());}catch(e){}});
   $('mpBtn').addEventListener('click',()=>openMp());
+  /* 一起玩藏在密碼後面：選單最下面的空白框打對密碼才會出現（只存雜湊，看程式碼看不到密碼）。朋友收到的連結還是可以直接進來 */
+  const cyrb53=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);};
+  try{mpOn=localStorage.getItem('nr_mp')==='1';}catch(e){}$('mpBtn').hidden=!mpOn;
+  $('secret').addEventListener('input',()=>{const el=$('secret');if(cyrb53(el.value.replace(/\s+/g,''))!==4742986042647958)return;mpOn=true;try{localStorage.setItem('nr_mp','1');}catch(e){}el.value='';el.blur();$('mpBtn').hidden=false;$('mpBtn').focus({preventScroll:true});sfx.chime();});
   $('mpBack').addEventListener('click',showMenu);
   $('ghostLoad').addEventListener('click',()=>loadGhost($('ghostPaste').value));
   $('ghostPaste').addEventListener('paste',()=>setTimeout(()=>loadGhost($('ghostPaste').value),0));
@@ -973,7 +981,7 @@ function initPlay(){
     const k=newLink(true);
     try{const code=await k.host();if(LIVE.link!==k)return;LIVE.offer=code;Net.QR.draw(cvs,Net.siteBase()+'#j='+code,qrPx());$('hostShare').disabled=$('hostCopy').disabled=false;setSt('hostSt','');}
     catch(e){if(LIVE.link===k)setSt('hostSt','建立房間失敗，請再按一次「取消」重來。');}});
-  $('hostShare').addEventListener('click',()=>shareTo(Net.share('來跟我比夜奔！打開連結加入我的房間，再把畫面上的回傳代碼傳回給我。',Net.siteBase()+'#j='+LIVE.offer),'hostSt'));
+  $('hostShare').addEventListener('click',()=>shareTo(Net.share('來跟我比狂奔臺北！打開連結加入我的房間，再把畫面上的回傳代碼傳回給我。',Net.siteBase()+'#j='+LIVE.offer),'hostSt'));
   $('hostCopy').addEventListener('click',async()=>setSt('hostSt',(await Net.copy(Net.siteBase()+'#j='+LIVE.offer))?'已複製連結，貼到 LINE 傳給朋友。':'複製失敗。'));
   $('ansGo').addEventListener('click',async()=>{const f=Net.findCode($('ansPaste').value);
     if(!f||f.kind!=='A'){setSt('hostSt',f&&f.kind==='O'?'這是你自己的房間代碼。請貼上朋友「傳回來」的那一段。':'找不到回傳代碼，請貼上朋友傳回來的整段文字。');return;}
@@ -984,7 +992,7 @@ function initPlay(){
   $('joinBtn').addEventListener('click',()=>{if(!Net.Link.supported){setSt('mpSt','這個瀏覽器不能直接連線，請用 Chrome 打開。');return;}mpShow('mpJoin');$('joinOut').hidden=true;setSt('joinSt','');$('offPaste').focus({preventScroll:true});});
   $('offGo').addEventListener('click',()=>doJoin($('offPaste').value));
   $('offPaste').addEventListener('paste',()=>setTimeout(()=>{if(Net.findCode($('offPaste').value))doJoin($('offPaste').value);},0));
-  $('joinShare').addEventListener('click',()=>shareTo(Net.share('夜奔回傳代碼（請貼到房主的畫面）：\n'+LIVE.answer),'joinSt'));
+  $('joinShare').addEventListener('click',()=>shareTo(Net.share('狂奔臺北回傳代碼（請貼到房主的畫面）：\n'+LIVE.answer),'joinSt'));
   $('joinCopy').addEventListener('click',async()=>setSt('joinSt',(await Net.copy(LIVE.answer))?'已複製，貼到 LINE 傳給房主。':'複製失敗。'));
   $('joinCancel').addEventListener('click',()=>{leaveRoom();setSt('joinSt','');mpShow('mpHome');});
   $('leaveBtn').addEventListener('click',()=>{leaveRoom();mpShow('mpHome');});

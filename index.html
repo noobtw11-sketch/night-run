@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>夜奔：南京復興</title>
+<title>狂奔臺北</title>
 <meta name="claude:search" content="第一人稱 3D 跑酷逃脫遊戲。玩家在雨夜的台北街區頂樓加蓋、招牌窄巷和夜市裡自動奔跑，用跳躍、滑鏟、落地翻滾、牆跑、蹬牆跳、翻越和攀爬甩掉黑衣追擊者，還要在子彈時間裡側身閃過背後射來的子彈，最後爬上捷運高架、跳上行駛中的列車，像鬼抓人。霓虹直式招牌、鐵皮屋頂、水塔和捷運高架構成夜景，支援手機滑動與鍵盤操作，玩法類似 Mirror's Edge 式跑酷。">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d0b1c">
@@ -114,6 +114,11 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .kick{font-weight:700;color:var(--gold);font-size:15px}
 .ov h1{font-weight:900;font-size:clamp(48px,13vw,96px);line-height:1.02;margin:4px 0 10px;text-shadow:0 0 40px rgba(255,61,85,.45)}
 .ov h1 span{display:block;font-size:.4em;color:var(--red);margin-top:4px}
+.ov h1.logo{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:16px}
+.ov h1.logo img{grid-row:1/3;width:clamp(64px,16vw,104px);height:auto;border-radius:22%;box-shadow:0 0 30px rgba(110,240,255,.35)}
+.ov h1.logo span{grid-column:2}
+.secret{display:block;width:140px;height:30px;margin:14px 0 0 auto;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:transparent;color:var(--dim);font:14px inherit;text-align:right;user-select:text;-webkit-user-select:text;outline:none}
+.secret:focus{border-bottom-color:rgba(255,255,255,.35)}
 .lead{color:var(--dim);max-width:34em;font-size:16px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:16px 0 10px}
 .ctl div{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
@@ -160,7 +165,7 @@ button:disabled{opacity:.5;cursor:default}
 <div id="menu" class="ov">
   <div class="card">
     <p class="kick">第一人稱跑酷 · 鬼抓人</p>
-    <h1>夜奔<span>南京復興</span></h1>
+    <h1 class="logo"><img src="icons/logo.png" alt="" width="88" height="88">狂奔<span>臺北</span></h1>
     <p class="lead">跨年夜傍晚 6 點的中山區，黑衣人從樓梯間衝上頂樓追你。翻過鐵皮屋頂、衝進招牌窄巷、閃過遼寧街夜市的埋伏，爬上文湖線高架，在玻璃大樓之間牆跑、搭滑索衝向跨年煙火，在松山機場跳上準備起飛的飛機機翼再跳到塔台，過民權大橋，衝進內湖的便利商店，跑過南港展覽館的屋頂，在南港車站上上下下轉乘，跑上流行音樂中心的屋頂、彩虹橋和饒河夜市，穿過民生社區的頂樓、敦化北路林蔭大道和小巨蛋屋頂，午夜 12 點剛好跑過信義區的台北101旁邊，看跨年煙火。</p>
     <div class="ctl">
       <div><h3>手機</h3><ul><li><b>上滑或點一下</b>跳、攀爬、蹬牆跳</li><li><b>下滑</b>滑鏟；在空中下滑＝落地翻滾</li><li><b>按住左右拖</b>左右移動</li><li><b>左右快滑</b>側身閃過子彈</li></ul></div>
@@ -170,16 +175,17 @@ button:disabled{opacity:.5;cursor:default}
     <div class="tutRow" role="group" aria-label="教學提示"><span>教學提示</span><button id="tutOn" class="seg" aria-pressed="true">開</button><button id="tutOff" class="seg" aria-pressed="false">關（老手）</button></div>
     <p class="tip" id="eggTip" style="margin-top:4px"></p>
     <p class="tip" id="tutTip" style="margin-top:4px">開：①～③ 會提示怎麼滑鏟、翻滾、閃子彈。關：一樣從頭跑，但只剩危險警告。</p>
-    <div class="row" style="margin-top:0"><button id="startBtn" class="go" disabled>載入中…</button><button id="lvlBtn" class="ghostbtn" disabled>選關</button><button id="mpBtn" class="ghostbtn" disabled>一起玩</button><button id="installBtn" class="ghostbtn" hidden>安裝成 App</button></div>
+    <div class="row" style="margin-top:0"><button id="startBtn" class="go" disabled>載入中…</button><button id="lvlBtn" class="ghostbtn" disabled>選關</button><button id="mpBtn" class="ghostbtn" disabled hidden>一起玩</button><button id="installBtn" class="ghostbtn" hidden>安裝成 App</button></div>
     <p class="tip" id="orient" style="margin-top:12px"></p>
     <p class="tip" id="installTip" hidden></p>
+      <input id="secret" class="secret" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label=" " maxlength="20">
   </div>
 </div>
 <div id="installAsk" class="ov" style="background:rgba(9,6,20,.96)" hidden role="dialog" aria-modal="true" aria-labelledby="iaTitle">
   <div class="card" style="max-width:460px">
     <img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin-bottom:12px">
-    <h2 id="iaTitle" style="font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.15">要把夜奔裝成 App 嗎？</h2>
-    <p class="lead" style="margin-top:8px">全螢幕、沒網路也能玩，桌面會多一個「夜奔」圖示。不用下載安裝檔，不會被手機的安全防護擋下來。</p>
+    <h2 id="iaTitle" style="font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.15">要把狂奔臺北裝成 App 嗎？</h2>
+    <p class="lead" style="margin-top:8px">全螢幕、沒網路也能玩，桌面會多一個「狂奔臺北」圖示。不用下載安裝檔，不會被手機的安全防護擋下來。</p>
     <p class="tip" id="iaHow" hidden></p>
     <div class="row"><button id="iaYes" class="go">安裝</button><button id="iaLater" class="ghostbtn">先不要</button></div>
     <p class="tip" style="margin-top:10px"><button id="iaNever" style="background:none;border:0;color:var(--dim);text-decoration:underline;font-size:14px;min-height:44px">不要再問我</button></p>

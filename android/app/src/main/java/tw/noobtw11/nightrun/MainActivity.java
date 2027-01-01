@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void run() {
                     ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("夜奔", text));
+                    if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("狂奔臺北", text));
                 }
             });
         }
