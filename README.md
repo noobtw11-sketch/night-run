@@ -10,6 +10,7 @@
 
 - **Android：** 到 [Releases](https://github.com/noobtw11-sketch/night-run/releases/latest) 下載 `night-run.apk`，在手機上打開安裝。第一次會問要不要允許「安裝未知應用程式」，選允許即可。也可以直接點 [最新版 APK](https://github.com/noobtw11-sketch/night-run/releases/latest/download/night-run.apk)。
 - **任何手機或電腦：** 用瀏覽器打開上面的網址。Android Chrome 會出現「安裝成 App」按鈕；iPhone 用 Safari 的分享鈕選「加入主畫面」。裝好後離線也能玩。
+- **更新：** 第 17 版以後的 App 和加到主畫面的版本都會自己更新：打開時有網路就會拿 GitHub 上最新的遊戲，玩的時候如果剛好有新版，上面會跳出橘色的「有新版本，點這裡更新」，點一下就換成新版，不用重新安裝。（推新版前跑 `python3 tools/bump_ver.py "改了什麼"` 更新版本號。）
 
 ## 路段
 

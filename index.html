@@ -126,6 +126,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .ctl li{list-style:none;font-size:14px;color:var(--dim);padding:2px 0}
 .ctl li b{color:var(--ink);margin-right:8px}
 .tip{font-size:14px;color:var(--dim);margin:6px 0 14px}
+.updbar{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:80;background:#ff8a1f;color:#1a0d00;font:800 15px/1.2 inherit;border:0;border-radius:999px;padding:11px 20px;min-height:44px;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer}
 .go{min-height:56px;padding:0 34px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:19px;box-shadow:0 10px 34px rgba(255,61,85,.5)}
 .go:disabled{background:#4a3f55;box-shadow:none;color:var(--dim)}
 .tutRow{display:flex;align-items:center;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.tutRow span{font-weight:800;margin-right:4px}
@@ -162,6 +163,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #scan{background:rgba(0,0,0,.96)}
 button:disabled{opacity:.5;cursor:default}
 </style>
+<button id="updBar" class="updbar" hidden>有新版本，點這裡更新</button>
 <div id="menu" class="ov">
   <div class="card">
     <p class="kick">第一人稱跑酷 · 鬼抓人</p>
@@ -279,6 +281,7 @@ button:disabled{opacity:.5;cursor:default}
   <div class="card" style="text-align:center"><video id="scanV" playsinline muted></video><p class="tip">把 QR code 對準方框</p><div class="row" style="justify-content:center"><button id="scanX" class="ghostbtn">取消</button></div></div>
 </div>
 
+<script src="src/ver.js"></script>
 <script src="src/core.js"></script>
 <script src="src/net.js"></script>
 

@@ -1263,6 +1263,10 @@ const fontsReady=document.fonts&&document.fonts.load?Promise.race([Promise.all([
   $('iaLater').addEventListener('click',()=>{save({t:Date.now()});close();});
   $('iaNever').addEventListener('click',()=>{save({t:Date.now(),never:true});close();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!ask.hidden){save({t:Date.now()});close();}});}
+/* 有新版：跟臺灣內戰一樣，上面跳出橘色的「有新版本，點這裡更新」，點了就換成新版（App 和加到主畫面的都一樣） */
+{const my=(window.NR_VER||{}).v,bar=$('updBar');let shown=false;
+  const chk=()=>{if(shown||!my||navigator.onLine===false)return;fetch('src/ver.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/"v"\s*:\s*"([^"]+)"/.exec(t||'');if(m&&m[1]!==my){shown=true;bar.hidden=false;}}).catch(()=>{});};
+  if(bar){bar.addEventListener('click',()=>{bar.textContent='更新中…';location.reload();});setTimeout(chk,4000);setInterval(chk,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});}}
 window.__night={start,cam,camera,scene,M,THREE,jet,taxiP,get playing(){return playing;},setLook(v){lookHeld=v;}};
 fontsReady.catch(()=>{}).then(()=>{
   buildWorld();WORLD=true;
