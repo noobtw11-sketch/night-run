@@ -8,7 +8,8 @@ const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
 const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1366.5), J(1397.5), J(1417.6), D(1475.5), J(1703.4), J(1918.6), J(1951.4), J(1971.3), J(1981.6), J(2007.6), D(2078), D(2151.5), J(2159.6), J(2198.6), J(2241.4), J(2379.4), D(2544), D(3069.5), J(3314.5), D(3492.5), D(3779.5)];
 
 // 松山機場觀景台：植生牆岔路走左邊（咖啡廳）或右邊（花台），山形景觀牆左右繞
-const airSteer = (s, fork) => s > 1461 && s < 1487 ? (fork === 'R' ? 3.2 : -4.2) : s > 1487 && s < 1532.2 ? (s < 1499.2 ? 2.2 : s < 1510.2 ? -2.2 : s < 1521.2 ? 2.2 : -2.2) : null;
+const airSteer = (s, fork) => s > 1461 && s < 1487 ? (fork === 'R' ? 3.2 : -4.2) : s > 1487 && s < 1532.2 ? (s < 1499.2 ? 2.2 : s < 1510.2 ? -2.2 : s < 1521.2 ? 2.2 : -2.2)
+  : s > 4030 && s < 4052.4 ? (s < 4038.4 ? 1.8 : s < 4045.4 ? -1.8 : 1.8) : null; // 101 一樓的排隊區也要左右繞
 function run(opt = {}) {
   C.OPT.tut = !opt.noTut; C.OPT.goal = opt.goal || 0;
   C.reset(opt.cp || 0, true); C.drain();
@@ -60,7 +61,10 @@ const cases = [
   ['南京東路天橋招牌不滑鏟', { cp: cpAt(3382), acts: PLAN.filter(a => a.s > 3382 && a.s !== 3492.5) }, 'caught'],
   ['從南港車站出發', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434) }, 'win'],
   ['板南線月台招牌不滑鏟', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434 && a.s !== 2544) }, 'caught'],
-  ['跑完要剛好 00:00 經過 101 旁邊', { check: S => L.midS > L.t101.s - 10 && L.midS < L.t101.s + 10 && L.finishS > L.t101.s }, 'win'],
+  ['101：搭電梯上 89 樓、從 91 樓跳傘降落在市府前廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), check: S => S.chute && S.liftDone && S.landed && Math.abs(S.p.s - L.landS[0]) < 60 && S.p.y < 1 }, 'win'],
+  ['101：一跳下去就開傘，也會降落在廣場', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660), hook: (S, C, inp) => { if (S.mode === 'sky' && S.sk.t > 0.6) inp.jump = true; }, check: S => S.landed && Math.abs(S.p.s - L.landS[0]) < 60 }, 'win'],
+  ['101：排隊區不左右繞', { cp: cpAt(3660), tx: S => (S.p.s > 4030 && S.p.s < 4056 ? 0 : null), acts: PLAN.filter(a => a.s > 3660) }, 'caught'],
+  ['00:00 剛好跑到 101 樓下（正門前）', { check: S => L.midS > L.lifts[0].s0 - 120 && L.midS < L.lifts[0].s0 - 60 && L.finishS > L.t101.s }, 'win'],
   ['完整通關', {}, 'win'],
   ['反應慢 0.45 秒也能通關', { delay: 0.45 }, 'win'],
   ['跳上列車', board, 'win'],
