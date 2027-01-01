@@ -349,21 +349,10 @@ L.jet={trig:1290};
 /* 塔台：從機翼往右跳下來，落在塔台底座的屋頂，再爬樓梯上航廈屋頂的觀景台 */
 box(8,27,0,2.4,1262,1336,'concrete');deco(8,27,2.4,2.46,1262,1336,'roofM');for(let z=1264;z<1336;z+=4)bulb(8.2,2.6,z,'#ffd27a',0);deco(7.95,8,0.4,2.0,1266,1332,'neonC');hsign(7.95,1.3,1272,6,'-x','航空站 塔台','lbb');
 box(20,24,2.4,40,1288,1292,'tower');deco(19,25,40,45,1287,1293,'towerCab');deco(18.5,25.5,45,46,1286.5,1293.5,'roofM');bulb(22,46.8,1290,'#ff2a2a',2);for(const z of[1287,1293])bulb(22,43,z,'#9fe8ff',0);
-for(let i=0;i<14;i++)box(8.3,10.5,2.4,2.4+0.443*(i+1),1325.2+0.77*i,1336,'stair');for(const x of[8.15,10.5])deco(x,x+0.15,2.4,9.6,1325.2,1336,'steel');
 for(const z of[1304,1314])box(16,18.4,2.4,3.4,z,z+1.6,'ac');light(12,7,1300,'#ffe2b8');light(10,8,1330,'#ffe2b8');
 L.bz.push({s0:1204,s1:1214.5,y0:-9,y1:30,lo:[-7,3.05],hi:[7,4.35]},{s0:1214.5,s1:1224.5,y0:-9,y1:30,lo:[3.05,3.05],hi:[4.35,4.35]},{s0:1224.5,s1:1258,y0:3,y1:30,lo:[2.0,2.0],hi:[7,7]},
-  {s0:1258,s1:1320,y0:2.3,y1:30,lo:[2.0,2.0],hi:[14,14]},{s0:1320,s1:1325,y0:2.3,y1:30,lo:[2.0,8.3],hi:[14,10.5]},{s0:1325,s1:1336.5,y0:2.3,y1:30,lo:[8.3,8.3],hi:[10.5,10.5]},
-  {s0:1336.5,s1:1342,y0:7,y1:30,lo:[8.3,-11],hi:[10.5,11]},{s0:1224.5,s1:1336,y0:-9,y1:2.3,lo:[-7,-7],hi:[7.7,7.7]});
-/* 航廈與觀景台 */
-box(-34,34,0,8.3,1336,1410,'terminal');box(-34,34,8.3,8.6,1336,1410,'concrete');for(const sd of[-1,1])box(sd*34,sd*33.7,8.6,9.4,1336,1410,'concrete');
-deco(-34,34,6.8,7.4,1335.95,1336,'neonC');hsign(0,4.6,1335.94,9,'-s','第一航廈','lb');
-for(const sd of[-1,1])deco(sd*6.4,sd*6.7,8.6,13.6,1352,1352.3,'steel');deco(-6.7,6.7,10.9,13.4,1352,1352.3,'dark');hsign(0,12.15,1351.96,12.6,'-s','臺北松山機場','lbb');
-box(-5,5,8.6,9.6,1366,1367.4,'chiller');
-for(const sd of[-1,1]){deco(sd*12,sd*12.1,8.6,9.7,1374,1404,'steel');for(let ss=1376;ss<1404;ss+=4){deco(sd*10.8,sd*11.6,8.6,9.05,ss,ss+1.6,'bench');}}
-for(const sd of[-1,1]){deco(sd*1.6,sd*12,9.6,9.7,1403.9,1404,'steel');for(let x=1.6;x<=12;x+=2)deco(sd*x-0.04,sd*x+0.04,8.6,9.6,1403.9,1404,'steel');}hsign(0,10.3,1403.85,3.2,'-s','往內湖 →','lbb');
-for(const x of[-6,6])deco(x-0.12,x+0.12,8.6,9.9,1400,1400.3,'steel'),deco(x-0.3,x+0.3,9.9,10.3,1399.9,1400.6,'gear');
-hsign(0,10.6,1371.9,5,'-s','觀景台','lb');deco(-2.7,2.7,10.05,11.15,1371.95,1372.05,'board');for(const sd of[-1,1])deco(sd*2.6,sd*2.75,8.6,10.1,1372,1372.1,'steel');
-for(let ss=1376;ss<1404;ss+=6)for(const x of[-9,9])bulb(x,9.9,ss,'#ffd9a0',0);light(0,11,1382,'#ffd9a0');light(0,11,1398,'#ffd9a0');
+  {s0:1258,s1:1320,y0:2.3,y1:30,lo:[2.0,2.0],hi:[14,14]},{s0:1320,s1:1336,y0:2.3,y1:30,lo:[8.3,9.0],hi:[14,10.2]},
+  {s0:1224.5,s1:1336,y0:-9,y1:2.3,lo:[-7,-7],hi:[7.7,7.7]});
 /* 跑道在左手邊，沿著前進方向 */
 deco(-420,-95,-0.01,0.0,1186,2400,'grass');deco(-205,-145,0,0.025,1180,2400,'runway');L.rwy={x:-175,s0:1180,s1:2400,w:60};
 /* ===== ⑦ 內湖（無教學）：濱江街 → 疏散門 → 民權大橋 → 成功路 → 便利商店 → 後巷 → 內湖站 ===== */
@@ -550,7 +539,8 @@ egg('pepper',2.6,0,2444,'饒河夜市的胡椒餅');egg('glasses',-1.8,6,2806,'�
 L.winWhere='台北101';L.winT='跨年成功！';L.winSub='2027 新年快樂';L.nextMsg='下一段：文山（製作中）。';
 L.t101={x:95,s:3062};L.midS=3060;L.fwS=[3056,3400];L.finishS=3140;
 /* ===== 在 ⑨ 前面插入「南港車站」：⑨ 之後的東西全部往後移 ND 公尺 ===== */
-const NS0=2290,ND=430;
+const NS0=2290,ND=430,AS0=1336,AD=150; // AS0/AD：松山機場加長（最後才做，所以 NS0、MS0 都是加長以前的座標）
+function u(s){return s>=AS0+AD?s-AD:s;} // 執行時換回機場加長以前的座標，給寫死的範圍用
 /* 把 S0 之後蓋好的東西全部往後移 D 公尺（L 裡面的陣列都會移；L.fwS 是陣列，也一起移） */
 function shiftFrom(S0,D){const F=['s','s0','s1','minS','maxS','act'],seen=new Set(),ref=e=>typeof e.minS==='number'?e.minS:typeof e.s0==='number'?e.s0:e.s;
   for(const k in L){const a=L[k];if(!Array.isArray(a)||k==='segs')continue;for(let i=0;i<a.length;i++){const e=a[i];
@@ -739,9 +729,91 @@ L.cps.push({s:1896,x:5.2,y:11,gt:10*37-8.2},{s:2284,x:5.2,y:11,gt:12*37-40.1},{s
 L.segs.push({s:-1e9,n:'① 頂樓加蓋',sub:'中山區老公寓屋頂'},{s:200,n:'② 招牌窄巷',sub:'南京東路巷弄'},{s:336,n:'③ 遼寧街夜市',sub:'往文湖線高架衝'},{s:526,n:'④ 文湖線高架',sub:'南京復興站 → 中山國中站'},{s:806,n:'⑤ 大樓天台',sub:'跨年夜的頂樓'},{s:1110,n:'⑥ 松山機場',sub:'民權東路 → 停機坪 → 觀景台'},{s:1404,n:'⑦ 內湖',sub:'民權大橋 → 成功路 → 內湖站'},{s:1906,n:'⑧ 南港',sub:'文湖線高架 → 軟體園區頂樓 → 南港展覽館'},{s:2284,n:'⑨ 南港車站',sub:'三鐵轉乘上下樓梯 → 流行音樂中心屋頂'},{s:2716,n:'⑩ 松山',sub:'彩虹橋 → 饒河夜市 → 松山車站'},{s:3081,n:'⑪ 松山區',sub:'富錦街 → 民生社區頂樓 → 敦化北路 → 小巨蛋'},{s:3501,n:'⑫ 信義',sub:'空橋 → 跨年人潮 → 101'});
 // 選關：每一段從離起點最近的檢查點出發
 L.segCp=L.segs.map((g,i)=>{if(i===0)return 0;let b=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s)+(c.s<g.s?0:6);if(d<bd){bd=d;b=k;}});return b;});
-L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1388,x0:0,y:8.6,type:'grab',act:1376},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
+L.amb.push({s0:113.5,x0:2.2,y:16,type:'grab',act:99},{s0:303,x0:0,y:0,type:'low',act:283},{s0:414,x0:0,y:0,type:'grab',act:394},{s0:472,x0:-1.2,y:0,type:'low',act:450},{s0:492,x0:1.2,y:0,type:'grab',act:466},{s0:597,x0:5.2,y:11,type:'grab',act:577},{s0:790,x0:1.8,y:10,type:'low',act:768},{s0:892,x0:0,y:10,type:'low',act:874},{s0:984,x0:0,y:12,type:'grab',act:966},{s0:1692,x0:0.5,y:0,type:'low',act:1677},{s0:1740,x0:0,y:0.12,type:'grab',act:1727});
 for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;}
 L.shotPts=[110,406,600,849,1350,1540,1812,1945,2120,2470,2740,2950].map(s=>s>=NS0?s+ND:s).map(s=>s>=MS0?s+MD:s).concat([2480,2610,3240]).sort((a,b)=>a-b).map(s=>({s,used:false}));
+
+/* ===== ⑥ 松山機場加長：停機坪上一架跳一架（兩架 ATR 的上單翼、A321 的後掠翼和機身），再爬上更像真的第一航廈觀景台（植生牆岔路、咖啡廳、山形景觀牆左右繞） ===== */
+for(const b of L.boxes)if(b.minS<AS0-0.1&&b.maxS>AS0+0.1)b.maxS+=AD; // 地面、草地、跑道跟著變長
+shiftFrom(AS0,AD);
+L.rwy.s1+=AD;L.wheel.s+=AD;L.pit7.s0+=AD;L.pit7.s1+=AD;L.roadS2.s0+=AD;L.roadS2.s1+=AD;
+for(const g of L.segs)if(g.s>=AS0)g.s+=AD;
+for(const p of L.shotPts)if(Math.abs(p.s-(1350+AD))<0.01)p.s=1460; // 原本在舊觀景台上的子彈，改到新觀景台前面的空地
+L.shotPts.sort((a,b)=>a.s-b.s);
+{
+/* 停在路線右邊的飛機：機頭朝右邊的維修棚廠，機翼橫在路線上 */
+function parked(type,cx,cs,liv,num){const T=PT[type],pw=[];L.planes.push({x:0,nose:0,type,liv,T,rot:-Math.PI/2,cx,cs,noWL:true});
+  box(cx-T.len+5,cx-1.2,T.belly,T.belly+2*T.r,cs-T.r,cs+T.r,null); // 機身
+  box(cx-T.ng-0.4,cx-T.ng+0.4,0,T.belly,cs-0.3,cs+0.3,null); // 鼻輪
+  if(T.high){for(const sd of[-1,1])box(cx-15.3,cx-11.9,0,T.belly+0.75,cs-sd*(T.r+0.3)-0.55,cs-sd*(T.r+0.3)+0.55,null); // 起落架整流罩
+    pw.push(box(cx-T.root-T.c0,cx-T.root,T.belly+2*T.r-0.15,T.belly+2*T.r+0.25,cs-T.span/2,cs+T.span/2,null));} // 上單翼：一整片平的
+  else{const a=T.r*0.85,d=T.span/2-a,y0=T.belly+0.95,N=18,w=d/N;
+    for(const sd of[-1,1]){box(cx-T.root-4.1,cx-T.root-2.9,0,y0,cs-sd*T.gear-0.45,cs-sd*T.gear+0.45,null); // 主輪
+      const ed=T.eng-a,ele=-T.root-ed*T.sw,es=ele+T.el*0.45-T.el/2;box(cx+es-T.el/2,cx+es+T.el/2,0.5,2.75,cs-sd*T.eng-T.er,cs-sd*T.eng+T.er,null); // 引擎
+      for(let i=0;i<N;i++){const d0=i*w,d1=(i+1)*w,le=-T.root-d0*T.sw,te=-T.root-d1*T.sw-(T.c0+(T.c1-T.c0)*d1/d),l0=a+d0,l1=a+d1; // 後掠、有上反角的下單翼：切成一條一條
+        pw.push(box(cx+te,cx+le,y0+d0*T.dh-0.45,y0+d1*T.dh,sd>0?cs-l1:cs+l0,sd>0?cs-l0:cs+l1,null));}}}
+  for(const b of pw)b.plw=L.planes.length;
+  deco(cx-T.len-6,cx+3,0.022,0.035,cs-0.12,cs+0.12,'yellow');deco(cx+1.2,cx+1.5,0.022,0.035,cs-3,cs+3,'yellow');
+  L.signs.push({x:cx+4.2,y:0.04,s:cs+3.4,face:'+y',text:num,style:'paint',vert:false,w:2.6,h:2.0});
+  for(const sd of[-1,1])deco(cx-T.len-4,cx+4,0.022,0.035,cs+sd*(T.span/2+1.9),cs+sd*(T.span/2+2.1),'redP');}
+deco(-170,170,0,0.02,1336,1447,'apronC');
+/* A. 塔台底座盡頭：黃色的機翼維修工作梯 */
+for(let i=0;i<4;i++)box(8.6,10.6,0,2.4+0.4*(i+1),1336+1.35*i,1341.5,'stair');
+for(const x of[8.45,10.6])deco(x,x+0.15,0,5.1,1336,1341.5,'yellow');for(const x of[8.45,10.6])deco(x,x+0.15,5.0,5.12,1336,1341.5,'yellow');
+deco(8.6,10.6,0,0.3,1335.9,1341.6,'yellow');bulb(8.5,5.3,1341.3,'#ffb020',2);bulb(10.7,5.3,1341.3,'#ffb020',2);
+/* B. 兩架 ATR 並排，機翼尖之間要跳；C. A321：從翼尖沿著後掠翼往機身跑、爬上機身、再從另一邊的機翼跑到翼尖 */
+parked('ATR',22.4,1355,2,'21');parked('ATR',22.4,1386,4,'22');parked('A321',36.45,1420.9,5,'23');
+/* D. 航廈前面的一層樓附屬建築＋外牆鐵梯上屋頂 */
+box(3,16,0,4.1,1438.9,1447,'terminal');box(3,16,4.1,4.4,1438.9,1447,'concrete');deco(3,16,3.2,3.5,1438.85,1438.9,'neonC');
+for(let i=0;i<9;i++)box(8.6,10.6,4.4,4.4+0.4667*(i+1),1440.7+0.7*i,1447,'stair');for(const x of[8.45,10.6])deco(x,x+0.15,4.4,9.6,1440.7,1447,'steel');
+bulb(9.6,6.2,1440.4,'#ffd27a',0);
+/* 停機坪的燈塔、右邊的維修棚廠 */
+for(const [x,ss] of[[-30,1372],[-30,1430],[46,1372]]){deco(x-0.25,x+0.25,0,24,ss,ss+0.5,'steel');deco(x-2.2,x+2.2,24,25.6,ss-0.2,ss+0.7,'roofM');for(let k=0;k<5;k++)bulb(x-1.8+k*0.9,24.6,ss-0.25,'#fff1d8',2);L.pools.push({x:x*0.82,s:ss+3,r:30,c:'#ffdcae'});}
+deco(52,120,0,20,1340,1446,'concrete');deco(51.9,52,2,18,1350,1436,'jetb');hsign(51.85,17,1393,18,'-x','維修棚廠','lb');
+for(const ss of[1350,1380,1410,1440])light(9.5,9,ss,'#ffe2b8');light(14,10,1421,'#ffe2b8');
+L.bz.push({s0:1336,s1:1403,y0:2.3,y1:30,lo:[9.0,9.0],hi:[10.2,10.2]}, // 工作梯、兩架 ATR 的機翼、中間的空隙
+  {s0:1403,s1:1418.9,y0:2.3,y1:30,lo:[9.0,12.8],hi:[10.2,16.8]},{s0:1418.9,s1:1422.9,y0:2.3,y1:30,lo:[12.8,12.8],hi:[16.8,16.8]},{s0:1422.9,s1:1438.9,y0:2.3,y1:30,lo:[12.8,9.0],hi:[16.8,10.2]}, // A321 的後掠翼
+  {s0:1438.9,s1:1447,y0:2.3,y1:30,lo:[8.9,8.9],hi:[10.3,10.3]},{s0:1336,s1:1447,y0:-9,y1:2.3,lo:[-12,-12],hi:[14,14]});
+/* E. 第一航廈屋頂觀景台 */
+box(-34,34,0,8.3,1447,1560,'terminal');box(-34,34,8.3,8.6,1447,1560,'concrete');for(const sd of[-1,1])box(sd*34,sd*33.7,8.6,9.4,1447,1560,'concrete');
+deco(-34,34,6.8,7.4,1446.95,1447,'neonC');hsign(-16,4.6,1446.94,9,'-s','第一航廈','lb');
+for(const [x0,x1] of[[-33.7,8.4],[10.8,33.7]]){deco(x0,x1,8.6,9.7,1447,1447.08,'glass2');deco(x0,x1,9.66,9.76,1446.98,1447.1,'steel');}
+for(const sd of[-1,1])deco(sd*6.4,sd*6.7,8.6,13.6,1453,1453.3,'steel');deco(-6.7,6.7,10.9,13.4,1453,1453.3,'dark');hsign(0,12.15,1452.96,12.6,'-s','臺北松山機場','lbb');
+/* 前面的空地：左邊山形景觀牆、右邊雲朵椅 */
+deco(-11.5,-9.2,8.6,10.4,1455,1466,'mtnW');deco(-11.5,-9.2,10.4,11.4,1457,1463.5,'mtnW');deco(-11.5,-9.2,11.4,12.1,1459,1461.5,'mtnW');
+for(const [x,ss,w] of[[10,1456,2.2],[10.6,1459.4,1.6],[9.7,1462.4,2.4],[10.8,1465,1.4]]){deco(x-w/2,x+w/2,8.6,9.05,ss,ss+w*0.9,'cloudS');deco(x-w/2+0.3,x+w/2-0.3,9.05,9.2,ss+0.25,ss+w*0.9-0.25,'cloudS');}
+/* F. 岔路：中間一面 16 公尺長、3.5 公尺高的植生牆。左邊穿過觀景台咖啡（要滑過菜單看板）、右邊沿著花台（鵝卵石椅可以繞或翻） */
+box(-1.6,1.6,8.6,12.1,1470,1486,'vwall');deco(-1.9,1.9,8.6,9.0,1469.7,1486.3,'pot');deco(-1.75,1.75,12.1,12.25,1469.85,1486.15,'steel');hsign(0,11.3,1469.94,2.6,'-s','植生牆','lb');
+for(let ss=1472;ss<1486;ss+=4)for(const x of[-1.7,1.7])bulb(x,12.4,ss,'#c8ffb0',0);
+box(-11,-7.2,8.6,11.8,1471,1485,'kiosk');deco(-7.2,-5.6,11.2,11.35,1471,1485,'awnG');deco(-7.25,-6.7,8.6,9.7,1473,1483,'counter');hsign(-7.24,11.9,1478,4.2,'+x','觀景台咖啡','lby');
+hangSign(-7.0,-1.6,9.6,10.3,1478.5,'手沖咖啡','lby');for(const ss of[1474,1482])bulb(-6.2,11.1,ss,'#ffd9a0',0);
+box(2.2,4.4,8.6,9.4,1475,1477.4,'pebble');box(4.3,6.6,8.6,9.4,1481,1483.4,'pebble');for(let ss=1467;ss<1488;ss+=3.5){deco(7.2,8.2,8.6,9.2,ss,ss+3,'pot');deco(7.3,8.1,9.2,9.7,ss+0.2,ss+2.8,'plant');}
+egg('pass',-4.0,8.6,1482.5,'觀景台咖啡廳的登機證');
+/* G. 山形景觀牆左右交錯：要左右繞過去 */
+for(const [ss,sd] of[[1498,-1],[1509,1],[1520,-1],[1531,1]]){const xa=sd<0?-6.5:-0.6,xb=sd<0?0.6:6.5,pk=sd<0?xa+2.6:xb-2.6;
+  box(xa,xb,8.6,11.0,ss,ss+1.2,'mtnW');box(xa+1.1,xb-1.1,11.0,11.7,ss,ss+1.2,'mtnW');box(pk-1.6,pk+1.2,11.7,12.3,ss,ss+1.2,'mtnW');box(pk-0.5,pk+0.4,12.3,12.8,ss,ss+1.2,'mtnW');
+  for(let x=xa+0.6;x<xb;x+=1.5)bulb(x,10.8,ss-0.03,'#ffd9a0',0);
+  L.signs.push({x:sd<0?3.3:-3.3,y:8.62,s:ss-4.5,face:'+y',text:sd<0?'→':'←',style:'paint',vert:false,w:1.8,h:1.8});}
+for(const [x,ss,w] of[[-8,1492,2],[8.2,1502,1.6],[-8.4,1514,2.2],[8,1525,1.8],[-8.2,1535,1.6]]){deco(x-w/2,x+w/2,8.6,9.05,ss,ss+w*0.9,'cloudS');deco(x-w/2+0.3,x+w/2-0.3,9.05,9.2,ss+0.25,ss+w*0.9-0.25,'cloudS');}
+for(const [x,ss] of[[7.6,1493],[-7.6,1505],[7.8,1516],[-7.5,1527]])box(x-0.7,x+0.7,8.6,9.5,ss,ss+1.4,'pebble');
+/* H. 觀景台牌子、望遠鏡、往內湖的出口 */
+hsign(0,11.1,1539.9,5,'-s','觀景台','lb');deco(-2.7,2.7,10.55,11.65,1539.95,1540.05,'board');for(const sd of[-1,1])deco(sd*2.6,sd*2.75,8.6,10.6,1540,1540.1,'steel');
+for(const x of[-6,6])deco(x-0.12,x+0.12,8.6,9.9,1548,1548.3,'steel'),deco(x-0.3,x+0.3,9.9,10.3,1547.9,1548.6,'gear');
+for(const sd of[-1,1]){deco(sd*12,sd*12.1,8.6,9.7,1536,1554,'steel');for(let ss=1537;ss<1553;ss+=4)deco(sd*10.8,sd*11.6,8.6,9.05,ss,ss+1.6,'bench');}
+for(const sd of[-1,1]){deco(sd*1.6,sd*12,9.6,9.7,1553.9,1554,'steel');for(let x=1.6;x<=12;x+=2)deco(sd*x-0.04,sd*x+0.04,8.6,9.6,1553.9,1554,'steel');}hsign(0,10.3,1553.85,3.2,'-s','往內湖 →','lbb');
+for(let ss=1500;ss<1554;ss+=6)for(const x of[-9,9])bulb(x,9.9,ss,'#ffd9a0',0);for(const ss of[1460,1478,1505,1526,1546])light(0,11.5,ss,'#ffd9a0');
+L.bz.push({s0:1447,s1:1452,y0:7,y1:30,lo:[8.9,-8.5],hi:[10.3,8.5]},{s0:1452,s1:1466,y0:7,y1:30,lo:[-8.5,-8.5],hi:[8.5,8.5]},{s0:1466,s1:1469,y0:7,y1:30,lo:[-8.5,-7],hi:[8.5,7]},
+  {s0:1469,s1:1488,y0:7,y1:30,lo:[-7,-7],hi:[7,7]},{s0:1488,s1:1496,y0:7,y1:30,lo:[-7,-6],hi:[7,6]},{s0:1496,s1:1533,y0:7,y1:30,lo:[-6,-6],hi:[6,6]},{s0:1533,s1:1538,y0:7,y1:30,lo:[-6,-8],hi:[6,8]},
+  {s0:1538,s1:1549,y0:7,y1:30,lo:[-8,-8],hi:[8,8]},{s0:1549,s1:1553.5,y0:7,y1:30,lo:[-8,-1.4],hi:[8,1.4]},{s0:1553.5,s1:1560,y0:7,y1:30,lo:[-1.4,-1.4],hi:[1.4,1.4]});
+L.amb.push({s0:1542,x0:0,y:8.6,type:'grab',act:1531,s:1542,x:0,state:'idle',t:0});
+}
+// 機場加長以後，後面的紅綠燈時相整個往前挪 ADT 秒（檢查點的 gt 一起補），挑一個從每個出發點跑都不會剛好撞上紅燈的值（用模擬找的）
+const ADT=5.1;for(const c of L.cross)if(c.s>=1560)c.off-=ADT;for(const c of L.cps)if(c.s>=1560)c.gt+=ADT;
+// 選關用：塔台底座（停機坪跳飛機之前）、觀景台上來的地方。gt：跑到內湖的時候和從內湖出發一樣（用模擬校正過）
+L.cps.push({s:1330,x:9.5,y:2.4,gt:296+ADT-23.19},{s:1449,x:9.5,y:8.6,gt:296+ADT-13.08});
+L.cps.sort((a,b)=>a.s-b.s);
+for(const g of L.segs)if(g.n==='⑥ 松山機場')g.sub='停機坪 → 一架跳一架飛機 → 觀景台';
+L.segCp=L.segs.map((g,i)=>{if(i===0)return 0;let b=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s)+(c.s<g.s?0:6);if(d<bd){bd=d;b=k;}});return b;});
 
 /* --- 碰撞索引 --- */
 const BK=8,buckets=new Map();let stamp=0;
@@ -764,9 +836,9 @@ function bounds(s,y){if(L.taxi&&S.pl&&S.pl.on&&!S.onPlane&&S.mode!=='air'&&s>=12
   if(s>=622&&s<630&&y<10.5){const k=(s-622)/8;hi=6.6-(6.6-w)*k;}
   if(s>=764&&s<806&&y<10.6){const k=Math.min(1,(s-764)/6);lo=-w+(w-3.3)*k;hi=Math.min(hi,w-(w-3.25)*k);}
   if(s>=770&&s<806&&y>=10.6&&y<12.8){lo=3.95;hi=s<800?6.6:6.6-(6.6-4.2)*(s-800)/6;}
-  if(s>=1858&&s<1906&&y>=10.6&&y<12.8){lo=3.95;hi=6.6;}
+  if(u(s)>=1858&&u(s)<1906&&y>=10.6&&y<12.8){lo=3.95;hi=6.6;}
   return[lo,hi];}
-function corridor(s){if(s>=MS0&&s<MS0+MD)return 4;if(s>=MS0+MD)s-=MD;if(s>=NS0&&s<NS0+ND)return 4;return corridor0(s>=NS0+ND?s-ND:s);}
+function corridor(s){if(s>=AS0&&s<1410+AD)return 11;s=u(s);if(s>=MS0&&s<MS0+MD)return 4;if(s>=MS0+MD)s-=MD;if(s>=NS0&&s<NS0+ND)return 4;return corridor0(s>=NS0+ND?s-ND:s);}
 function corridor0(s){if(s<186)return 6.2;if(s<193)return 6.2+(1.65-6.2)*(s-186)/7;if(s<336)return 1.65;if(s<341)return 1.65+(3.9-1.65)*(s-336)/5;if(s<526)return 3.9;if(s<530)return 3.9+(4.2-3.9)*(s-526)/4;if(s<806)return 4.2;if(s<812)return 4.2+(0.7-4.2)*(s-806)/6;if(s<846)return 0.7;if(s<850)return 0.7+(6-0.7)*(s-846)/4;if(s<874)return 6;if(s<882)return 6+(1.65-6)*(s-874)/8;if(s<935)return 1.65;if(s<939)return 1.65+(5-1.65)*(s-935)/4;if(s<1050)return 5;if(s<1110)return 6;if(s<1120)return 6+(4-6)*(s-1110)/10;if(s<1124)return 4+(1.3-4)*(s-1120)/4;if(s<1166)return 1.3;if(s<1170)return 1.3+(4.5-1.3)*(s-1166)/4;if(s<1186)return 4.5;if(s<1192)return 4.5+(7-4.5)*(s-1186)/6;if(s<1287)return 7;if(s<1295)return 7+(0.9-7)*(s-1287)/8;if(s<1336)return 0.9;if(s<1340)return 0.9+(11-0.9)*(s-1336)/4;if(s<1404)return 11;if(s<1408)return 11+(1.4-11)*(s-1404)/4;if(s<1426)return 1.4;if(s<1432)return 4;if(s<1468)return 5.2;if(s<1470)return 5.2+(2.2-5.2)*(s-1468)/2;if(s<1474)return 2.2;if(s<1482)return 5;if(s<1632)return 4.4;if(s<1636)return 2.2;if(s<1640)return 2.2;if(s<1700)return 2.6;if(s<1716)return 3.6;if(s<1752)return 3.6;if(s<1802.5)return 1.65;if(s<1832)return 5.6;if(s<1862)return 7;if(s<1975)return 4.2;if(s<2046)return 7;if(s<2050)return 7+(1.65-7)*(s-2046)/4;if(s<2064)return 1.65;if(s<2068)return 1.65+(7-1.65)*(s-2064)/4;if(s<2099)return 7;if(s<2232)return 9;if(s<2290)return 4.2;if(s<2312)return 4.2;if(s<2336)return 5;if(s<2340)return 5+(1.1-5)*(s-2336)/4;if(s<2350)return 1.1;if(s<2420)return 2.1;if(s<2430)return 1.1;if(s<2432)return 2.2;if(s<2436)return 2.2;if(s<2440)return 2.2;if(s<2650)return 4.4;return 4.4;}
 
 /* --- 狀態 --- */
@@ -785,7 +857,7 @@ function reset(ci,fresh){
   S.path=[{x:cp.x||0,y:cp.y,s:cp.s,d:0}];S.pd=0;S.ch=[{d:-K.START_GAP},{d:-K.START_GAP-2.3}];S.gap=K.START_GAP;S.chV=9;
   for(const a of L.amb){a.s=a.s0;a.x=a.x0;a.state='idle';a.t=0;a.lx=0;}
   for(const n of L.npcs){n.hit=false;n.box.col=true;}
-  for(const g of(L.glass||[]))g.col=true;S.glassN=0;S.eggs={};S.gt=cp.gt!=null?cp.gt:ci*37;S.carCool=0;S.chBlk=false;for(const b of CARB)b.col=false;
+  for(const g of(L.glass||[]))g.col=true;S.glassN=0;S.lastPlw=0;S.eggs={};S.gt=cp.gt!=null?cp.gt:ci*37;S.carCool=0;S.chBlk=false;for(const b of CARB)b.col=false;
   S.tr={on:false,s:-1e4,v:0,done:false};for(const b of TRB){b.col=false;b.minS=b.maxS=-1e4;}S.riding=false;S.carryV=0;S.boarded=false;S.rides=0;S.zips=0;S.zipU=0;S.pl={ds:0,v:0,on:false,lift:false,gone:false};for(const b of PLB)b.col=true;layoutPlane();S.onPlane=false;S.hop=false;
   S.hp=K.HP;S.aim=null;S.bul=[];S.dashT=0;S.dashDir=0;S.dashCool=0;S.dashBuf=0;S.dashBufDir=0;S.lastDash=-9;
   for(const sp of L.shotPts)sp.used=sp.s<=cp.s+1;
@@ -803,6 +875,7 @@ function land(top,imp){
   else if(S.rollQ&&imp>6)startRoll(false);
   else emit('land',imp);
   S.rollQ=false;
+  if(imp>2)for(const b of near(S.p.s-1,S.p.s+1))if(b.plw&&b.plw!==S.lastPlw&&Math.abs(b.maxY-top)<0.05&&S.p.x-K.HW<b.maxX&&S.p.x+K.HW>b.minX&&S.p.s-K.HW<b.maxS&&S.p.s+K.HW>b.minS){S.lastPlw=b.plw;style(120,'跳飛機');break;}
 }
 function wallAt(side,fx){
   const P=S.p;let best=null,bd=1e9;
@@ -884,7 +957,7 @@ function step(h){
       if(V.y<=0&&py>=b.maxY-0.08){if(b.maxY>landTop)landTop=b.maxY;}
       else if(V.y>0&&py+H0<=b.minY+0.08){P.y=b.minY-H0-1e-3;V.y=0;}}
     if(landTop>-1e8){land(landTop,-V.y);if(S.over)return;}
-    else if(P.y<(P.s>=NS0&&P.s<NS0+ND?-15:-3)){die(P.s>1500&&P.s<1612?'river':'pit');return;} // 南港車站地下層的地板在 -6 和 -12
+    else if(P.y<(u(P.s)>=NS0&&u(P.s)<NS0+ND?-15:-3)){die(u(P.s)>1500&&u(P.s)<1612?'river':'pit');return;} // 南港車站地下層的地板在 -6 和 -12
     else if(S.mode==='air'){const z=L.zip;if(z&&P.s>=z.s0-1&&P.s<=z.s0+4&&Math.abs(P.x-z.x0)<1.6){const yc=z.y0+(z.y1-z.y0)*Math.max(0,(P.s-z.s0)/(z.s1-z.s0));if(P.y+2.45>yc&&P.y+1.0<yc){S.mode='zip';S.zipU=Math.max(0,(P.s-z.s0)/z.len);S.dashT=0;V.y=0;S.zips=(S.zips||0)+1;style(250,'滑索！');emit('zip');}}if(S.mode==='air')tryWall();}
     else if(S.mode==='wall'){S.wall.t-=h;if(S.wall.t<=0||wallAt(S.wall.side,S.wall.x)===null)endWall();}
   }
@@ -1006,5 +1079,5 @@ function sample(d){
   return{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,s:a.s+(b.s-a.s)*u,dx:b.x-a.x,ds:b.s-a.s};
 }
 reset(0);
-return{K,L,S,OPT,crossPhase,reset,update,drain,sample,corridor,bounds,supportTop,layoutPlane};
+return{K,L,S,OPT,crossPhase,reset,update,drain,sample,corridor,bounds,supportTop,layoutPlane,u,AS0,AD};
 })();

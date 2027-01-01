@@ -5,8 +5,10 @@ global.window = {};
 eval(fs.readFileSync(path.join(__dirname, '../src/core.js'), 'utf8'));
 const C = window.Core, S = C.S, L = C.L;
 const J = s => ({ s, k: 'j' }), D = s => ({ s, k: 'd' });
-const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1553.4), J(1768.6), J(1801.4), J(1821.3), J(1831.6), J(1857.6), D(1928), D(2001.5), J(2009.6), J(2048.6), J(2091.4), J(2229.4), D(2394), D(2919.5), J(3164.5), D(3342.5), D(3629.5)];
+const PLAN = [J(39), D(52), J(61.5), J(83), J(130.5), D(133.5), J(166.5), D(178.5), D(200.5), D(217), D(233), J(248.6), J(275.6), D(317.5), D(382.5), D(501), D(626.5), J(824.5), D(866), J(894.3), D(923.5), J(933), D(957.5), J(989.6), D(1140.5), J(1182.5), J(1256), J(1366.5), J(1397.5), J(1417.6), D(1475.5), J(1703.4), J(1918.6), J(1951.4), J(1971.3), J(1981.6), J(2007.6), D(2078), D(2151.5), J(2159.6), J(2198.6), J(2241.4), J(2379.4), D(2544), D(3069.5), J(3314.5), D(3492.5), D(3779.5)];
 
+// 松山機場觀景台：植生牆岔路走左邊（咖啡廳）或右邊（花台），山形景觀牆左右繞
+const airSteer = (s, fork) => s > 1461 && s < 1487 ? (fork === 'R' ? 3.2 : -4.2) : s > 1487 && s < 1532.2 ? (s < 1499.2 ? 2.2 : s < 1510.2 ? -2.2 : s < 1521.2 ? 2.2 : -2.2) : null;
 function run(opt = {}) {
   C.OPT.tut = !opt.noTut; C.OPT.goal = opt.goal || 0;
   C.reset(opt.cp || 0, true); C.drain();
@@ -18,7 +20,8 @@ function run(opt = {}) {
     if (dashAt >= 0 && t >= dashAt) { inp.dash = dashDir; dashAt = -1; holdX = S.p.x + dashDir * 1.8; }
     for (const a of acts) if (!a.done && S.p.s >= a.s) { a.done = true; inp[a.k === 'j' ? 'jump' : 'slide'] = true; }
     if (react && t >= reactAt) { inp[react] = true; react = null; }
-    let tx = holdX !== null ? holdX : opt.tx ? opt.tx(S, C) : 0;
+    let tx = holdX !== null ? holdX : opt.tx ? opt.tx(S, C) : null;
+    if (tx === null || tx === undefined) { const a = holdX === null ? airSteer(S.p.s, opt.fork) : null; tx = a !== null ? a : 0; }
     if (holdX === null && S.p.s > 1238 && S.p.s < 1249) tx = 1.2;
     if (holdX === null && !opt.routeB && S.p.s > 523 && S.p.s < 546 && S.p.y < 6) tx = -2.5;
     for (const n of L.npcs) if (!n.hit && n.s > S.p.s + 0.5 && n.s < S.p.s + 9 && Math.abs(n.x - tx) < 1.0) tx = n.x > 0 ? n.x - 1.4 : n.x + 1.4;
@@ -37,17 +40,26 @@ function run(opt = {}) {
 const without = s => PLAN.filter(a => a.s !== s);
 const cpAt = s => { const i = L.cps.findIndex(c => c.s === s); if (i < 0) throw new Error('沒有這個檢查點 ' + s); return i; };
 const board = {
-  tx: S => (S.p.s > 666 && S.p.s < 730 && !S.riding && S.p.y >= 12.3 && S.mode !== 'ground') ? -2.25 : (S.p.s > 666 && S.p.s < 725 && !S.riding && S.p.y < 12.3) ? -4.05 : S.riding ? -2.25 : 0,
+  tx: S => (S.p.s > 666 && S.p.s < 730 && !S.riding && S.p.y >= 12.3 && S.mode !== 'ground') ? -2.25 : (S.p.s > 666 && S.p.s < 725 && !S.riding && S.p.y < 12.3) ? -4.05 : S.riding ? -2.25 : null,
   hook: (S, C, inp) => { if (!S.riding && S.p.y > 12.3 && S.p.y < 12.5 && S.mode === 'ground' && C.L.trainBoxes.find(b => b.col && b.minS < S.p.s + 1 && b.maxS > S.p.s + 3)) inp.jump = true; }
 };
 const cases = [
   ['機翼上不跳下飛機', { cp: 7, acts: PLAN.filter(a => a.s > 1190 && a.s !== 1256) }, 'plane'],
   ['跳上飛機、跳到塔台', { cp: 7, acts: PLAN.filter(a => a.s > 1190), check: S => S.pl.on && S.pl.lift }, 'win'],
-  ['從松山區出發（富錦街）', { cp: cpAt(3082), acts: PLAN.filter(a => a.s > 3082) }, 'win'],
-  ['民生社區頂樓不跳防火巷', { cp: cpAt(3082), acts: PLAN.filter(a => a.s > 3082 && a.s !== 3164.5) }, ['caught', 'fall']],
-  ['南京東路天橋招牌不滑鏟', { cp: cpAt(3232), acts: PLAN.filter(a => a.s > 3232 && a.s !== 3342.5) }, 'caught'],
-  ['從南港車站出發', { cp: cpAt(2284), acts: PLAN.filter(a => a.s > 2284) }, 'win'],
-  ['板南線月台招牌不滑鏟', { cp: cpAt(2284), acts: PLAN.filter(a => a.s > 2284 && a.s !== 2394) }, 'caught'],
+  ['從塔台底座出發（跳飛機）', { cp: cpAt(1330), acts: PLAN.filter(a => a.s > 1330), check: S => S.p.s > 1500 }, 'win'],
+  ['兩架 ATR 的翼尖之間不跳', { cp: cpAt(1330), acts: PLAN.filter(a => a.s > 1330 && a.s !== 1366.5) }, 'caught'],
+  ['不跳上 A321 的翼尖', { cp: cpAt(1330), acts: PLAN.filter(a => a.s > 1330 && a.s !== 1397.5) }, 'caught'],
+  ['不爬 A321 的機身', { cp: cpAt(1330), acts: PLAN.filter(a => a.s > 1330 && a.s !== 1417.6) }, 'caught'],
+  ['從觀景台出發（岔路走左邊咖啡廳）', { cp: cpAt(1449), acts: PLAN.filter(a => a.s > 1449), check: S => S.eggs.pass }, 'win'],
+  ['岔路走右邊（沿著花台）', { cp: cpAt(1449), fork: 'R', acts: PLAN.filter(a => a.s > 1449) }, 'win'],
+  ['咖啡廳的菜單看板不滑鏟', { cp: cpAt(1449), acts: PLAN.filter(a => a.s > 1449 && a.s !== 1475.5) }, 'caught'],
+  ['直直撞上植生牆', { cp: cpAt(1449), tx: () => 0, acts: PLAN.filter(a => a.s > 1449) }, 'caught'],
+  ['山形景觀牆不左右繞', { cp: cpAt(1449), tx: S => S.p.s > 1461 && S.p.s < 1487 ? -4.2 : 0, acts: PLAN.filter(a => a.s > 1449) }, 'caught'],
+  ['從松山區出發（富錦街）', { cp: cpAt(3232), acts: PLAN.filter(a => a.s > 3232) }, 'win'],
+  ['民生社區頂樓不跳防火巷', { cp: cpAt(3232), acts: PLAN.filter(a => a.s > 3232 && a.s !== 3314.5) }, ['caught', 'fall']],
+  ['南京東路天橋招牌不滑鏟', { cp: cpAt(3382), acts: PLAN.filter(a => a.s > 3382 && a.s !== 3492.5) }, 'caught'],
+  ['從南港車站出發', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434) }, 'win'],
+  ['板南線月台招牌不滑鏟', { cp: cpAt(2434), acts: PLAN.filter(a => a.s > 2434 && a.s !== 2544) }, 'caught'],
   ['跑完要剛好 00:00 經過 101 旁邊', { check: S => L.midS > L.t101.s - 10 && L.midS < L.t101.s + 10 && L.finishS > L.t101.s }, 'win'],
   ['完整通關', {}, 'win'],
   ['反應慢 0.45 秒也能通關', { delay: 0.45 }, 'win'],
@@ -63,15 +75,15 @@ const cases = [
   ['從第 8 個檢查點出發', { cp: 7, acts: PLAN.filter(a => a.s > 1190) }, 'win'],
   ['大樓間不跳', { acts: without(894.3), noDodge: true }, ['fall', 'grab']],
   ['關掉教學也能通關', { noTut: true }, 'win'],
-  ['從第 9 個檢查點出發（內湖）', { cp: 8, acts: PLAN.filter(a => a.s > 1434) }, 'win'],
-  ['不跳橋上的伸縮縫', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1553.4) }, 'river'],
-  ['後巷不貼牆跑', { cp: 8, acts: PLAN.filter(a => a.s > 1434 && a.s !== 1768.6) }, 'pit'],
-  ['從南港出發', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990) }, 'win'],
-  ['雙塔之間不牆跑', { cp: cpAt(1990), acts: PLAN.filter(a => a.s > 1990 && a.s !== 2048.6) }, 'fall'],
-  ['從松山出發（彩虹橋）', { cp: cpAt(2746), acts: PLAN.filter(a => a.s > 2746) }, 'win'],
-  ['從信義出發', { cp: cpAt(3510), acts: PLAN.filter(a => a.s > 3510) }, 'win'],
-  ['夜市招牌不滑鏟', { cp: cpAt(2878), acts: PLAN.filter(a => a.s > 2878 && a.s !== 2919.5) }, 'caught'],
-  ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : 0), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
+  ['從第 9 個檢查點出發（內湖）', { cp: cpAt(1584), acts: PLAN.filter(a => a.s > 1584) }, 'win'],
+  ['不跳橋上的伸縮縫', { cp: cpAt(1584), acts: PLAN.filter(a => a.s > 1584 && a.s !== 1703.4) }, 'river'],
+  ['後巷不貼牆跑', { cp: cpAt(1584), acts: PLAN.filter(a => a.s > 1584 && a.s !== 1918.6) }, 'pit'],
+  ['從南港出發', { cp: cpAt(2140), acts: PLAN.filter(a => a.s > 2140) }, 'win'],
+  ['雙塔之間不牆跑', { cp: cpAt(2140), acts: PLAN.filter(a => a.s > 2140 && a.s !== 2198.6) }, 'fall'],
+  ['從松山出發（彩虹橋）', { cp: cpAt(2896), acts: PLAN.filter(a => a.s > 2896) }, 'win'],
+  ['從信義出發', { cp: cpAt(3660), acts: PLAN.filter(a => a.s > 3660) }, 'win'],
+  ['夜市招牌不滑鏟', { cp: cpAt(3028), acts: PLAN.filter(a => a.s > 3028 && a.s !== 3069.5) }, 'caught'],
+  ['B 線：騎樓頂 → 鐵窗 → 破窗進站', { routeB: true, tx: S => (S.p.s > 515 && S.p.s < 547 ? 0.9 : null), acts: [...PLAN, J(523.6), J(529.4), J(540)].sort((a, b) => a.s - b.s), check: S => S.glassN >= 1 }, 'win'],
 ];
 // 選關：每一段的起點都要能跑到 101，也要能只跑那一段
 L.segs.forEach((g, i) => {

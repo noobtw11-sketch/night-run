@@ -41,12 +41,12 @@ function vput(a, n) { n = Math.max(0, Math.round(n)); while (n > 127) { a.push((
 function vget(u, p) { let n = 0, m = 1, b; do { if (p.i >= u.length) throw new Error('short'); b = u[p.i++]; n += (b & 127) * m; m *= 128; } while (b & 128); return n; }
 const zz = n => (n = Math.round(n), n >= 0 ? n * 2 : -n * 2 - 1), unzz = n => (n % 2 ? -(n + 1) / 2 : n / 2);
 
-/** g = {name, s0, goal, time, dt, pts:[[s,x,y,f]...]} → 代碼字串 */
+/** g = {name, s0, goal, time, dt, lv, pts:[[s,x,y,f]...]} → 代碼字串（lv：路線長度，路線改過的舊影子對不上就不收） */
 async function encodeGhost(g) {
   let pts = g.pts, dt = g.dt || 0.1;
   while (pts.length > 1300) { pts = pts.filter((_, i) => i % 2 === 0); dt *= 2; } // 長的路線降到每 0.2～0.4 秒一點，連結才不會太長
-  const a = [1];
-  vput(a, g.s0 * 10); vput(a, g.goal * 10); vput(a, g.time * 100); vput(a, dt * 100);
+  const a = [2];
+  vput(a, g.lv || 0); vput(a, g.s0 * 10); vput(a, g.goal * 10); vput(a, g.time * 100); vput(a, dt * 100);
   const nb = new TextEncoder().encode(String(g.name || '').slice(0, 12)); a.push(nb.length); for (const b of nb) a.push(b);
   vput(a, pts.length);
   let ps = 0, px = 0, py = 0;
@@ -59,8 +59,9 @@ async function encodeGhost(g) {
 }
 async function decodeGhost(code) {
   const u = await unpack(code, 'G'), p = { i: 0 };
-  if (u[p.i++] !== 1) throw new Error('ver');
-  const g = { s0: vget(u, p) / 10, goal: vget(u, p) / 10, time: vget(u, p) / 100, dt: vget(u, p) / 100 };
+  const v = u[p.i++]; if (v !== 2) throw new Error(v === 1 ? 'old' : 'ver');
+  const lv = vget(u, p);
+  const g = { lv, s0: vget(u, p) / 10, goal: vget(u, p) / 10, time: vget(u, p) / 100, dt: vget(u, p) / 100 };
   const nl = u[p.i++]; g.name = new TextDecoder().decode(u.subarray(p.i, p.i + nl)); p.i += nl;
   const n = vget(u, p); if (n > 50000 || !(g.dt > 0)) throw new Error('size');
   g.pts = []; let ps = 0, px = 0, py = 0;

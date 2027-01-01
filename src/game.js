@@ -186,10 +186,14 @@ const M={
   leaf:lam({map:plainTex('#2c5a2e',(g,w,h)=>{const cs=['#3f7a3a','#24502a','#5a8f45','#1c3f22'];for(let i=0;i<260;i++){g.fillStyle=cs[i%4];g.beginPath();g.arc(rnd()*w,rnd()*h,3+rnd()*7,0,7);g.fill();}}),emissive:'#10301a'}),
   arenaW:lam({map:plainTex('#d9dee4',(g,w,h)=>{g.fillStyle='#b8c0c8';for(let x=0;x<w;x+=16)g.fillRect(x,0,2,h);g.fillStyle='#4aa8ff';g.fillRect(0,h*0.45,w,6);g.fillStyle='#9fd8ff';g.fillRect(0,h*0.2,w,2);}),emissive:'#3a4048'}),
   arenaR:lam({map:plainTex('#aeb6bf',(g,w,h)=>{g.fillStyle='#8c949e';for(let x=0;x<w;x+=12)g.fillRect(x,0,1,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,2);speck(g,w,h,120,.05);}),emissive:'#24282e'}),
+  /* 松山機場觀景台 */
+  vwall:lam({map:plainTex('#2c5a2e',(g,w,h)=>{const cs=['#4f9a3e','#2a6a30','#7ab84a','#1e4a26','#9bd060','#3a7a34'];for(let i=0;i<420;i++){g.fillStyle=cs[i%6];g.beginPath();g.ellipse(rnd()*w,rnd()*h,2+rnd()*5,1.5+rnd()*3,rnd()*3,0,7);g.fill();}g.fillStyle='rgba(20,30,20,.5)';for(let x=0;x<w;x+=32)g.fillRect(x,0,1,h);}),emissive:'#12301a'}),
+  mtnW:lam({map:plainTex('#cfd6dc',(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#eef2f5');gr.addColorStop(1,'#9aa6b2');g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle='rgba(80,100,120,.35)';for(let y=0;y<h;y+=21)g.fillRect(0,y,w,2);speck(g,w,h,160,.05);}),emissive:'#2a3036'}),
+  cloudS:lam({color:'#f4f6f8',emissive:'#3a3e44'}),pebble:lam({map:plainTex('#b9ad9a',(g,w,h)=>{speck(g,w,h,300,.12);}),emissive:'#2a261e'}),
   stallR:lam({map:stripes('#c8323a','#f3e2c0'),emissive:'#2a0c0e'}),stallY:lam({map:stripes('#e0a020','#fff3d0'),emissive:'#2a1e06'}),stallB:lam({map:stripes('#2f6fc0','#eef3ff'),emissive:'#0c1830'}),
 };
 {const o=officeTex(.42,'#1a2234');M.office=lam({map:T(o.c),emissive:0xffffff,emissiveMap:T(o.e),emissiveIntensity:0.55});}
-const TILE={leaf:[3,3],arenaW:[6,6],arenaR:[4,4],tileW:[2,2],tileF:[2,2],ceilW:[3,3],pdoor:[2.1,2.3],trainBL:[16,3.4],thsr:[20,3.9],tra:[18,3.8],tmcRoof:[4,4],tmcWall:[3,3],tmcGlass:[3,3],mallA:[6,8],mallB:[6,8],podium101:[8,12],plaza:[2,2],barrier2:[2,1.1],stationGlass:[6,8],bridgeW:[2,2],expoRoof:[4,4],river:[30,30],levee:[4,6],bridgeD:[4,4],shelf:[1.2,1.6],fridge:[1.4,2.2],storeF:[1.2,1.2],cardboard:[1.1,1.1],asphalt2:[8,8],gateY:[0.6,0.6],crateG:[0.6,0.4],templeR:[1,1],templeW:[2,2],seafood:[1.9,1.9],tank2:[1.6,1.9],iceC:[1,1],apronC:[10,10],terminal:[6,8.3],uld:[1.2,1.7],runway:[20,20],grass:[8,8],louver:[2,4.2],platform:[2,2],psdH:[2.6,0.55],stair:[3,0.46],shopS:[2.6,2.9],cage:[1.6,1.6],stationW:[4,5.7],tile:[2,2],ceil:[3,3],gate:[3.4,1.05],fare:[1.2,2],escal:[2,0.44],fence:[2,2.6],plane:[3,4.2],jetb:[3,4.1],terminal:[3,3],bag:[1,1],chiller:[3,1.2],grate:[0.8,0.8],deck:[3,3],barrier:[2.2,4.6],cabinet:[1.2,1.2],stallR:[0.9,0.9],stallY:[0.9,0.9],stallB:[0.9,0.9],fA:[6,6],fB:[6,6],fC:[6,6],fD:[6,6],office:[8,8],roof:[5,5],tinBlue:[2.4,2.4],tinRust:[2.4,2.4],asphalt:[7,7],concrete:[3,3],hazard:[1.2,1.2],crate:[0.55,0.55],ac:[0.9,0.7],awnR:[1.1,1.1],awnB:[1.1,1.1],awnG:[1.1,1.1],viaduct:[4,4],sheet:[1.6,1.6],food:[0.8,0.8]};
+const TILE={leaf:[3,3],vwall:[2.5,2.5],mtnW:[3,2.4],pebble:[1.5,1.5],arenaW:[6,6],arenaR:[4,4],tileW:[2,2],tileF:[2,2],ceilW:[3,3],pdoor:[2.1,2.3],trainBL:[16,3.4],thsr:[20,3.9],tra:[18,3.8],tmcRoof:[4,4],tmcWall:[3,3],tmcGlass:[3,3],mallA:[6,8],mallB:[6,8],podium101:[8,12],plaza:[2,2],barrier2:[2,1.1],stationGlass:[6,8],bridgeW:[2,2],expoRoof:[4,4],river:[30,30],levee:[4,6],bridgeD:[4,4],shelf:[1.2,1.6],fridge:[1.4,2.2],storeF:[1.2,1.2],cardboard:[1.1,1.1],asphalt2:[8,8],gateY:[0.6,0.6],crateG:[0.6,0.4],templeR:[1,1],templeW:[2,2],seafood:[1.9,1.9],tank2:[1.6,1.9],iceC:[1,1],apronC:[10,10],terminal:[6,8.3],uld:[1.2,1.7],runway:[20,20],grass:[8,8],louver:[2,4.2],platform:[2,2],psdH:[2.6,0.55],stair:[3,0.46],shopS:[2.6,2.9],cage:[1.6,1.6],stationW:[4,5.7],tile:[2,2],ceil:[3,3],gate:[3.4,1.05],fare:[1.2,2],escal:[2,0.44],fence:[2,2.6],plane:[3,4.2],jetb:[3,4.1],terminal:[3,3],bag:[1,1],chiller:[3,1.2],grate:[0.8,0.8],deck:[3,3],barrier:[2.2,4.6],cabinet:[1.2,1.2],stallR:[0.9,0.9],stallY:[0.9,0.9],stallB:[0.9,0.9],fA:[6,6],fB:[6,6],fC:[6,6],fD:[6,6],office:[8,8],roof:[5,5],tinBlue:[2.4,2.4],tinRust:[2.4,2.4],asphalt:[7,7],concrete:[3,3],hazard:[1.2,1.2],crate:[0.55,0.55],ac:[0.9,0.7],awnR:[1.1,1.1],awnB:[1.1,1.1],awnG:[1.1,1.1],viaduct:[4,4],sheet:[1.6,1.6],food:[0.8,0.8]};
 
 /* ---------- geometry merge ---------- */
 function mergeGeos(gs){
@@ -305,8 +309,8 @@ function buildSky(){
   for(let i=0;i<90;i++){const side=rnd()<.5?-1:1,x=side*(140+rnd()*620),s=-400+rnd()*1900,w=20+rnd()*45,d=20+rnd()*45,h=40+rnd()*rnd()*230;
     const g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv;const dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let k=0;k<4;k++){const j=f*4+k;uv.setXY(j,uv.getX(j)*dims[f][0]/18,uv.getY(j)*dims[f][1]/18);}
     g.translate(x,h/2-2,-s);geos.push(g);}
-  for(let i=0;i<60;i++){let x=-900+rnd()*1800;if(Math.abs(x)<140)x=(x<0?-1:1)*(140+rnd()*300);const z=2300+rnd()*2200,w=24+rnd()*40,h=40+rnd()*rnd()*190,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-z);geos.push(g);}
-  for(let i=0;i<26;i++){let x=-900+rnd()*1800;if(Math.abs(x)<160)x=(x<0?-1:1)*(160+rnd()*200);if(Math.abs(x+330)<70)x+=160;const s=1790+rnd()*520,w=24+rnd()*46,h=30+rnd()*rnd()*150,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-s);geos.push(g);}
+  for(let i=0;i<60;i++){let x=-900+rnd()*1800;if(Math.abs(x)<140)x=(x<0?-1:1)*(140+rnd()*300);const z=2300+C.AD+rnd()*2200,w=24+rnd()*40,h=40+rnd()*rnd()*190,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-z);geos.push(g);}
+  for(let i=0;i<26;i++){let x=-900+rnd()*1800;if(Math.abs(x)<160)x=(x<0?-1:1)*(160+rnd()*200);if(Math.abs(x+330)<70)x+=160;const s=1790+C.AD+rnd()*520,w=24+rnd()*46,h=30+rnd()*rnd()*150,g=new THREE.BoxGeometry(w,h,w);g.translate(x,h/2,-s);geos.push(g);}
   const sk=new THREE.Mesh(mergeGeos(geos),skyMat);sk.frustumCulled=false;scene.add(sk);
   /* 101 剪影 */
   const g101=(dark)=>{const c=cv(128,256),g=c.getContext('2d');g.fillStyle=dark?'#1f3a44':'#2c5560';g.fillRect(0,0,128,256);for(let y=0;y<256;y+=8){g.fillStyle='rgba(160,230,210,.25)';g.fillRect(0,y,128,1);for(let x=2;x<128;x+=6)if(Math.random()<0.45){g.fillStyle=Math.random()<0.8?'#bfeee0':'#ffe9b0';g.fillRect(x,y+2,4,4);}}return T(c);};
@@ -433,7 +437,7 @@ function planeParts(o,lights){
     if(T0.high){y0=T0.belly+2*r+0.25;y1=y0;rx=x;d=halfS;}else{y0=T0.belly+0.95;y1=y0+d*T0.dh;}
     const le0=rootLE,te0=rootLE-T0.c0,le1=rootLE-d*T0.sw,te1=le1-T0.c1;
     P.wing.push(slab([[rx,y0,-le0],[tx,y1,-le1],[tx,y1,-te1],[rx,y0,-te0]],T0.high?0.4:0.45));
-    if(!T0.high){const wl=new THREE.BoxGeometry(0.08,1.7,T0.c1*0.9);wl.translate(tx,y1+0.8,-(te1+T0.c1*0.5));P.tail.push(wl);}
+    if(!T0.high&&!o.noWL){const wl=new THREE.BoxGeometry(0.08,1.7,T0.c1*0.9);wl.translate(tx,y1+0.8,-(te1+T0.c1*0.5));P.tail.push(wl);}
     lights.nav.push([tx,y1,-(te1+T0.c1*0.5),sd<0?'#ff2020':'#20ff50']);lights.strobe.push([tx,y1+0.1,-(te1+T0.c1*0.3)]);
     const ex=x+sd*T0.eng,ed=T0.high?T0.eng:T0.eng-r*0.85,ele=rootLE-ed*T0.sw,eyW=T0.high?y0-0.4:y0+ed*T0.dh-0.45;
     const ey=T0.high?eyW-T0.er*0.35:eyW-T0.er-0.25,es=ele+T0.el*(T0.high?0.35:0.45)-T0.el/2;
@@ -456,8 +460,13 @@ function planeParts(o,lights){
    lights.nav.push([x,cy+r*0.3,-(tail+0.2),'#ffffff']);lights.beacon.push([x,cy+r+0.12,-(n-T0.len*0.45)],[x,T0.belly-0.06,-(n-T0.len*0.55)]);}
   return P;}
 const BEA={p:[],t:[]};
+function rotParts(o,lights){ // 轉了方向停的飛機：先在原點做，再轉過去放好
+  const lt={nav:[],beacon:[],strobe:[]},P=planeParts({x:0,nose:0,T:o.T,liv:o.liv,noWL:o.noWL},lt),c=Math.cos(o.rot),sn=Math.sin(o.rot);
+  for(const k in P)for(const g of P[k]){g.rotateY(o.rot);g.translate(o.cx,0,-o.cs);}
+  for(const k in lt)for(const p of lt[k]){const q=[p[0]*c+p[2]*sn+o.cx,p[1],-p[0]*sn+p[2]*c-o.cs];lights[k].push(p.length>3?q.concat(p.slice(3)):q);}
+  return P;}
 function buildPlanes(){if(!L.planes.length)return;const bk={},lights={nav:[],beacon:[],strobe:[]};
-  for(const o of L.planes){const P=planeParts(o,lights);for(const k in P){const key=k==='body'?'body'+o.liv:k==='tail'?'tail'+o.liv:k;(bk[key]=bk[key]||[]).push(...P[k]);}}
+  for(const o of L.planes){const P=o.rot?rotParts(o,lights):planeParts(o,lights);for(const k in P){const key=k==='body'?'body'+o.liv:k==='tail'?'tail'+o.liv:k;(bk[key]=bk[key]||[]).push(...P[k]);}}
   const mats={white:PLM.white,dark:PLM.dark,wing:PLM.wing,eng:PLM.eng,gear:PLM.gear,tire:PLM.tire,prop:PLM.prop,shadow:PLM.shadow};LIV.forEach((c,i)=>{mats['body'+i]=PLM.body[i];mats['tail'+i]=PLM.tail[i];});
   addStatic(bk,mats);
   const tc=new THREE.Color(),np=[],nc=[];for(const l of lights.nav){np.push(l[0],l[1],l[2]);tc.set(l[3]);nc.push(tc.r,tc.g,tc.b);}
@@ -557,6 +566,7 @@ const EGGM={};const EGG=(L.eggs||[]).map(e=>{const g=new THREE.Group(),m=(c,em)=
   else if(e.id==='pepper'){const o=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,8),m('#c8862a','#4a2a08'));o.scale.set(1,0.6,1);o.position.y=0.15;g.add(o);}
   else if(e.id==='glasses'){bx(0.5,0.16,0.04,'#ffd23a',0,1.55,0);bx(0.16,0.12,0.05,'#ff3d9a',-0.14,1.55,0.01);bx(0.16,0.12,0.05,'#3ae2ff',0.14,1.55,0.01);}
   else if(e.id==='shiba'){bx(0.46,0.24,0.2,'#d9893a',0,0.3,0);bx(0.2,0.2,0.18,'#d9893a',0.28,0.44,0);bx(0.12,0.08,0.12,'#f6efe4',0.36,0.38,0);bx(0.05,0.08,0.04,'#d9893a',0.26,0.58,-0.06);bx(0.05,0.08,0.04,'#d9893a',0.26,0.58,0.06);bx(0.08,0.16,0.08,'#d9893a',-0.26,0.46,0);for(const dx of[-0.16,0.16])for(const dz of[-0.07,0.07])bx(0.06,0.18,0.06,'#d9893a',dx,0.09,dz);}
+  else if(e.id==='pass'){bx(0.52,0.03,0.24,'#f4f6f8',0,0.35,0);bx(0.52,0.035,0.07,'#1f4f9a',0,0.352,-0.085);bx(0.1,0.036,0.1,'#ffd23a',0.17,0.353,0.04);}
   else if(e.id==='ticket'){bx(0.5,0.03,0.22,'#ff4ad8',0,0.35,0);bx(0.14,0.035,0.22,'#ffd23a',0.18,0.352,0);}
   else if(e.id==='bento'){bx(0.42,0.12,0.3,'#c8323a',0,0.06,0);bx(0.4,0.04,0.28,'#f3e2c0',0,0.14,0);bx(0.12,0.06,0.1,'#8a4b2e',0.08,0.18,0);bx(0.1,0.05,0.08,'#e8c04a',-0.1,0.18,0.04);}
   else if(e.id==='vinyl'){const o=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.03,24),m('#111114','#050506'));o.rotation.x=Math.PI/2.4;o.position.y=0.4;g.add(o);const l=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.035,16),m('#ff3d9a','#601030'));l.rotation.x=Math.PI/2.4;l.position.y=0.4;g.add(l);}
@@ -603,7 +613,7 @@ function updJet(dt){
   if(jet.t<0&&L.jet&&S.p.s>L.jet.trig&&playing&&!S.over){jet.t=0;sfx.jet();}
   if(jet.t>=0){jet.t+=dt;const t=jet.t,ss=1250+8*t+3.4*t*t,lift=Math.max(0,t-9);jet.g.visible=t<40;
     jet.g.position.set(L.rwy?L.rwy.x:-175,2.2*lift*lift+5*lift,-ss);jet.g.rotation.set(Math.min(0.22,0.07*lift),0,0);}
-  {const tt=performance.now()/1000;taxiP.position.set(-122,0,-(1280+((tt*6)%520)));taxiP.rotation.y=0;taxiP.visible=S.p.s>1150&&S.p.s<1900;}
+  {const tt=performance.now()/1000;taxiP.position.set(-122,0,-(1280+((tt*6)%520)));taxiP.rotation.y=0;taxiP.visible=S.p.s>1150&&S.p.s<1900+C.AD;}
   upd7(performance.now()/1000);
   updBeacons(performance.now()/1000);updFire(performance.now()/1000);}
 /* ---------- 臺北市小地圖 ---------- */
@@ -924,9 +934,9 @@ function setTog(a,b,v){$(a).setAttribute('aria-pressed',String(!v));$(b).setAttr
 function ghostInfo(){const box=$('ghostInfo');if(!pendGhost){box.hidden=true;return;}const g=pendGhost;$('ghostTxt').textContent=(g.name||'朋友')+' 的影子：'+routeName(g.ci,g.goalS)+'，'+fmt(g.time);box.hidden=false;}
 async function loadGhost(text){
   const f=Net.findCode(text);if(!f||f.kind!=='G'){setSt('ghostSt','找不到影子代碼，請貼上朋友傳來的整段連結。');return false;}
-  try{const g=await Net.decodeGhost(f.code);let ci=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s0);if(d<bd){bd=d;ci=k;}});
+  try{const g=await Net.decodeGhost(f.code);if(g.lv!==Math.round(L.finishS))throw new Error('old');let ci=0,bd=1e9;L.cps.forEach((c,k)=>{const d=Math.abs(c.s-g.s0);if(d<bd){bd=d;ci=k;}});
     g.ci=ci;g.goalS=g.goal>=L.finishS-1?0:g.goal;pendGhost=g;ghostInfo();setSt('ghostSt','');$('ghostPaste').value='';requestAnimationFrame(()=>{$('ghostInfo').scrollIntoView({block:'center'});$('ghostGo').focus({preventScroll:true});});return true;}
-  catch(e){setSt('ghostSt',e&&e.message==='nozip'?'這個瀏覽器讀不了影子，請用 Chrome 打開。':'代碼不完整，請重新複製朋友傳來的整段連結。');return false;}}
+  catch(e){setSt('ghostSt',e&&e.message==='nozip'?'這個瀏覽器讀不了影子，請用 Chrome 打開。':e&&e.message==='old'?'這個影子是舊版遊戲錄的，路線已經改過了。請朋友更新遊戲以後再跑一次、重新傳給你。':'代碼不完整，請重新複製朋友傳來的整段連結。');return false;}}
 async function doJoin(text){
   const f=Net.findCode(text);if(!f||f.kind!=='O'){setSt('joinSt','找不到房間代碼，請貼上房主傳來的整段連結。');return;}
   if(!Net.Link.supported){setSt('joinSt','這個瀏覽器不能直接連線，請用 Chrome 打開。');return;}
@@ -957,7 +967,7 @@ function initPlay(){
   $('menuBtn').addEventListener('click',()=>{if(RUN.live&&LIVE.open)openMp('mpRoom');else showMenu();});
   $('nextBtn').addEventListener('click',()=>{const i=segIdxOfCp(RUN.cp0)+1;if(i<L.segs.length)startRun(L.segCp[i],{goal:segEnd(i)});});
   $('shareBtn').addEventListener('click',async()=>{const btn=$('shareBtn');btn.disabled=true;
-    try{const code=await Net.encodeGhost({name:myName(),s0:L.cps[RUN.cp0].s,goal:RUN.goal||L.finishS,time:RUN.myT,dt:REC.dt,pts:REC.pts});
+    try{const code=await Net.encodeGhost({name:myName(),lv:Math.round(L.finishS),s0:L.cps[RUN.cp0].s,goal:RUN.goal||L.finishS,time:RUN.myT,dt:REC.dt,pts:REC.pts});
       const url=Net.siteBase()+'#g='+code,txt='我在狂奔臺北跑 '+routeName(RUN.cp0,RUN.goal)+' 用了 '+fmt(RUN.myT)+'，打開連結跟我的影子比快！';
       const r=await Net.share(txt,url),tip=$('shareTip');
       if(r==='copied'){tip.textContent='已複製連結，貼到 LINE 傳給朋友。';tip.hidden=false;}
@@ -1127,7 +1137,7 @@ function updateWorld(dt,t){
     const x=((d[0]-cx+16)%32+32)%32-16+cx,z=((d[2]-cz+20)%40+40)%40-20+cz,y=cy+d[1],o=k*6;
     rp[o]=x;rp[o+1]=y;rp[o+2]=z;rp[o+3]=x-0.04;rp[o+4]=y+0.75;rp[o+5]=z;}
   rainG.attributes.position.needsUpdate=true;
-  {const P=S.p,inSt=(P.s>546&&P.s<630&&P.y>5.5)||(P.s>770&&P.s<812&&P.y>9.5&&P.y<14)||(P.s>1862&&P.s<1912&&P.y>9.5)||(P.s>2236&&P.s<2290&&P.y>9.5)||(P.s>3550&&P.s<3710&&P.y>5)||(P.s>3040&&P.s<3066&&P.y<5)||(P.s>2326&&P.s<2544&&P.y<-0.5)||(P.s>2540&&P.s<2558&&P.y<6)||(P.s>2655&&P.s<2685&&P.y>10)||(P.s>1716&&P.s<1752&&P.y<3);rain.visible=!inSt&&rain.material.opacity>0.01;}
+  {const P=S.p,Pu=C.u(P.s),inSt=(Pu>546&&Pu<630&&P.y>5.5)||(Pu>770&&Pu<812&&P.y>9.5&&P.y<14)||(Pu>1862&&Pu<1912&&P.y>9.5)||(Pu>2236&&Pu<2290&&P.y>9.5)||(Pu>3550&&Pu<3710&&P.y>5)||(Pu>3040&&Pu<3066&&P.y<5)||(Pu>2326&&Pu<2544&&P.y<-0.5)||(Pu>2540&&Pu<2558&&P.y<6)||(Pu>2655&&Pu<2685&&P.y>10)||(Pu>1716&&Pu<1752&&P.y<3);rain.visible=!inSt&&rain.material.opacity>0.01;}
 }
 
 /* ---------- HUD & FX ---------- */
